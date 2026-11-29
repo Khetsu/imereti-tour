@@ -345,7 +345,13 @@ function routeIntro(c, l) {
     : [`How to get from ${n} to Moscow by bus`, `The Imereti Tour bus from ${n} to Moscow leaves ${days("ge", "en", t)} at ${t}. It crosses the border at Upper Lars and arrives at Annino metro in Moscow (MKAD 33 km) in about a day and a half. A ticket is ${PR} GEL (${RUB} RUB), 30 kg of luggage free, extra ${KG} GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
       `Parcels from ${n} to Moscow`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
 }
-const introHtml = (c, l) => { const x = routeIntro(c, l); return `<article class="prose art rt-intro"><h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
+// თბილისის გვერდები (ყველაზე ხშირად ეძებენ): დადასტურებული თარიღები. 12 დეკემბრის შემდეგ განაახლე ან წაშალე.
+const TBD = (c, l) => c.i !== 4 || l === "en" ? "" : l === "ka"
+  ? (c.rev ? "მოსკოვი თბილისი ავტობუსი: დეკემბერში მოსკოვიდან გასვლა 1, 5, 8 და 12 დეკემბერს, მეტრო „ანინოდან“."
+    : "თბილისი მოსკოვი ავტობუსი: დეკემბერში თბილისიდან გასვლა 2, 5, 9 და 12 დეკემბერს, " + CFG.stops[4] + "-ზე, დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან).")
+  : (c.rev ? "Автобус Москва — Тбилиси: в декабре отправление из Москвы 1, 5, 8 и 12 декабря, от метро «Аннино»."
+    : "Автобус Тбилиси — Москва: в декабре отправление из Тбилиси 2, 5, 9 и 12 декабря в " + CFG.stops[4] + ", аллея Давида Агмашенебели 29 (у «Мари маркет»).");
+const introHtml = (c, l) => { const x = routeIntro(c, l); const d = TBD(c, l); return `<article class="prose art rt-intro">${d ? `<p><b>${esc(d)}</b></p>` : ""}<h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
 const IMQ = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
 const TBQ = lg => { const d = l => days("ge", l, CFG.stops[4]), t = CFG.stops[4]; return {
@@ -408,7 +414,7 @@ const routesNav = (l, LB) => `<nav class="w ft-routes" aria-label="Routes">${CIT
 
 async function page(l, id, city) {
   const K = TX[l], home = id === "home";
-  const p = city ? { title: RTX(city)[l](city).title, desc: RTX(city)[l](city).desc } : meta(id, l);
+  const p = city ? { title: RTX(city)[l](city).title, desc: TBD(city, l) ? TBD(city, l) + " " + (l === "ka" ? "ბილეთი 200 ₾, 30 კგ ბარგი უფასოა." : "Билет 200 ₾, 30 кг багажа бесплатно.") : RTX(city)[l](city).desc } : meta(id, l);
   const pth = city ? "bus/" + city.slug + "/" : path(id);
   const depth = (l === "ka" ? 0 : 1) + pth.split("/").filter(Boolean).length;
   const B = "../".repeat(depth), LB = B + lp(l), U = SITE + lp(l) + pth;
