@@ -414,7 +414,7 @@ const routesNav = (l, LB) => `<nav class="w ft-routes" aria-label="Routes">${CIT
 
 async function page(l, id, city) {
   const K = TX[l], home = id === "home";
-  const p = city ? { title: RTX(city)[l](city).title, desc: TBD(city, l) ? TBD(city, l) + " " + (l === "ka" ? "ბილეთი 200 ₾, 30 კგ ბარგი უფასოა." : "Билет 200 ₾, 30 кг багажа бесплатно.") : RTX(city)[l](city).desc } : meta(id, l);
+  const p = city ? { title: RTX(city)[l](city).title, desc: TBD(city, l) ? TBD(city, l) + " " + (l === "ka" ? "ბილეთი 200 ₾ (" + RUB + " ₽), 30 კგ ბარგი უფასოა." : "Билет 200 ₾ (" + RUB + " ₽), 30 кг багажа бесплатно.") : RTX(city)[l](city).desc } : meta(id, l);
   const pth = city ? "bus/" + city.slug + "/" : path(id);
   const depth = (l === "ka" ? 0 : 1) + pth.split("/").filter(Boolean).length;
   const B = "../".repeat(depth), LB = B + lp(l), U = SITE + lp(l) + pth;

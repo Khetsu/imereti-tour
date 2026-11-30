@@ -390,6 +390,16 @@ function route() {
         void cur.offsetWidth;
         cur.classList.add("enter");
     }
+    // ამანათების გვერდზე ქვედა დიდი ღილაკი ამანათის ფორმაზე მიდის (და არა ბილეთის ჯავშანზე)
+    var sb = document.querySelector("#sticky .coral");
+    if (sb && p == "parcels" && $("pform")) {
+        sb.removeAttribute("data-i");
+        sb.textContent = { ka: "ამანათის გაგზავნა", ru: "Отправить посылку", en: "Send a parcel" }[L] || sb.textContent;
+        sb.onclick = function (e) {
+            e.preventDefault();
+            $("pform").scrollIntoView({ behavior: "smooth", block: "start" });
+        };
+    }
     if (h == "#book" || h == "#contact") {
         $("p-home").hidden = false;
         ["buses", "charter", "lars", "lars-status", "imereti", "how-to-get", "parcel-guide", "new-year", "travel-guide", "schedule", "parcels", "info", "faq", "admin", "route"].forEach(function (n) {
@@ -971,6 +981,12 @@ addEventListener("load", mnScroll);
     new IntersectionObserver(function (a) {
         st.classList.toggle("off", a[0].isIntersecting && !$("p-home").hidden);
     }, { threshold: .25 }).observe(bk);
+    var pf = $("pform");
+    if (pf && $("p-parcels"))
+        new IntersectionObserver(function (a) {
+            if (!$("p-parcels").hidden)
+                st.classList.toggle("off", a[0].isIntersecting);
+        }, { threshold: .35 }).observe(pf);
 })();
 
 // ======================================================================
