@@ -366,3 +366,40 @@ html.lbo{overflow:hidden}
 @media (max-width:760px){#heroT .sub{display:none}.hfacts{margin-top:14px;gap:5px}.hfacts span,.hfacts a{font-size:12px;padding:6px 9px}}
 
 @media (max-width:400px){.hfacts .wf{display:none}}
+
+/* =====================================================================
+   13. ცოცხალი ფონი: რბილი ფერადი ნათება + მთების კონტურები, ნელი მოძრაობით
+   (ძველ ბრტყელ ფონზე დასაბრუნებლად საკმარისია ამ ნაწილის წაშლა)
+   ===================================================================== */
+:root{--cream:#F3EEE9}
+body::before{content:"";position:fixed;left:-12vmax;right:-12vmax;top:-12vmax;bottom:-12vmax;z-index:-2;pointer-events:none;
+  background:
+    radial-gradient(46vmax 38vmax at 16% 18%,rgba(255,138,112,.46),transparent 68%),
+    radial-gradient(44vmax 40vmax at 86% 26%,rgba(102,163,255,.42),transparent 68%),
+    radial-gradient(46vmax 40vmax at 20% 80%,rgba(72,200,170,.36),transparent 68%),
+    radial-gradient(42vmax 38vmax at 82% 82%,rgba(255,190,74,.44),transparent 68%),
+    radial-gradient(40vmax 34vmax at 52% 50%,rgba(180,142,255,.22),transparent 70%),
+    linear-gradient(180deg,#FBF4EE 0%,#EDF2FB 48%,#FAF0EA 100%);
+  animation:bgdrift 26s ease-in-out infinite alternate;will-change:transform}
+body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;background:url("data:image/svg+xml,%3Csvg%20xmlns%3D%27http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%27%20width%3D%27600%27%20height%3D%27420%27%20viewBox%3D%270%200%20600%20420%27%3E%3Cpath%20d%3D%27M0%2060%20C%2080%2026%20150%2077%20240%2048.1%20S%20400%2020.900000000000006%20480%2053.2%20S%20570%2071.9%20600%2060%27%20fill%3D%27none%27%20stroke%3D%27%231F3158%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%2084%20C%2080%2054%20150%2099%20240%2073.5%20S%20400%2049.5%20480%2078%20S%20570%2094.5%20600%2084%27%20fill%3D%27none%27%20stroke%3D%27%231F3158%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%20108%20C%2080%2084%20150%20120%20240%2099.6%20S%20400%2080.4%20480%20103.2%20S%20570%20116.4%20600%20108%27%20fill%3D%27none%27%20stroke%3D%27%231F3158%27%20stroke-opacity%3D%27.09%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%20250%20C%2080%20204%20150%20273%20240%20233.9%20S%20400%20197.1%20480%20240.8%20S%20570%20266.1%20600%20250%27%20fill%3D%27none%27%20stroke%3D%27%23E8574A%27%20stroke-opacity%3D%27.08%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%20276%20C%2080%20236%20150%20296%20240%20262%20S%20400%20230%20480%20268%20S%20570%20290%20600%20276%27%20fill%3D%27none%27%20stroke%3D%27%23E8574A%27%20stroke-opacity%3D%27.08%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%20302%20C%2080%20270%20150%20318%20240%20290.8%20S%20400%20265.2%20480%20295.6%20S%20570%20313.2%20600%20302%27%20fill%3D%27none%27%20stroke%3D%27%23E8574A%27%20stroke-opacity%3D%27.08%27%20stroke-width%3D%271.4%27%2F%3E%3Cpath%20d%3D%27M0%20328%20C%2080%20306%20150%20339%20240%20320.3%20S%20400%20302.7%20480%20323.6%20S%20570%20335.7%20600%20328%27%20fill%3D%27none%27%20stroke%3D%27%23E8574A%27%20stroke-opacity%3D%27.08%27%20stroke-width%3D%271.4%27%2F%3E%3C%2Fsvg%3E") 0 0/600px 420px repeat}
+@keyframes bgdrift{0%{transform:translate3d(-4vmax,-2vmax,0) scale(1)}50%{transform:translate3d(3vmax,3vmax,0) scale(1.08)}100%{transform:translate3d(5vmax,-3vmax,0) scale(1.02)}}
+@media (prefers-reduced-motion:reduce){body::before{animation:none}}
+
+/* ბარათები: მინისებრი თეთრი, ფერადი რბილი ჩრდილით */
+.how li,.rvl blockquote,.contact,.am div,.box,#pl .dl,.feat div,.faq details{
+  background:linear-gradient(150deg,rgba(255,255,255,.94),rgba(255,255,255,.7));
+  box-shadow:0 18px 40px -26px rgba(31,49,88,.45),inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(31,49,88,.07)}
+.feat div,.am div,.how li{transition:transform .35s var(--ease),box-shadow .35s}
+.feat div:hover,.am div:hover,.how li:hover{transform:translateY(-4px);box-shadow:0 26px 48px -26px rgba(255,107,91,.55),inset 0 0 0 1px rgba(255,255,255,.9),0 0 0 1px rgba(255,107,91,.18)}
+.feat div{position:relative;overflow:hidden}
+.feat div::before{content:"";position:absolute;left:0;right:0;top:0;height:4px;background:linear-gradient(90deg,var(--coral),#FFB547,#3FC4A6)}
+.chips span{background:linear-gradient(135deg,#FFF1E8,#EAF3FF)}
+.tk-dir::before,.tk-dir::after{background:#EFE9EA}
+.fld{background:#F4F1F0}
+.ticket{background:linear-gradient(170deg,#FFFDF9,#FFF8F2);box-shadow:0 40px 80px -36px rgba(31,49,88,.55),0 0 0 1px rgba(31,49,88,.08)}
+.ticket::before{content:"";position:absolute;left:26px;right:26px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--coral),#FFB547,#3FC4A6,#5B9BFF)}
+.qm a{transition:transform .25s var(--ease),box-shadow .25s}
+.qm a:hover{transform:translateY(-3px);box-shadow:0 14px 26px -12px rgba(37,211,102,.7),inset 0 0 0 2px #25D366}
+
+/* სექციის სათაურების ქვეშ ფერადი ხაზი */
+.head h2::after,.book-t h2::after{content:"";display:block;width:64px;height:5px;margin-top:12px;border-radius:5px;background:linear-gradient(90deg,var(--coral),#FFB547,#3FC4A6)}
