@@ -303,6 +303,7 @@ function render() {
     $("mn").innerHTML = [["", "nv0"], ["buses", "nv1"], ["charter", "nv6"], ["schedule", "nv2"], ["parcels", "nv4"], ["info", "nv5"], ["faq", "nv3"]].map(function (x) {
         return '<a href="' + (SPA ? "#/" + x[0] : (LB + (x[0] ? x[0] + "/" : "") || "./")) + '" data-p="' + x[0] + '">' + k[x[1]] + "</a>";
     }).join("");
+    quick();
     route();
     var ge = $("dir").value == "ge", ds = trips(ge ? "ge" : "ru", BOOK_N), sel = $("dt").value;
     $("dt").innerHTML = ds.map(function (t, i) {
@@ -391,6 +392,8 @@ function route() {
         cur.classList.add("enter");
     }
     // ამანათების გვერდზე ქვედა დიდი ღილაკი ამანათის ფორმაზე მიდის (და არა ბილეთის ჯავშანზე)
+    if (p == "lars" || p == "lars-status")
+        larsWx();
     var sb = document.querySelector("#sticky .coral");
     if (sb && p == "parcels" && $("pform")) {
         sb.removeAttribute("data-i");
@@ -409,6 +412,68 @@ function route() {
     }
     else if (h)
         window.scrollTo(0, 0);
+}
+
+// ======================================================================
+// პირველი ეკრანის მოკლე ფაქტები და „ერთი დაჭერით მოგვწერეთ“
+// ======================================================================
+var QM = {
+    ka: { bag: "30 კგ ბარგი უფასო", par: "ამანათები", t: "ფორმის გარეშე: ერთი დაჭერით მოგვწერეთ", a: [["🎫 ადგილი მინდა", "გამარჯობა! ავტობუსში ადგილი მინდა (საქართველო ⇄ მოსკოვი). თარიღი: "], ["📦 ამანათი მაქვს", "გამარჯობა! ამანათის გაგზავნა მინდა. საიდან სად და რა: "], ["🚌 ავტობუსის ქირაობა", "გამარჯობა! ავტობუსის დაქირავება მაინტერესებს."]] },
+    ru: { bag: "30 кг багажа бесплатно", par: "Посылки", t: "Без формы: напишите нам в одно касание", a: [["🎫 Нужно место", "Здравствуйте! Нужно место в автобусе (Грузия ⇄ Москва). Дата: "], ["📦 Есть посылка", "Здравствуйте! Хочу отправить посылку. Откуда, куда и что: "], ["🚌 Аренда автобуса", "Здравствуйте! Интересует аренда автобуса."]] },
+    en: { bag: "30 kg luggage free", par: "Parcels", t: "No form needed: message us in one tap", a: [["🎫 I need a seat", "Hello! I need a seat on the bus (Georgia ⇄ Moscow). Date: "], ["📦 I have a parcel", "Hello! I want to send a parcel. From, to and what: "], ["🚌 Bus charter", "Hello! I am interested in renting a bus."]] }
+};
+function quick() {
+    var q = QM[L], h = $("hfacts"), m = $("qm");
+    if (h) {
+        var pr = SC.price.ge;
+        h.innerHTML = (pr ? "<span>" + pr + " " + SC.cur + "</span>" : "") + "<span>" + q.bag + "</span><span>Wi-Fi</span><a href=\"" + (SPA ? "#/parcels" : LB + "parcels/") + "\">📦 " + q.par + " →</a>";
+    }
+    if (m)
+        m.innerHTML = "<p>" + q.t + "</p><div>" + q.a.map(function (x) {
+            return '<a href="https://wa.me/995598808022?text=' + encodeURIComponent(x[1]) + '" target="_blank" rel="noopener">' + x[0] + "</a>";
+        }).join("") + "</div>";
+}
+
+// ======================================================================
+// ამინდი ზემო ლარსზე (functions/api/lars.js). თუ ვერ ჩაიტვირთა, ბლოკი უბრალოდ არ ჩანს.
+// ======================================================================
+var LW = null, LWbusy = false;
+var LWT = {
+    ka: { h: "ამინდი ლარსზე ახლა", lars: "გამშვები პუნქტი", pass: "ჯვრის უღელტეხილი", wind: "ქარი", ms: "მ/წმ", mm: "მმ", warn: "უღელტეხილზე თოვლია მოსალოდნელი, გზა შეიძლება შეიზღუდოს. გზაში გასვლამდე გადაამოწმეთ.", note: "ეს ამინდის პროგნოზია და არა საზღვრის სტატუსი. ღიაა თუ არა გზა:", src: "წყარო: MET Norway", w: ["მოწმენდილი", "მცირე ღრუბლიანობა", "ცვალებადი ღრუბლიანობა", "ღრუბლიანი", "ნისლი", "წვიმა", "თოვლჭყაპი", "თოვა", "ჭექა-ქუხილი"], d: ["კვი", "ორშ", "სამ", "ოთხ", "ხუთ", "პარ", "შაბ"] },
+    ru: { h: "Погода на Ларсе сейчас", lars: "КПП Верхний Ларс", pass: "Крестовый перевал", wind: "ветер", ms: "м/с", mm: "мм", warn: "На перевале ожидается снег, движение могут ограничить. Проверьте дорогу перед выездом.", note: "Это прогноз погоды, а не статус границы. Открыта ли дорога:", src: "Данные: MET Norway", w: ["ясно", "малооблачно", "переменная облачность", "пасмурно", "туман", "дождь", "мокрый снег", "снег", "гроза"], d: ["вс", "пн", "вт", "ср", "чт", "пт", "сб"] },
+    en: { h: "Weather at Lars now", lars: "Upper Lars checkpoint", pass: "Cross (Jvari) Pass", wind: "wind", ms: "m/s", mm: "mm", warn: "Snow is expected at the pass and traffic may be restricted. Check the road before you leave.", note: "This is a weather forecast, not the border status. Is the road open:", src: "Data: MET Norway", w: ["clear", "mostly clear", "partly cloudy", "cloudy", "fog", "rain", "sleet", "snow", "thunder"], d: ["Sun", "Mon", "Tue", "Wed", "Thu", "Fri", "Sat"] }
+};
+function lwSym(c) {
+    var i = /thunder/.test(c) ? 8 : /sleet/.test(c) ? 6 : /snow/.test(c) ? 7 : /rain/.test(c) ? 5 : /fog/.test(c) ? 4 : /^partlycloudy/.test(c) ? 2 : /^cloudy/.test(c) ? 3 : /^fair/.test(c) ? 1 : /^clearsky/.test(c) ? 0 : 3;
+    return { e: ["☀️", "🌤️", "⛅", "☁️", "🌫️", "🌧️", "🌨️", "❄️", "⛈️"][i], i: i };
+}
+function lwDraw() {
+    var boxes = document.querySelectorAll("[data-lw]");
+    if (!LW || !boxes.length)
+        return;
+    var t = LWT[L], sg = function (v) { v = Math.round(v); return (v > 0 ? "+" : "") + v + "°"; };
+    var card = function (id) {
+        var p = LW.points[id], n = lwSym(p.now.code);
+        return '<div class="lw-c"><b>' + t[id] + '</b><div class="lw-now"><i>' + n.e + "</i><strong>" + sg(p.now.temp) + "</strong></div><small>" + t.w[n.i] + " · " + t.wind + " " + Math.round(p.now.wind) + " " + t.ms + "</small><ul>" +
+            p.days.map(function (d) {
+                var x = new Date(d.date + "T12:00:00Z");
+                return "<li><span>" + t.d[x.getUTCDay()] + " " + x.getUTCDate() + "</span><i>" + lwSym(d.code).e + "</i><span>" + sg(d.min) + " … " + sg(d.max) + "</span><em>" + (d.mm >= 0.5 ? Math.round(d.mm) + " " + t.mm : "") + "</em></li>";
+            }).join("") + "</ul></div>";
+    };
+    var snow = LW.points.pass.days.some(function (d) { return d.snow && d.mm >= 5; });
+    var html = "<h2>" + t.h + '</h2><div class="lw-g">' + card("lars") + card("pass") + "</div>" + (snow ? '<p class="lw-w">⚠️ ' + t.warn + "</p>" : "") +
+        '<p class="note">' + t.note + ' <a href="https://georoad.ge" target="_blank" rel="noopener">georoad.ge</a>, <a href="https://police.ge" target="_blank" rel="noopener">police.ge</a>. ' + t.src + ".</p>";
+    boxes.forEach(function (b) { b.innerHTML = html; b.hidden = false; });
+}
+function larsWx() {
+    if (LW)
+        return lwDraw();
+    if (LWbusy || !window.fetch)
+        return;
+    LWbusy = true;
+    fetch("/api/lars").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+        if (j.points && j.points.lars && j.points.pass) { LW = j; lwDraw(); }
+    }).catch(function () { }).then(function () { LWbusy = false; });
 }
 
 // ======================================================================
