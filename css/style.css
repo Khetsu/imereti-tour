@@ -364,3 +364,5 @@ html.lbo{overflow:hidden}
 @media (max-width:420px){.lw-c{padding:12px 10px}.lw-now strong{font-size:28px}}
 /* ტელეფონზე ფაქტები ცვლის ქვესათაურს, რომ ღილაკები ქვედა პანელის ქვეშ არ მოექცეს */
 @media (max-width:760px){#heroT .sub{display:none}.hfacts{margin-top:14px;gap:5px}.hfacts span,.hfacts a{font-size:12px;padding:6px 9px}}
+
+@media (max-width:400px){.hfacts .wf{display:none}}

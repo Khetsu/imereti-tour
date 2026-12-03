@@ -426,7 +426,7 @@ function quick() {
     var q = QM[L], h = $("hfacts"), m = $("qm");
     if (h) {
         var pr = SC.price.ge;
-        h.innerHTML = (pr ? "<span>" + pr + " " + SC.cur + "</span>" : "") + "<span>" + q.bag + "</span><span>Wi-Fi</span><a href=\"" + (SPA ? "#/parcels" : LB + "parcels/") + "\">📦 " + q.par + " →</a>";
+        h.innerHTML = (pr ? "<span>" + pr + " " + SC.cur + (SC.rub ? " (" + SC.rub + " ₽)" : "") + "</span>" : "") + "<span>" + q.bag + "</span><span class=\"wf\">Wi-Fi</span><a href=\"" + (SPA ? "#/parcels" : LB + "parcels/") + "\">📦 " + q.par + " →</a>";
     }
     if (m)
         m.innerHTML = "<p>" + q.t + "</p><div>" + q.a.map(function (x) {
