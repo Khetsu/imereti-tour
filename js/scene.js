@@ -95,47 +95,106 @@ function heightAt(x, z) {
 }
 
 // ======================================================================
-// 2. ავტობუსი
+// 2. ავტობუსი: თეთრი, ლურჯი ზოლებით (როგორც ჩვენი ავტობუსი პოსტებში)
 // ======================================================================
+function canvasTex(w, h, draw) {
+    const c = document.createElement("canvas"); c.width = w; c.height = h;
+    draw(c.getContext("2d"), w, h);
+    const t = new THREE.CanvasTexture(c); t.colorSpace = THREE.SRGBColorSpace; t.anisotropy = 4; return t;
+}
+function pill(g, x, y, w, h, r) { g.beginPath(); if (g.roundRect) g.roundRect(x, y, w, h, r); else g.rect(x, y, w, h); g.fill(); }
+// გვერდის ნახატი: ფანჯრები, ლურჯი ზოლები, წარწერა. frontRight: ავტობუსის წინა მხარე ნახატის მარჯვნივაა.
+function sideTex(frontRight, lights) {
+    return canvasTex(1024, 320, (g, W, H) => {
+        const flip = () => { if (!frontRight) { g.translate(W, 0); g.scale(-1, 1); } };
+        g.save(); flip();
+        if (lights) { g.fillStyle = "#000"; g.fillRect(0, 0, W, H); }
+        // ფანჯრების ზოლი (წინ ოდნავ ჩამოშვებული)
+        if (!lights) {
+            const gl = g.createLinearGradient(0, 40, 0, 170); gl.addColorStop(0, "#3B5C8F"); gl.addColorStop(0.45, "#13203D"); gl.addColorStop(1, "#0A1226");
+            g.fillStyle = gl; g.beginPath(); g.moveTo(26, 48); g.lineTo(930, 40); g.quadraticCurveTo(1004, 42, 1012, 112); g.lineTo(1012, 178); g.lineTo(880, 164); g.lineTo(26, 150); g.closePath(); g.fill();
+        }
+        for (let i = 0; i < 8; i++) {
+            const x = 44 + i * 108;
+            if (lights) { g.fillStyle = i % 5 === 3 ? "#7A5A2E" : "#FFD38A"; pill(g, x, 62, 92, 74, 10); }
+            else { g.fillStyle = "rgba(255,255,255,.10)"; g.beginPath(); g.moveTo(x + 8, 52); g.lineTo(x + 40, 52); g.lineTo(x + 12, 146); g.lineTo(x + 2, 146); g.fill(); g.fillStyle = "#E9EDF3"; g.fillRect(x + 98, 44, 5, 108); }
+        }
+        if (!lights) {
+            // ლურჯი ზოლები, უკან ზემოთ აზიდული
+            const stripe = (y, th, c) => { g.strokeStyle = c; g.lineWidth = th; g.lineCap = "round"; g.beginPath(); g.moveTo(1018, y); g.lineTo(420, y); g.bezierCurveTo(250, y, 200, y - 14, 92, y - 78); g.stroke(); };
+            stripe(228, 17, "#1F5FBF"); stripe(256, 11, "#4C8FE0"); stripe(279, 7, "#9CC3F2");
+        }
+        g.restore();
+        if (!lights) {
+            g.font = "900 46px 'Noto Sans', Arial, sans-serif"; g.textAlign = "center"; g.textBaseline = "middle"; g.fillStyle = "#C8202F";
+            g.fillText("IMERETI TOUR", frontRight ? 640 : W - 640, 194);
+        }
+    });
+}
 function makeBus() {
     const g = new THREE.Group();
-    const L = 8, H = 2.7, W = 2.5, r = 0.55;
-    const sh = new THREE.Shape();
-    sh.moveTo(-L / 2 + r, 0.35); sh.lineTo(L / 2 - r, 0.35); sh.quadraticCurveTo(L / 2, 0.35, L / 2, 0.35 + r);
-    sh.lineTo(L / 2, H - 0.7); sh.quadraticCurveTo(L / 2, H, L / 2 - 0.9, H); sh.lineTo(-L / 2 + r, H);
-    sh.quadraticCurveTo(-L / 2, H, -L / 2, H - r); sh.lineTo(-L / 2, 0.35 + r); sh.quadraticCurveTo(-L / 2, 0.35, -L / 2 + r, 0.35);
-    const body = new THREE.ExtrudeGeometry(sh, { depth: W - 0.24, bevelEnabled: true, bevelThickness: 0.12, bevelSize: 0.12, bevelSegments: 3, curveSegments: 8 });
-    body.translate(0, 0, -(W - 0.24) / 2);
-    body.rotateY(Math.PI / 2); // წინა მხარე -z-ისკენ
-    const cream = new THREE.MeshStandardMaterial({ color: COL.cream, roughness: 0.35, metalness: 0.15 });
-    const glass = new THREE.MeshStandardMaterial({ color: 0x0A1226, roughness: 0.08, metalness: 0.9, emissive: 0x1a2a50, emissiveIntensity: 0.25 });
-    const coral = new THREE.MeshStandardMaterial({ color: COL.coral, roughness: 0.4, metalness: 0.1 });
-    const dark = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.8 });
-    g.add(new THREE.Mesh(body, cream));
-    const win = new THREE.Mesh(new THREE.BoxGeometry(W + 0.02, 0.95, L - 1.5), glass); win.position.set(0, 1.85, 0.35); g.add(win);
-    const ws = new THREE.Mesh(new THREE.BoxGeometry(W - 0.2, 1.35, 0.06), glass); ws.position.set(0, 1.75, -L / 2 - 0.17); ws.rotation.x = -0.12; g.add(ws);
-    const st = new THREE.Mesh(new THREE.BoxGeometry(W + 0.03, 0.22, L - 0.6), coral); st.position.set(0, 1.05, 0); g.add(st);
-    const st2 = new THREE.Mesh(new THREE.BoxGeometry(W + 0.03, 0.08, L - 0.6), coral); st2.position.set(0, 0.8, 0); g.add(st2);
-    const ac = new THREE.Mesh(new THREE.BoxGeometry(1.5, 0.28, 2.4), cream); ac.position.set(0, H + 0.2, 0.8); g.add(ac);
-    const wheelG = new THREE.CylinderGeometry(0.55, 0.55, 0.42, 18); wheelG.rotateZ(Math.PI / 2);
-    const hubG = new THREE.CylinderGeometry(0.25, 0.25, 0.44, 10); hubG.rotateZ(Math.PI / 2);
-    const hubM = new THREE.MeshStandardMaterial({ color: 0x9aa3b5, metalness: 0.8, roughness: 0.3 });
-    g.wheels = [];
-    for (const [x, z] of [[-1.15, -2.6], [1.15, -2.6], [-1.15, 2.5], [1.15, 2.5]]) {
-        const w = new THREE.Group(); w.add(new THREE.Mesh(wheelG, dark)); w.add(new THREE.Mesh(hubG, hubM));
-        w.position.set(x, 0.55, z); g.add(w); g.wheels.push(w);
+    const L = 8, H = 2.9, W = 2.5, r = 0.45;
+    const sh = new THREE.Shape(); // პროფილი: წინ (-x) დახრილი საქარე მინა და მომრგვალებული სახურავი
+    sh.moveTo(-L / 2 + 0.3, 0.35); sh.lineTo(L / 2 - r, 0.35); sh.quadraticCurveTo(L / 2, 0.35, L / 2, 0.35 + r);
+    sh.lineTo(L / 2, H - 0.55); sh.quadraticCurveTo(L / 2, H, L / 2 - 0.55, H); sh.lineTo(-L / 2 + 1.15, H);
+    sh.quadraticCurveTo(-L / 2 + 0.28, H, -L / 2 + 0.14, H - 0.85); sh.lineTo(-L / 2, 0.9); sh.quadraticCurveTo(-L / 2, 0.35, -L / 2 + 0.3, 0.35);
+    const body = new THREE.ExtrudeGeometry(sh, { depth: W - 0.28, bevelEnabled: true, bevelThickness: 0.14, bevelSize: 0.1, bevelSegments: 4, curveSegments: 10 });
+    body.translate(0, 0, -(W - 0.28) / 2);
+    body.rotateY(Math.PI / 2); // წინა მხარე +z-ზე გამოდის...
+    body.rotateY(Math.PI);     // ...და ბრუნდება -z-ისკენ
+    const white = new THREE.MeshStandardMaterial({ color: 0xFFFFFF, roughness: 0.28, metalness: 0.15, emissive: 0x7C8CB4, emissiveIntensity: 0.34 });
+    const glass = new THREE.MeshStandardMaterial({ color: 0x0B1530, roughness: 0.06, metalness: 0.9, emissive: 0x24386a, emissiveIntensity: 0.4 });
+    const blue = new THREE.MeshStandardMaterial({ color: 0x1F5FBF, roughness: 0.35, metalness: 0.25 });
+    const dark = new THREE.MeshStandardMaterial({ color: 0x10162A, roughness: 0.75 });
+    g.add(new THREE.Mesh(body, white));
+    // გვერდები: ნახატი + ღამით განათებული ფანჯრები (emissiveMap)
+    const sides = [];
+    for (const d of [1, -1]) {
+        const m = new THREE.MeshStandardMaterial({ map: sideTex(d > 0, false), emissiveMap: sideTex(d > 0, true), emissive: 0xffffff, emissiveIntensity: 0, transparent: true, alphaTest: 0.05, roughness: 0.25, metalness: 0.2 });
+        const p = new THREE.Mesh(new THREE.PlaneGeometry(L - 0.5, 2.34), m);
+        p.position.set(d * (W / 2 + 0.018), 1.72, 0.1); p.rotation.y = d * Math.PI / 2; g.add(p); sides.push(m);
     }
-    const hl = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xFFF2D6, emissiveIntensity: 2.2 });
-    const tl = new THREE.MeshStandardMaterial({ color: COL.coral, emissive: COL.coral, emissiveIntensity: 2 });
-    for (const x of [-0.85, 0.85]) {
-        const h = new THREE.Mesh(new THREE.BoxGeometry(0.5, 0.22, 0.08), hl); h.position.set(x, 0.75, -L / 2 - 0.14); g.add(h);
-        const t = new THREE.Mesh(new THREE.BoxGeometry(0.35, 0.5, 0.08), tl); t.position.set(x, 0.95, L / 2 + 0.14); g.add(t);
+    // საქარე მინა, მარშრუტის დაფა, უკანა მინა
+    const ws = new THREE.Mesh(new THREE.BoxGeometry(W - 0.22, 1.4, 0.06), glass); ws.position.set(0, 1.78, -L / 2 - 0.12); ws.rotation.x = 0.1; g.add(ws);
+    const board = new THREE.Mesh(new THREE.PlaneGeometry(1.7, 0.27), new THREE.MeshBasicMaterial({ map: canvasTex(512, 80, (c, w, h) => { c.fillStyle = "#060A14"; c.fillRect(0, 0, w, h); c.font = "800 46px 'Noto Sans Georgian','Noto Sans',sans-serif"; c.textAlign = "center"; c.textBaseline = "middle"; c.fillStyle = "#FFC24D"; c.fillText("მოსკოვი ⇄ ბათუმი", w / 2, h / 2 + 2); }), toneMapped: false }));
+    board.position.set(0, 2.62, -L / 2 + 0.12); board.rotation.set(0.38, Math.PI, 0); g.add(board);
+    const rear = new THREE.Mesh(new THREE.BoxGeometry(W - 0.55, 0.8, 0.05), glass); rear.position.set(0, 1.95, L / 2 + 0.12); g.add(rear);
+    const skirt = new THREE.Mesh(new THREE.BoxGeometry(W + 0.01, 0.2, L - 0.9), blue); skirt.position.set(0, 0.45, 0); g.add(skirt);
+    const ac = new THREE.Mesh(new THREE.BoxGeometry(1.6, 0.2, 2.8), white); ac.position.set(0, H + 0.2, 0.7); g.add(ac);
+    // სარკეები
+    for (const x of [-1, 1]) {
+        const arm = new THREE.Mesh(new THREE.BoxGeometry(0.34, 0.06, 0.06), dark); arm.position.set(x * (W / 2 + 0.12), 2.3, -L / 2 + 0.35); g.add(arm);
+        const mir = new THREE.Mesh(new THREE.BoxGeometry(0.1, 0.55, 0.2), dark); mir.position.set(x * (W / 2 + 0.3), 2.05, -L / 2 + 0.3); g.add(mir);
+    }
+    // ბორბლები და თაღები
+    const wheelG = new THREE.CylinderGeometry(0.55, 0.55, 0.42, 20); wheelG.rotateZ(Math.PI / 2);
+    const hubG = new THREE.CylinderGeometry(0.3, 0.3, 0.45, 8); hubG.rotateZ(Math.PI / 2);
+    const archG = new THREE.CylinderGeometry(0.68, 0.68, 0.06, 20, 1, false, 0, Math.PI); archG.rotateZ(Math.PI / 2);
+    const hubM = new THREE.MeshStandardMaterial({ color: 0xD5DCE8, metalness: 0.35, roughness: 0.35, emissive: 0x4A5368, emissiveIntensity: 0.7, flatShading: true });
+    g.wheels = [];
+    for (const [x, z] of [[-1.13, -2.45], [1.13, -2.45], [-1.13, 1.85], [1.13, 1.85], [-1.13, 2.95], [1.13, 2.95]]) {
+        const w = new THREE.Group(); w.add(new THREE.Mesh(wheelG, dark)); w.add(new THREE.Mesh(hubG, hubM));
+        w.position.set(x * 1.04, 0.55, z); g.add(w); g.wheels.push(w);
+        const arch = new THREE.Mesh(archG, dark); arch.position.set(x > 0 ? W / 2 + 0.03 : -W / 2 - 0.03, 0.55, z); g.add(arch);
+    }
+    // ფარები და უკანა შუქები, ნათებით
+    const hl = new THREE.MeshStandardMaterial({ color: 0xffffff, emissive: 0xFFF2D6, emissiveIntensity: 2.4 });
+    const tl = new THREE.MeshStandardMaterial({ color: COL.coral, emissive: 0xFF3B30, emissiveIntensity: 2.2 });
+    const hg = new THREE.SpriteMaterial({ map: glowTexture("rgba(255,240,205,.9)", "rgba(255,240,205,0)"), blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 });
+    const tgl = new THREE.SpriteMaterial({ map: glowTexture("rgba(255,70,55,.9)", "rgba(255,70,55,0)"), blending: THREE.AdditiveBlending, depthWrite: false, opacity: 0 });
+    for (const x of [-0.82, 0.82]) {
+        const h = new THREE.Mesh(new THREE.BoxGeometry(0.48, 0.2, 0.08), hl); h.position.set(x, 0.82, -L / 2 - 0.13); g.add(h);
+        const t = new THREE.Mesh(new THREE.BoxGeometry(0.26, 0.55, 0.08), tl); t.position.set(x * 1.18, 1.1, L / 2 + 0.11); g.add(t);
+        const a = new THREE.Sprite(hg); a.scale.set(1.5, 1.5, 1); a.position.set(x, 0.82, -L / 2 - 0.25); g.add(a);
+        const b = new THREE.Sprite(tgl); b.scale.set(1.3, 1.3, 1); b.position.set(x * 1.18, 1.1, L / 2 + 0.25); g.add(b);
     }
     // ფარების შუქი გზაზე
     const beamT = glowTexture("rgba(255,240,210,.55)", "rgba(255,240,210,0)");
     const beam = new THREE.Mesh(new THREE.PlaneGeometry(5, 14), new THREE.MeshBasicMaterial({ map: beamT, transparent: true, depthWrite: false, blending: THREE.AdditiveBlending }));
     beam.rotation.x = -Math.PI / 2; beam.position.set(0, 0.06, -L / 2 - 6.5); g.add(beam); g.beam = beam;
-    g.traverse(o => { if (o.isMesh && o !== beam) o.castShadow = true; });
+    // ღამე 0..1: ფანჯრები და ფარები თანდათან ინთება
+    g.night = n => { sides.forEach(m => m.emissiveIntensity = n * 1.15); hg.opacity = 0.25 + n * 0.75; tgl.opacity = 0.2 + n * 0.7; };
+    g.night(0.35);
     return g;
 }
 
@@ -222,6 +281,45 @@ function journey(canvas) {
     }
     scene.add(dash);
 
+    // გზის კიდის თეთრი ხაზები
+    for (const side of [-1, 1]) {
+        const ep = [], ei = [];
+        for (let i = 0; i <= N; i++) {
+            const z = lerp(z0, z1, i / N), x = roadX(z), dx = roadX(z - 0.5) - roadX(z + 0.5), len = Math.hypot(dx, 1), nx = 1 / len, nz = dx / len;
+            const a = side * (rw - 0.32), b = side * (rw - 0.18);
+            ep.push(x + nx * a, 0.095, z + nz * a, x + nx * b, 0.095, z + nz * b);
+            if (i) { const k = (i - 1) * 2; ei.push(k, k + 1, k + 2, k + 1, k + 3, k + 2); }
+        }
+        const eg = new THREE.BufferGeometry(); eg.setAttribute("position", new THREE.Float32BufferAttribute(ep, 3)); eg.setIndex(ei);
+        scene.add(new THREE.Mesh(eg, new THREE.MeshBasicMaterial({ color: 0x8C96B4, side: THREE.DoubleSide })));
+    }
+    // გზისპირა ბოძები ამრეკლავებით (ღამით ანათებს)
+    const postN = MOB ? 90 : 150, postGap = (z0 - z1) / postN;
+    const posts = new THREE.InstancedMesh(new THREE.BoxGeometry(0.12, 0.85, 0.12), new THREE.MeshStandardMaterial({ color: 0xE9EDF3, roughness: 0.6 }), postN * 2);
+    const refl = new THREE.InstancedMesh(new THREE.BoxGeometry(0.16, 0.16, 0.16), new THREE.MeshBasicMaterial({ color: 0xFFB04D, toneMapped: false }), postN * 2);
+    for (let i = 0; i < postN * 2; i++) {
+        const z = z0 - Math.floor(i / 2) * postGap, x = roadX(z) + (i % 2 ? 1 : -1) * (rw + 0.7);
+        m4.compose(v.set(x, 0.45, z), q.identity(), s1); posts.setMatrixAt(i, m4);
+        m4.compose(v.set(x, 0.9, z), q.identity(), s1); refl.setMatrixAt(i, m4);
+    }
+    scene.add(posts); scene.add(refl);
+
+    // მთვარე
+    const moon = new THREE.Sprite(new THREE.SpriteMaterial({ map: canvasTex(128, 128, c => { const gr = c.createRadialGradient(64, 64, 0, 64, 64, 64); gr.addColorStop(0, "rgba(255,250,235,1)"); gr.addColorStop(0.27, "rgba(255,248,230,1)"); gr.addColorStop(0.31, "rgba(190,205,255,.28)"); gr.addColorStop(1, "rgba(190,205,255,0)"); c.fillStyle = gr; c.fillRect(0, 0, 128, 128); }), fog: false, depthWrite: false, transparent: true, opacity: 0 }));
+    moon.scale.set(90, 90, 1); scene.add(moon);
+
+    // თოვლი ზემო ლარსთან: მოძრაობას ვიდეობარათი ითვლის (პროცესორი არ იტვირთება)
+    const SNOW = MOB ? 420 : 900, fp = new Float32Array(SNOW * 3);
+    for (let i = 0; i < SNOW; i++) { fp[i * 3] = (rnd() - 0.5) * 60; fp[i * 3 + 1] = rnd() * 26; fp[i * 3 + 2] = (rnd() - 0.5) * 60; }
+    const fg = new THREE.BufferGeometry(); fg.setAttribute("position", new THREE.BufferAttribute(fp, 3));
+    const snowU = { time: { value: 0 }, alpha: { value: 0 }, px: { value: DPR } };
+    const snow = new THREE.Points(fg, new THREE.ShaderMaterial({
+        uniforms: snowU, transparent: true, depthWrite: false,
+        vertexShader: "uniform float time; uniform float px; void main(){ vec3 p = position; p.y = mod(p.y - time * 3.2, 26.0); p.x += sin(time * 0.9 + position.z) * 0.9; vec4 mv = modelViewMatrix * vec4(p, 1.0); gl_PointSize = px * clamp(190.0 / -mv.z, 2.5, 10.0); gl_Position = projectionMatrix * mv; }",
+        fragmentShader: "uniform float alpha; void main(){ float d = length(gl_PointCoord - 0.5); if (d > 0.5) discard; gl_FragColor = vec4(1.0, 1.0, 1.0, alpha * smoothstep(0.5, 0.15, d)); }"
+    }));
+    snow.frustumCulled = false; snow.visible = false; scene.add(snow);
+
     // ხეები
     const treeN = MOB ? 650 : 1400;
     const tree = new THREE.InstancedMesh(new THREE.ConeGeometry(1, 3.4, 5), new THREE.MeshStandardMaterial({ color: 0x24406A, flatShading: true, roughness: 0.9 }), treeN);
@@ -287,7 +385,7 @@ function journey(canvas) {
 
     // კამერის წერტილები: [p, მარჯვნივ, ზემოთ, უკან, სად იყურება წინ, სიმაღლე ყურებისას]
     const K = [
-        [0.00, -26, 26, 34, 40, 4], [0.07, 7, 5, 15, 12, 1.5], [0.2, 15, 6, 12, 8, 1.6], [0.33, -9, 9, 20, 18, 2],
+        [0.00, -17, 13, 23, 18, 3], [0.07, 7, 5, 15, 12, 1.5], [0.2, 15, 6, 12, 8, 1.6], [0.33, -9, 9, 20, 18, 2],
         [0.46, 12, 6, -16, -2, 1.8], [0.6, -14, 12, 24, 26, 3], [0.72, 24, 18, 26, 30, 8], [0.8, 9, 5, 16, 16, 3],
         [0.87, 12, 6, -20, 0, 1.8], [0.94, -16, 14, 28, 26, 6], [1.0, -24, 26, 40, 40, 9]];
     function camKey(p) {
@@ -298,24 +396,48 @@ function journey(canvas) {
     }
 
     let ps = 0, last = performance.now(), wheel = 0, mx = 0, my = 0, w = 0, h = 0;
+    const right = new THREE.Vector3();
+    // ხარისხი: 0 სრული, 1 შემსუბუქებული, 2 მსუბუქი (30 კადრი წამში). მხოლოდ ქვემოთ ჩადის.
+    let tier = 0, sum = 0, cnt = 0, raf = 0, moved = 0, skip = false, shift = -1;
+    window.__quality = 0;
+    function lighten() {
+        window.__quality = ++tier;
+        R.setPixelRatio(tier === 1 ? Math.min(1, DPR) : 0.75); w = h = 0;
+        snowU.px.value = tier === 1 ? 1 : 0.75;
+        tree.count = Math.floor(placed * (tier === 1 ? 0.55 : 0.35));
+        posts.visible = false; refl.visible = false;
+        marks.forEach(m => m.children[1].visible = false);
+        if (tier === 2) snow.geometry.setDrawRange(0, SNOW >> 1);
+    }
     const camPos = new THREE.Vector3(), look = new THREE.Vector3(), lookS = new THREE.Vector3(), tmp = new THREE.Vector3();
     let first = true;
-    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; }, { passive: true });
+    addEventListener("pointermove", e => { mx = e.clientX / innerWidth - 0.5; my = e.clientY / innerHeight - 0.5; moved = performance.now(); }, { passive: true });
     function size() {
         const nw = canvas.clientWidth, nh = canvas.clientHeight;
         if (nw === w && nh === h) return;
-        w = nw; h = nh; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.8 ? 64 : 50; cam.updateProjectionMatrix();
+        w = nw; h = nh; R.setSize(w, h, false); cam.aspect = w / h; cam.fov = w / h < 0.8 ? 64 : 50; cam.updateProjectionMatrix(); shift = -1;
     }
     function frame(now) {
+        const target = window.TRIP_P || 0;
+        // სიჩქარის გაზომვა: პირველი კადრების შემდეგ, 60 კადრის საშუალო
+        const gap = now - raf; raf = now;
+        if (gap > 0 && gap < 250 && tier < 2) {
+            sum += gap; cnt++;
+            if (cnt === 60) { const avg = sum / cnt; sum = cnt = 0; if (avg > (tier ? 33 : 23)) lighten(); }
+        }
+        // როცა არაფერი მოძრაობს (ან სუსტ მოწყობილობაზე), ყოველი მეორე კადრი იხატება
+        const calm = Math.abs(target - ps) < 0.0006 && now - moved > 1500;
+        if ((calm || tier === 2) && (skip = !skip)) return;
         const dt = Math.min(0.05, (now - last) / 1000); last = now;
         size();
-        const target = window.TRIP_P || 0;
         ps += (target - ps) * (1 - Math.exp(-dt * (RM ? 20 : 3.2)));
         const t = 0.015 + ps * 0.955;
         const z = zAt(t), x = roadX(z), dxz = roadX(z - 0.5) - roadX(z + 0.5);
-        const fwd = tmp.set(dxz, 0, -1).normalize(), right = new THREE.Vector3(-fwd.z, 0, fwd.x);
+        const fwd = tmp.set(dxz, 0, -1).normalize(); right.set(-fwd.z, 0, fwd.x);
         bus.position.set(x + right.x * 1.6, 0.08 + Math.sin(now * 0.012) * 0.02, z + right.z * 1.6);
         bus.rotation.y = Math.atan2(-fwd.x, -fwd.z);
+        // მოსახვევში ოდნავ იხრება
+        bus.rotation.z = clamp((roadX(z - 4) - 2 * roadX(z) + roadX(z + 4)) * 0.16, -0.045, 0.045);
         const speed = Math.abs(target - ps) * 400 + 0.6;
         wheel -= speed * dt * 3; bus.wheels.forEach(wh => wh.rotation.x = wheel);
 
@@ -323,7 +445,12 @@ function journey(canvas) {
         camPos.set(bp.x + right.x * o[0] - fwd.x * o[2], bp.y + o[1], bp.z + right.z * o[0] - fwd.z * o[2]);
         camPos.x += mx * 4; camPos.y += -my * 2.5 + Math.sin(now * 0.0006) * 0.4;
         const gh = heightAt(camPos.x, camPos.z) + 2.5; if (camPos.y < gh) camPos.y = gh;
-        look.set(bp.x + fwd.x * o[3], bp.y + o[4], bp.z + fwd.z * o[3]);
+        const tall = w / h < 0.8, chapter = smooth(0.025, 0.07, ps);
+        const ahead = tall ? lerp(o[3], clamp(o[3], -2, 4), chapter) : o[3];
+        look.set(bp.x + fwd.x * ahead, bp.y + (tall ? lerp(o[4], 1.4, chapter) : o[4]), bp.z + fwd.z * ahead);
+        // კადრის წანაცვლება: ტელეფონზე ზემოთ, კომპიუტერზე პირველ ეკრანზე მარჯვნივ (ტექსტი მარცხნივაა)
+        const want = Math.round(tall ? h * 0.17 * chapter : -w * 0.13 * (1 - chapter));
+        if (want !== shift) { shift = want; if (tall) cam.setViewOffset(w, h, 0, want, w, h); else cam.setViewOffset(w, h, want, 0, w, h); }
         if (first) { cam.position.copy(camPos); lookS.copy(look); first = false; }
         cam.position.lerp(camPos, 1 - Math.exp(-dt * 4)); lookS.lerp(look, 1 - Math.exp(-dt * 5)); cam.lookAt(lookS);
         sky.position.copy(cam.position); stars.position.copy(cam.position);
@@ -337,6 +464,11 @@ function journey(canvas) {
         sun.intensity = lerp(2.6, 0.35, night); sun.color.setHSL(0.03, 0.9, lerp(0.75, 0.6, night));
         hemi.intensity = lerp(1.15, 0.45, night);
         stars.material.opacity = smooth(0.35, 0.85, ps);
+        moon.position.set(bp.x - 190, 150, bp.z - 520); moon.material.opacity = night * 0.95;
+        bus.night(0.3 + night * 0.7);
+        const sn = smooth(0.65, 0.72, ps) * (1 - smooth(0.83, 0.9, ps));
+        snow.visible = sn > 0.01;
+        if (snow.visible) { snowU.alpha.value = sn * 0.9; snowU.time.value = RM ? 0 : now / 1000; snow.position.set(bp.x, Math.max(0, bp.y - 2), bp.z); }
         moscow.visible = ps > 0.83; // მოსკოვი ჩანს მხოლოდ ბოლოს
         head.intensity = night * 60; bus.beam.material.opacity = 0.35 + night * 0.65;
         seaM.color.setHex(COL.sea).lerp(cA.set("#FF8A6B"), 0.12 * (1 - night));
