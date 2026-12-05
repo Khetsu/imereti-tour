@@ -1,0 +1,40 @@
+# საიტის ავტომატური აწყობა: ქალაქის გვერდებიდან გასული თარიღები ქრება,
+# ადმინიდან ატვირთული განრიგი კი გვერდებშიც იწერება. ხელით: Actions → საიტის განახლება → Run workflow.
+name: საიტის განახლება
+
+on:
+  schedule:
+    - cron: "10 21 * * *"   # 00:10 მოსკოვი (01:10 თბილისი)
+    - cron: "15 2 * * *"    # 06:15 თბილისი
+  push:
+    branches: [main]
+    paths: ["src/**", "js/**", "css/**", "tools/build.mjs", ".github/workflows/build.yml"]
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: build-site
+  cancel-in-progress: false
+
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 24
+      - run: node tools/build.mjs
+      - name: ცვლილებების ატვირთვა
+        run: |
+          git add -A
+          if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git commit -m "auto: გვერდების განახლება (გასვლის თარიღები)"
+          git pull --rebase origin main
+          git push origin HEAD:main
