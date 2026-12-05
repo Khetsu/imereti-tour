@@ -834,6 +834,9 @@ if (!webgl() || LITE) document.documentElement.classList.add("no3d");
 else {
     if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
     await new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 1200 }));
+    // Three.js (690 KB) იტვირთება მხოლოდ მაშინ, როცა გვერდზე 3D ტილო ჩანს (მთავარ გვერდზე აღარ არის).
+    const want = () => [...document.querySelectorAll(".phgl")].some(c => c.offsetParent !== null);
+    while (!want()) await new Promise(r => addEventListener("hashchange", () => setTimeout(r, 50), { once: true }));
     THREE = await import("./vendor/three.module.min.js");
     const live = new Map();
     const seen = new WeakMap();
@@ -848,7 +851,7 @@ else {
     }
     function scan() {
         // ღია გვერდის ტილოები (დამალულ გვერდებზე არაფერს ვხატავთ)
-        document.querySelectorAll("#gl, .phgl").forEach(c => { if (c.offsetParent !== null) make(c); });
+        document.querySelectorAll(".phgl").forEach(c => { if (c.offsetParent !== null) make(c); });
     }
     scan();
     addEventListener("hashchange", () => setTimeout(scan, 50));

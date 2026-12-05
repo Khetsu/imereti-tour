@@ -368,3 +368,42 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
 .art p a,.art li a{color:var(--coral,#ff6b5b);font-weight:700;text-decoration:underline;text-underline-offset:3px}
 
 .btn.tg{background:#229ed9;color:#fff}.btn.tg:hover{background:#1b8cc2}
+
+/* ======================================================================
+   პირველი ეკრანი: ნამდვილი ფოტო + მარშრუტი (3D-ის ნაცვლად)
+   ფოტო ნელა დიდდება, ხაზზე ავტობუსი მიდის ბათუმიდან მოსკოვამდე.
+   ყველა მოძრაობა მხოლოდ transform-ით: ვიდეობარათი ხატავს, პროცესორი თავისუფალია.
+   ====================================================================== */
+.hero2{position:relative;background:var(--navy3)}
+.hero2 .stage{position:relative;top:auto;height:auto;min-height:calc(100vh - var(--hdh,70px));min-height:calc(100svh - var(--hdh,70px));display:flex;flex-direction:column;justify-content:flex-end}
+.hero2 .hero-t{position:relative;inset:auto;flex:1;padding:40px 0 24px}
+.hph{position:absolute;inset:0;overflow:hidden}
+.hph img{display:block;width:100%;height:100%;object-fit:cover;object-position:50% 80%;transform-origin:65% 75%;animation:kb 26s ease-in-out infinite alternate;will-change:transform}
+@keyframes kb{from{transform:scale(1.03)}to{transform:scale(1.14) translate3d(-1.5%,-1%,0)}}
+.hero2 .shade{background:linear-gradient(90deg,rgba(13,23,48,.9),rgba(13,23,48,.55) 45%,rgba(13,23,48,.08) 75%),linear-gradient(0deg,rgba(13,23,48,.92),transparent 34%)}
+@media (max-width:759px){.hero2 .shade{background:linear-gradient(180deg,rgba(13,23,48,.8),rgba(13,23,48,.6) 45%,rgba(13,23,48,.15) 72%,rgba(13,23,48,.7))}.hph img{object-position:62% 72%}}
+
+/* მარშრუტი */
+.rmap{position:relative;z-index:1;padding:6px 0 52px}
+.rline{position:relative;height:3px;margin:0 30px;border-radius:3px;background:rgba(246,241,231,.25)}
+.rfill{position:absolute;inset:0;border-radius:3px;background:linear-gradient(90deg,var(--coral),#FFB547);transform-origin:left center;animation:rfill 10s cubic-bezier(.45,.05,.35,1) infinite}
+.rbus{position:absolute;left:0;right:0;top:0;height:0;animation:rbus 10s cubic-bezier(.45,.05,.35,1) infinite;will-change:transform}
+.rbus svg{position:absolute;left:-17px;top:-19px;width:34px;height:20px;filter:drop-shadow(0 4px 8px rgba(0,0,0,.45))}
+@keyframes rfill{0%{transform:scaleX(0);opacity:1}80%{transform:scaleX(1);opacity:1}100%{transform:scaleX(1);opacity:0}}
+@keyframes rbus{0%{transform:translate3d(0,0,0);opacity:0}4%{opacity:1}80%{transform:translate3d(100%,0,0);opacity:1}92%,100%{transform:translate3d(100%,0,0);opacity:0}}
+.rst{position:absolute;top:1px}
+.rst i{position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:var(--navy3);border:2px solid var(--cream);animation:rdot 10s ease-out infinite;animation-delay:calc(var(--i) * 1.333s)}
+.rst.end i{left:-7px;top:-7px;width:14px;height:14px;background:var(--coral);border-color:#fff}
+.rst.lars i{border-color:#9FD3FF}
+.rst b{position:absolute;top:14px;left:0;transform:translateX(-50%);white-space:nowrap;font:700 12px/1.2 var(--font);color:rgba(246,241,231,.88);text-shadow:0 2px 8px rgba(0,0,0,.5)}
+.rst.end b{color:#fff;font-weight:800}
+@keyframes rdot{0%{box-shadow:0 0 0 0 rgba(255,107,91,.9)}25%,100%{box-shadow:0 0 0 12px rgba(255,107,91,0)}}
+@media (max-width:759px){.rmap{padding-bottom:110px}.rline{margin:0 22px}.rst b{font-size:11px}.rst:nth-of-type(even) b{top:auto;bottom:26px}}
+.rm .hph img,.rm .rfill,.rm .rst i{animation:none}
+.rm .rbus{display:none}
+/* დიდ ეკრანზე: ტექსტი მარცხნივ მუქ ფონზე, ფოტო მარჯვნივ (ავტობუსი ტექსტის ქვეშ არ ექცევა) */
+@media (min-width:960px){
+  .hph{left:34%}
+  .hph img{object-position:30% 78%}
+  .hero2 .shade{background:linear-gradient(90deg,var(--navy3) 0,var(--navy3) 34%,rgba(13,23,48,.55) 44%,rgba(13,23,48,0) 62%),linear-gradient(0deg,rgba(13,23,48,.85),transparent 30%)}
+}

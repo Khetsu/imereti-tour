@@ -60,60 +60,25 @@
     });
 
     // ==================================================================
-    // 2. მოგზაურობა: ქალაქების ფანჯრები (ყოველ გაჩერებაზე თავისი ბარათი)
-    // STOPS: სად ჩანს თითო ქალაქი სქროლის 0..1 მონაკვეთზე (scene.js იგივეს იყენებს).
+    // 2. პირველი ეკრანი: მარშრუტის ხაზი ფოტოს ქვემოთ
+    // ქალაქები თანაბრად დგას ხაზზე (ბათუმი ... თბილისი, ლარსი, მოსკოვი).
+    // ავტობუსი და ხაზის შევსება მოძრაობს მხოლოდ CSS-ით (css/fx.css, „მარშრუტი“), ამიტომ პროცესორს თითქმის არ ტვირთავს.
     // ==================================================================
-    var STOPS = window.TRIP_STOPS = [0.08, 0.2, 0.32, 0.46, 0.6, 0.76, 0.93];
-    window.TRIP_P = 0;
-    var trip = $("trip"), heroT = $("heroT"), hint = $("hint"), chap = $("chap"), trail = $("trail");
+    var rline = $("rline");
     function chapRender() {
-        if (!chap) return;
-        var k = T[L], items = S.map(function (s, i) {
-            return { n: s[1][L], t: s[0], x: k["j" + i] };
+        if (!rline) return;
+        var k = T[L], names = S.map(function (s) { return s[1][L]; }).concat([k.jL, k.cMo]);
+        all(".rst", rline).forEach(function (d) { d.remove(); });
+        names.forEach(function (n, i) {
+            var d = document.createElement("span");
+            d.className = "rst" + (i == 0 || i == names.length - 1 ? " end" : "") + (i == names.length - 2 ? " lars" : "");
+            d.style.left = (i / (names.length - 1)) * 100 + "%";
+            d.style.setProperty("--i", i);
+            d.innerHTML = "<i></i><b>" + esc(n) + "</b>";
+            rline.appendChild(d);
         });
-        items.push({ n: k.jL, t: "", x: k.jLt });
-        items.push({ n: k.cMo, t: SC.ruTime || "", x: k.jMt });
-        chap.innerHTML = items.map(function (c, i) {
-            return '<article class="cw" data-side="' + (i % 2 ? "r" : "l") + '"><div class="cw-in"><small><i>' + String(i + 1).padStart(2, "0") + "</i>" + (i < S.length ? k.stp + (c.t ? " · " + c.t : "") : k.trk) + "</small><b>" + esc(c.n) + "</b><p>" + esc(c.x || "") + "</p></div></article>";
-        }).join("");
-        trail.querySelectorAll(".tdot").forEach(function (d) { d.remove(); });
-        STOPS.forEach(function (p, i) {
-            var d = document.createElement("i");
-            d.className = "tdot";
-            d.style.left = p * 100 + "%";
-            d.title = items[i].n;
-            trail.appendChild(d);
-        });
-        lastChap = -2;
     }
-    var lastChap = -2;
-    function tripTick() {
-        if (!trip || $("p-home").hidden) return;
-        var r = trip.getBoundingClientRect();
-        if (r.bottom < 0 || r.top > VH) return;
-        var p = clamp(-r.top / (trip.offsetHeight - VH), 0, 1);
-        window.TRIP_P = p;
-        trip.style.setProperty("--p", p.toFixed(4));
-        var h = clamp(1 - p * 14, 0, 1);
-        heroT.style.opacity = h;
-        heroT.style.transform = "translateY(" + (-(1 - h) * 60) + "px) scale(" + (0.94 + h * 0.06) + ")";
-        heroT.style.pointerEvents = h < 0.3 ? "none" : "";
-        hint.style.opacity = clamp(1 - p * 30, 0, 1);
-        var act = -1, best = 0.07;
-        STOPS.forEach(function (s, i) {
-            if (Math.abs(p - s) < best) { best = Math.abs(p - s); act = i; }
-        });
-        if (p > 0.97) act = STOPS.length - 1;
-        if (act != lastChap) {
-            lastChap = act;
-            all(".cw", chap).forEach(function (c, i) {
-                c.classList.toggle("on", i == act);
-                c.classList.toggle("past", i < act);
-            });
-            all(".tdot", trail).forEach(function (d, i) { d.classList.toggle("on", i <= act); });
-        }
-        trail.style.setProperty("--p", p.toFixed(4));
-    }
+    function tripTick() { }
 
     // ==================================================================
     // 3. ქალაქების ზოლი და „ფანჯრები“ (ჰორიზონტალური სქროლი)

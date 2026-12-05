@@ -81,15 +81,11 @@
 
     <!-- ===================== მთავარი გვერდი ===================== -->
     <div id="p-home">
-      <!-- პირველი ეკრანი: 3D მოგზაურობა. სქროლისას ავტობუსი მიდის ბათუმიდან მოსკოვამდე (js/scene.js), ქალაქების „ფანჯრები“ (js/fx.js) -->
-      <section class="trip" id="trip">
+      <!-- პირველი ეკრანი: ჩვენი ავტობუსის ნამდვილი ფოტო (ნელი გადიდება) და მარშრუტის ხაზი,
+           რომელზეც პატარა ავტობუსი მიდის ბათუმიდან მოსკოვამდე (ქალაქები: js/fx.js, სექცია 2). 3D აღარ არის: მსუბუქია ყველა მოწყობილობაზე -->
+      <section class="hero2" id="hero">
         <div class="stage">
-          <div class="sky" aria-hidden="true">
-            <svg class="mt m3" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V190l120-60 90 40 140-110 120 90 110-70 150 120 120-80 140 60 110-50 100 40v130z"/></svg>
-            <svg class="mt m2" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V220l160-70 110 50 160-120 140 100 150-60 130 80 170-90 180 110v100z"/></svg>
-            <svg class="mt m1" viewBox="0 0 1200 300" preserveAspectRatio="none"><path d="M0 300V250l200-40 180 30 220-50 200 40 220-30 180 40v60z"/></svg>
-          </div>
-          <canvas id="gl" aria-hidden="true"></canvas>
+          <div class="hph" aria-hidden="true"><img src="{{B}}images/real/bus-verhoeven-hotel.jpg" alt="" width="900" height="1200" fetchpriority="high" decoding="async"></div>
           <div class="shade" aria-hidden="true"></div>
           <div class="w hero-t" id="heroT">
             <span class="chip live"><i class="dot"></i><span><span data-i="nx1"></span>:</span> <b id="d1"></b></span>
@@ -99,9 +95,7 @@
             <div class="cd" id="cd" aria-live="off"></div>
             <div class="ctas"><a class="btn coral mag" href="#book"><span data-i="cta"></span><svg><use href="#i-arrow"/></svg></a><a class="btn ghost" data-href="schedule" data-i="nv2"></a></div>
           </div>
-          <div class="hint" id="hint" aria-hidden="true"><i></i><span data-i="scrl"></span></div>
-          <div class="chap" id="chap"></div>
-          <div class="trail" id="trail" aria-hidden="true"><i class="tbar"></i><i class="tbus"></i></div>
+          <div class="w rmap" aria-hidden="true"><div class="rline" id="rline"><i class="rfill"></i><i class="rbus"><svg width="34" height="20" viewBox="0 0 32 18"><rect x="1" y="1" width="30" height="13" rx="3.5" fill="#fff"/><path d="M4 4h18v5H4z" fill="#14213D" opacity=".85"/><path d="M24 4h4.5v6H24z" fill="#14213D" opacity=".85"/><path d="M1 11h30" stroke="#FF6B5B" stroke-width="2"/><circle cx="8" cy="15" r="2.6" fill="#0D1730"/><circle cx="24" cy="15" r="2.6" fill="#0D1730"/></svg></i></div></div>
         </div>
       </section>
 
