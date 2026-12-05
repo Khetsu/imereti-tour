@@ -497,3 +497,5 @@ body[data-page="new-year"]::after{top:-240px;background:radial-gradient(circle a
   .phd3::before,.ft::after{display:none}
   body[data-page="new-year"]::after{animation:none}
 }
+/* ლარსის გვერდები: ბილეთისკენ მიმავალი ზოლი */
+.lars-cta{display:block;margin:0 0 20px;padding:14px 18px;border-radius:16px;background:linear-gradient(135deg,var(--coral),#FFB547);color:var(--navy);font-weight:700;text-decoration:none;box-shadow:0 14px 28px -18px rgba(13,23,48,.6)}
