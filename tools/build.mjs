@@ -346,11 +346,23 @@ function routeIntro(c, l) {
       `Parcels from ${n} to Moscow`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
 }
 // თბილისის გვერდები (ყველაზე ხშირად ეძებენ): დადასტურებული თარიღები. 31 დეკემბრის შემდეგ განაახლე ან წაშალე.
-const TBD = (c, l) => c.i !== 4 || l === "en" ? "" : l === "ka"
-  ? (c.rev ? "მოსკოვი თბილისი ავტობუსი: დეკემბერში მოსკოვიდან გასვლა შაბათს და სამშაბათს (5, 8, 12, 15, 19, 22, 26 და 29), მეტრო „ანინოდან“."
-    : "თბილისი მოსკოვი ავტობუსი: დეკემბერში თბილისიდან გასვლა ოთხშაბათს და შაბათს (5, 9, 12, 16, 19, 23, 26 და 30), " + CFG.stops[4] + "-ზე, დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან).")
-  : (c.rev ? "Автобус Москва — Тбилиси: в декабре отправление из Москвы по субботам и вторникам (5, 8, 12, 15, 19, 22, 26 и 29), от метро «Аннино»."
-    : "Автобус Тбилиси — Москва: в декабре отправление из Тбилиси по средам и субботам (5, 9, 12, 16, 19, 23, 26 и 30) в " + CFG.stops[4] + ", аллея Давида Агмашенебели 29 (у «Мари маркет»).");
+const TODAY = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10); // თბილისის დრო
+// დარჩენილი თარიღები: საქართველოდან დღევანდელი რეისი უკვე გასულია, მოსკოვიდან ჯერ არა
+const left = (list, rev) => list.map(d => [d, "2026-12-" + String(d).padStart(2, "0")]).filter(([, iso]) => rev ? iso >= TODAY : iso > TODAY).map(([d]) => d);
+const andList = (a, and) => a.length > 1 ? a.slice(0, -1).join(", ") + and + a.at(-1) : String(a[0]);
+const MSK_DEC = left([5, 8, 12, 15, 19, 22, 26, 29], true), GEO_DEC = left([5, 9, 12, 16, 19, 23, 26, 30], false);
+const TBD = (c, l) => {
+  if (c.i !== 4 || l === "en") return "";
+  const list = c.rev ? MSK_DEC : GEO_DEC;
+  if (!list.length) return "";
+  const d = andList(list, l === "ka" ? " და " : " и ");
+  if (l === "ka") return c.rev
+    ? `მოსკოვი თბილისი ავტობუსი: დეკემბერში მოსკოვიდან გასვლა შაბათს და სამშაბათს (${d}), მეტრო „ანინოდან“.`
+    : `თბილისი მოსკოვი ავტობუსი: დეკემბერში თბილისიდან გასვლა ოთხშაბათს და შაბათს (${d}), ${CFG.stops[4]}-ზე, დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან).`;
+  return c.rev
+    ? `Автобус Москва — Тбилиси: в декабре отправление из Москвы по субботам и вторникам (${d}), от метро «Аннино».`
+    : `Автобус Тбилиси — Москва: в декабре отправление из Тбилиси по средам и субботам (${d}) в ${CFG.stops[4]}, аллея Давида Агмашенебели 29 (у «Мари маркет»).`;
+};
 const introHtml = (c, l) => { const x = routeIntro(c, l); const d = TBD(c, l); return `<article class="prose art rt-intro">${d ? `<p><b>${esc(d)}</b></p>` : ""}<h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
 const IMQ = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
@@ -465,10 +477,13 @@ async function page(l, id, city) {
   html = html.replace("</head>", "    " + ld + "\n  </head>");
   const out = join(ROOT, lp(l), pth, "index.html");
   await mkdir(dirname(out), { recursive: true });
+  // sitemap-ის lastmod-ისთვის: შეიცვალა თუ არა გვერდი (ფაილების ?v= ვერსია არ ითვლება)
+  const norm = x => x.replace(/\r/g, "").replace(/\?v=[\w-]+/g, "");
+  if (norm(await readFile(out, "utf8").catch(() => "")) !== norm(html)) CHANGED.add(U);
   await writeFile(out, html);
   return U;
 }
-const ALL = [];
+const ALL = [], CHANGED = new Set();
 for (const l of LANGS) {
   for (const id of Object.keys(pages)) ALL.push([await page(l, id), id === "home" ? "1.0" : "0.8", path(id)]);
   for (const c of CITY.concat(CITYR)) ALL.push([await page(l, null, c), "0.9", "bus/" + c.slug + "/"]);
@@ -476,7 +491,8 @@ for (const l of LANGS) {
 console.log("✓", ALL.length, "pages");
 
 // sitemap.xml (ყველა ენა, თარგმანების კავშირით)
-const day = new Date().toISOString().slice(0, 10);
+const oldMap = await readFile(join(ROOT, "sitemap.xml"), "utf8").catch(() => "");
+const WAS = Object.fromEntries([...oldMap.matchAll(/<loc>([^<]+)<\/loc><lastmod>([^<]+)</g)].map(m => [m[1], m[2]]));
 await writeFile(join(ROOT, "sitemap.xml"), '<?xml version="1.0" encoding="UTF-8"?>\n<urlset xmlns="http://www.sitemaps.org/schemas/sitemap/0.9" xmlns:xhtml="http://www.w3.org/1999/xhtml">\n' +
-  ALL.map(([u, pr, pth]) => `  <url><loc>${u}</loc><lastmod>${day}</lastmod><priority>${pr}</priority>` + LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE + lp(x) + pth}"/>`).join("") + "</url>").join("\n") + "\n</urlset>\n");
+  ALL.map(([u, pr, pth]) => `  <url><loc>${u}</loc><lastmod>${CHANGED.has(u) ? TODAY : WAS[u] || TODAY}</lastmod><priority>${pr}</priority>` + LANGS.map(x => `<xhtml:link rel="alternate" hreflang="${x}" href="${SITE + lp(x) + pth}"/>`).join("") + "</url>").join("\n") + "\n</urlset>\n");
 console.log("✓ sitemap.xml (" + ALL.length + " URLs)");

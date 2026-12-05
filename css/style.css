@@ -194,7 +194,7 @@ h1,h2,h3{letter-spacing:-.01em}
 /* 9. შიდა გვერდები */
 .phd{padding:34px 0 32px;margin-bottom:28px;color:var(--cream);background:radial-gradient(700px 300px at 100% 0,rgba(255,107,91,.2),transparent 60%),linear-gradient(180deg,var(--navy),var(--navy3))}
 
-.phd h1{margin:8px 0 0;font:900 clamp(30px,6vw,52px)/1.08 var(--font);color:#fff}
+.phd h1,.phd .ah{margin:8px 0 0;font:900 clamp(30px,6vw,52px)/1.08 var(--font);color:#fff}
 .phd .sub{color:rgba(246,241,231,.72)}
 .pg{padding-bottom:40px}
 .gal{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -329,7 +329,7 @@ html.lbo{overflow:hidden}
 
 /* ტელეფონი: გვერდის დიდი სათაური ეკრანში ეტევა; განრიგის დაფის ასოები უფრო მჭიდროდ */
 @media (max-width:759px){
-  .phd h1{font-size:clamp(25px,7.2vw,30px);overflow-wrap:break-word}
+  .phd h1,.phd .ah{font-size:clamp(25px,7.2vw,30px);overflow-wrap:break-word}
   .board .fl{margin:0;padding:1px .6px}
 }
 
