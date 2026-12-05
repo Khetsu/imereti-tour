@@ -927,10 +927,21 @@ document.addEventListener("click", function (e) {
 
 // ჯავშნების ცხრილი (Google Sheets): WhatsApp-ის ღილაკზე დაჭერისას ჯავშანი ცხრილშიც იწერება.
 // მისამართი: js/schedule-config.js → "sheet". ცარიელი = არ იგზავნება.
+// საიდან მოვიდა: ბმულზე ?utm_source=fb&utm_campaign=ჯგუფი. ახსოვს ამ ვიზიტის ბოლომდე და ცხრილში "src" სვეტში იწერება.
+var UTM = "";
+try {
+    var uq = new URLSearchParams(location.search), us = uq.get("utm_source"), uc = uq.get("utm_campaign");
+    if (us || uc)
+        sessionStorage.setItem("utm", [us, uc].filter(Boolean).join("/").replace(/[^\w\-\/]/g, "").slice(0, 60));
+    UTM = sessionStorage.getItem("utm") || "";
+}
+catch (e) { }
 function sheetLog(d) {
     if (!SC.sheet)
         return;
     d.k = "it-2026";
+    if (UTM)
+        d.src = (d.src ? d.src + " " : "") + "[" + UTM + "]";
     d.lang = L;
     d.page = location.pathname;
     var body = JSON.stringify(d);
