@@ -63,9 +63,9 @@ for (tl in T3)
 
 var S = [["00:00", {
             ka: "ბათუმი", ru: "Батуми", en: "Batumi"
-        }], ["00:30", {
-            ka: "ქობულეთი", ru: "Кобулети", en: "Kobuleti"
         }], ["01:00", {
+            ka: "ქობულეთი", ru: "Кобулети", en: "Kobuleti"
+        }], ["02:00", {
             ka: "ფოთი", ru: "Поти", en: "Poti"
         }], ["03:00", {
             ka: "ქუთაისი", ru: "Кутаиси", en: "Kutaisi"
@@ -87,7 +87,7 @@ var BANK = ["GE28BG0000000613796712", "GE62TB7216445061100102"];
 SC.days = SC.days || {
     ge: [3, 6], ru: [2, 6]
 };
-SC.stops = SC.stops || ["00:00", "00:30", "01:00", "03:00", "06:00"];
+SC.stops = SC.stops || ["00:00", "01:00", "02:00", "03:00", "06:00"];
 SC.cancel = SC.cancel || [];
 SC.add = SC.add || [];
 SC.ruTime = SC.ruTime || "";
