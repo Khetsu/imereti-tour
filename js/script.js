@@ -796,19 +796,23 @@ acr();
 // 13. სტატისტიკა (Google Analytics + Yandex Metrica)
 // ======================================================================
 
+// ქუქების თანხმობა: "y" = ვეთანხმები, "n" = უარი, null = ჯერ არ აურჩევია (ბანერი ჩანს).
+// Google Analytics იტვირთება ყოველთვის, მაგრამ თანხმობამდე ქუქებს არ წერს (Consent Mode v2, იხ. <head>).
+// Yandex Metrica იტვირთება მხოლოდ თანხმობის შემდეგ.
+var CK = null;
+try { CK = localStorage.getItem("ck"); } catch (e) { }
+window.dataLayer = window.dataLayer || [];
+if (!window.gtag) window.gtag = function () { dataLayer.push(arguments); };
 if (SC.ga) {
     var gs = document.createElement("script");
     gs.async = 1;
     gs.src = "https://www.googletagmanager.com/gtag/js?id=" + encodeURIComponent(SC.ga);
     document.head.appendChild(gs);
-    window.dataLayer = window.dataLayer || [];
-    window.gtag = function () {
-        dataLayer.push(arguments);
-    };
     gtag("js", new Date());
     gtag("config", SC.ga);
 }
-if (SC.ym) {
+function loadYm() {
+    if (!SC.ym || window.ym) return;
     (function (m, e, t, r, i, k, a) {
         m[i] = m[i] || function () { (m[i].a = m[i].a || []).push(arguments); };
         m[i].l = 1 * new Date();
@@ -816,6 +820,43 @@ if (SC.ym) {
     })(window, document, "script", "https://mc.yandex.ru/metrika/tag.js?id=" + SC.ym, "ym");
     ym(SC.ym, "init", { ssr: true, clickmap: true, referrer: document.referrer, url: location.href, accurateTrackBounce: true, trackLinks: true });
 }
+if (CK == "y") loadYm();
+
+// ქუქების ბანერი (სამ ენაზე). ფეხში ბმული „ქუქები“ ბანერს თავიდან აჩენს.
+var CKT = {
+    ka: { t: "ვიყენებთ ქუქებს სტატისტიკისთვის, რომ საიტი უკეთესი გავხადოთ. ჯავშანი და საიტი ქუქების გარეშეც მუშაობს.", y: "ვეთანხმები", n: "უარი", s: "ქუქები" },
+    ru: { t: "Мы используем cookies для статистики, чтобы улучшать сайт. Бронирование работает и без cookies.", y: "Принять", n: "Отклонить", s: "Cookies" },
+    en: { t: "We use cookies for statistics to improve the site. Booking works without cookies too.", y: "Accept", n: "Decline", s: "Cookies" }
+};
+function ckSet(v) {
+    CK = v;
+    try { localStorage.setItem("ck", v); } catch (e) { }
+    var g = v == "y" ? "granted" : "denied";
+    gtag("consent", "update", { ad_storage: g, ad_user_data: g, ad_personalization: g, analytics_storage: g });
+    if (v == "y") loadYm();
+    var b = $("ckb");
+    if (b) b.remove();
+}
+function ckBar() {
+    if ($("ckb")) return;
+    var t = CKT[L] || CKT.ka, d = document.createElement("div");
+    d.className = "ckb";
+    d.id = "ckb";
+    d.setAttribute("role", "dialog");
+    d.setAttribute("aria-label", t.s);
+    d.innerHTML = "<p>🍪 " + t.t + '</p><div><button type="button" class="btn ckn">' + t.n + '</button><button type="button" class="btn coral cky">' + t.y + "</button></div>";
+    d.querySelector(".cky").onclick = function () { ckSet("y"); };
+    d.querySelector(".ckn").onclick = function () { ckSet("n"); };
+    document.body.appendChild(d);
+}
+(function () {
+    var a = $("ckset");
+    if (a) {
+        a.textContent = (CKT[L] || CKT.ka).s;
+        a.onclick = function (e) { e.preventDefault(); ckBar(); };
+    }
+    if (!CK) setTimeout(ckBar, 1200);
+})();
 // მიზნები (ორივე სტატისტიკაში): whatsapp_click, phone_click, booking_request, parcel_request
 function goal(n) {
     try { if (window.gtag) gtag("event", n); } catch (e) { }
