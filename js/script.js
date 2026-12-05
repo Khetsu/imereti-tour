@@ -153,6 +153,11 @@ function trips(kind, n) {
     });
     return o.slice(0, n);
 }
+// ქალაქის გვერდების "უახლოესი გასვლები": გასული თარიღი მაშინვე ქრება, გვერდის თავიდან აწყობას არ ელოდება.
+Array.prototype.forEach.call(document.querySelectorAll(".rt-dates li[data-until]"), function (li) {
+    if (+li.getAttribute("data-until") <= Date.now())
+        li.parentNode.removeChild(li);
+});
 // მომენტი → საათი:წუთი მითითებულ დროის სარტყელში (მაგ. "06:00").
 function hm(t, tz) {
     return new Intl.DateTimeFormat("en-GB", {

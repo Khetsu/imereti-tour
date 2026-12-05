@@ -305,6 +305,10 @@ html.lbo{overflow:hidden}
 #heroT h1 .h1k{display:block;margin-bottom:8px;font-size:clamp(14px,1.6vw,18px);letter-spacing:.16em;text-transform:uppercase;color:var(--coral)}
 /* მარშრუტის გვერდის აღწერა */
 .rt-intro{margin:28px 0 8px}
+.rt-next{margin:0 0 22px}
+.rt-next p{margin:0 0 10px}
+.art ul.rt-dates{list-style:none;margin:0;padding:0;display:flex;flex-wrap:wrap;gap:8px}
+.rt-dates li{padding:8px 14px;border-radius:999px;background:var(--paper);color:var(--navy);border:1.5px solid rgba(20,33,61,.14);font-weight:700;font-size:14px}
 #about .rt-other{margin-bottom:8px}
 
 /* ტელეფონი: ავტობუსების ფოტოები — თითით გადაფურცვლა */

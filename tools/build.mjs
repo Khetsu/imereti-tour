@@ -21,18 +21,20 @@ import { createHash } from "node:crypto";
 import { readFileSync, existsSync } from "node:fs";
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), "..");
+// ყველა ფაილი LF-ით იკითხება: Windows-ზეც და GitHub-ზეც აწყობამ ზუსტად ერთი შედეგი უნდა მოგვცეს
+const text = f => readFileSync(join(ROOT, f), "utf8").replace(/\r\n/g, "\n");
 const SITE = "https://www.imeretitour.com/";
 const PHONE = "+995598808022";
 const LANGS = ["ka", "ru", "en"];
 const LOCALE = { ka: "ka_GE", ru: "ru_RU", en: "en_US" };
-const tpl = await readFile(join(ROOT, "src/template.html"), "utf8");
+const tpl = text("src/template.html");
 // Google My Maps ბმული ყველა გაჩერებით (src/stops-map.txt)
-const STOPSMAP = existsSync(join(ROOT, "src/stops-map.txt")) ? readFileSync(join(ROOT, "src/stops-map.txt"), "utf8").trim() : "https://www.imeretitour.com/";
-const pages = JSON.parse(await readFile(join(ROOT, "src/pages.json"), "utf8"));
+const STOPSMAP = existsSync(join(ROOT, "src/stops-map.txt")) ? text("src/stops-map.txt").trim() : "https://www.imeretitour.com/";
+const pages = JSON.parse(text("src/pages.json"));
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // ტექსტები js/script.js-დან (T, T2, T3)
-const js = await readFile(join(ROOT, "js/script.js"), "utf8");
+const js = text("js/script.js");
 function grab(name) {
   const i = js.indexOf(`var ${name} = {`);
   if (i < 0) return {};
@@ -51,7 +53,7 @@ const TX = Object.fromEntries(LANGS.map(l => [l, Object.assign({}, ...TT.map(t =
 // ცარიელი „ნაკვალევით“ — მხოლოდ ის id-ები რჩება, რომლებსაც js იყენებს ($("…")), რომ კოდი არ გაფუჭდეს.
 // მთავარიდან სხვა გვერდებზე რჩება მხოლოდ დაჯავშნის ფორმა (#book) და კონტაქტი (#contact).
 const JSIDS = new Set(["js/script.js", "js/fx.js", "js/scene.js"].flatMap(f =>
-  existsSync(join(ROOT, f)) ? [...readFileSync(join(ROOT, f), "utf8").matchAll(/\$\("([A-Za-z0-9-]+)"\)/g)].map(m => m[1]) : []));
+  existsSync(join(ROOT, f)) ? [...text(f).matchAll(/\$\("([A-Za-z0-9-]+)"\)/g)].map(m => m[1]) : []));
 const VOID = new Set(["input", "img", "br", "hr", "source", "meta", "link"]);
 function stubs(block) {
   const out = [];
@@ -154,8 +156,8 @@ function grabArr(name) {
   }
 }
 const STOPS = grabArr("S");
-const MAPS = await readFile(join(ROOT, "src/maps.html"), "utf8"); // გაჩერებების რუკები (თბილისი, მოსკოვი)
-const cfgSrc = await readFile(join(ROOT, "js/schedule-config.js"), "utf8");
+const MAPS = text("src/maps.html"); // გაჩერებების რუკები (თბილისი, მოსკოვი)
+const cfgSrc = text("js/schedule-config.js");
 const CFG = Function("var window={};" + cfgSrc + ";return window.SCHEDULE")();
 const dnames = (a, l) => a.slice().sort((a, b) => (a || 7) - (b || 7))
   .map(d => new Intl.DateTimeFormat(l, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + d)))).join(", ");
@@ -345,25 +347,93 @@ function routeIntro(c, l) {
     : [`How to get from ${n} to Moscow by bus`, `The Imereti Tour bus from ${n} to Moscow leaves ${days("ge", "en", t)} at ${t}. It crosses the border at Upper Lars and arrives at Annino metro in Moscow (MKAD 33 km) in about a day and a half. A ticket is ${PR} GEL (${RUB} RUB), 30 kg of luggage free, extra ${KG} GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
       `Parcels from ${n} to Moscow`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
 }
-// თბილისის გვერდები (ყველაზე ხშირად ეძებენ): დადასტურებული თარიღები. 31 დეკემბრის შემდეგ განაახლე ან წაშალე.
-const TODAY = new Date(Date.now() + 4 * 3600e3).toISOString().slice(0, 10); // თბილისის დრო
-// დარჩენილი თარიღები: საქართველოდან დღევანდელი რეისი უკვე გასულია, მოსკოვიდან ჯერ არა
-const left = (list, rev) => list.map(d => [d, "2026-12-" + String(d).padStart(2, "0")]).filter(([, iso]) => rev ? iso >= TODAY : iso > TODAY).map(([d]) => d);
-const andList = (a, and) => a.length > 1 ? a.slice(0, -1).join(", ") + and + a.at(-1) : String(a[0]);
-const MSK_DEC = left([5, 8, 12, 15, 19, 22, 26, 29], true), GEO_DEC = left([5, 9, 12, 16, 19, 23, 26, 30], false);
-const TBD = (c, l) => {
-  if (c.i !== 4 || l === "en") return "";
-  const list = c.rev ? MSK_DEC : GEO_DEC;
-  if (!list.length) return "";
-  const d = andList(list, l === "ka" ? " და " : " и ");
-  if (l === "ka") return c.rev
-    ? `მოსკოვი თბილისი ავტობუსი: დეკემბერში მოსკოვიდან გასვლა შაბათს და სამშაბათს (${d}), მეტრო „ანინოდან“.`
-    : `თბილისი მოსკოვი ავტობუსი: დეკემბერში თბილისიდან გასვლა ოთხშაბათს და შაბათს (${d}), ${CFG.stops[4]}-ზე, დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან).`;
-  return c.rev
-    ? `Автобус Москва — Тбилиси: в декабре отправление из Москвы по субботам и вторникам (${d}), от метро «Аннино».`
-    : `Автобус Тбилиси — Москва: в декабре отправление из Тбилиси по средам и субботам (${d}) в ${CFG.stops[4]}, аллея Давида Агмашенебели 29 (у «Мари маркет»).`;
+// ---------------------------------------------------------------------
+// უახლოესი გასვლები ქალაქის გვერდებზე. თარიღები კვირის დღეებიდან ითვლება (js/schedule-config.js),
+// გაუქმებული და დამატებული რეისების გათვალისწინებით. გასული თარიღი ქრება: აწყობისას აქ,
+// ბრაუზერში კი js/script.js-ში (data-until). საიტს GitHub ყოველდღე თავიდან აწყობს.
+// ---------------------------------------------------------------------
+const NOW = process.env.BUILD_NOW ? Date.parse(process.env.BUILD_NOW) : Date.now(); // BUILD_NOW მხოლოდ შესამოწმებლად
+const TODAY = new Date(NOW + 4 * 3600e3).toISOString().slice(0, 10); // თბილისის დრო
+const NEXT_N = 8; // კვირაში 2 რეისით ≈ 4 კვირა
+const mins = x => { const [h, m] = x.split(":"); return +h * 60 + +m; };
+const WK_KA = grabArr("WK");
+const MN_KA = ["იანვარი", "თებერვალი", "მარტი", "აპრილი", "მაისი", "ივნისი", "ივლისი", "აგვისტო", "სექტემბერი", "ოქტომბერი", "ნოემბერი", "დეკემბერი"];
+
+// rev = მოსკოვიდან; stop = გაჩერების ნომერი (0 = ბათუმი). აბრუნებს { until, d } სიას.
+function nextDates(rev, stop) {
+  const kind = rev ? "ru" : "ge", off = (rev ? 3 : 4) * 36e5, base = (rev ? CFG.ruTime : CFG.stops[0]) || "00:00";
+  const at = (ds, tm) => Date.parse(ds + "T" + tm + ":00Z") - off;
+  const trips = [];
+  for (let i = -1; i < 120; i++) {
+    const day = new Date(NOW + off + i * 864e5), ds = day.toISOString().slice(0, 10);
+    if (CFG.days[kind].includes(day.getUTCDay()) && !(CFG.cancel || []).includes(kind + "-" + ds)) trips.push(at(ds, base));
+  }
+  for (const a of CFG.add || []) if (a.k === kind) trips.push(at(a.date, a.time || base));
+  const shift = rev ? 0 : (mins(CFG.stops[stop]) - mins(CFG.stops[0])) * 6e4;
+  return [...new Set(trips.map(t => t + shift))].sort((a, b) => a - b)
+    .map(t => {
+      // მოსკოვიდან გასვლის საათი მითითებული არ არის: თარიღი დღის ბოლომდე რჩება
+      const until = rev ? t + 864e5 : t;
+      // საქართველოდან 00:00-ზე გასვლა საიტზე წინა დღით იწერება ("სამშაბათი ... ღამის 00:00")
+      const night = !rev && new Date(t + off).toISOString().slice(11, 16) === "00:00";
+      return { until, d: new Date(t + off - (night ? 6e4 : 0)) };
+    })
+    .filter(x => x.until > NOW).slice(0, NEXT_N);
+}
+
+const intl = (l, o) => new Intl.DateTimeFormat(l === "ru" ? "ru-RU" : "en-GB", { ...o, timeZone: "UTC" });
+const monthName = (d, l) => l === "ka" ? MN_KA[d.getUTCMonth()] : intl(l, { day: "numeric", month: "long" }).formatToParts(d).find(p => p.type === "month").value;
+const dayLabel = (d, l) => (l === "ka" ? WK_KA[d.getUTCDay()] : intl(l, { weekday: "long" }).format(d)) + ", " + d.getUTCDate() + " " + monthName(d, l);
+const AND = { ka: " და ", ru: " и ", en: " and " };
+const andList = (a, l) => a.length > 1 ? a.slice(0, -1).join(", ") + AND[l] + a.at(-1) : String(a[0]);
+// "9, 12 და 16 დეკემბერი, 2 იანვარი"
+const dateList = (list, l) => {
+  const groups = [];
+  for (const { d } of list) {
+    const g = groups.at(-1);
+    if (g && g.d.getUTCMonth() === d.getUTCMonth()) g.days.push(d.getUTCDate()); else groups.push({ d, days: [d.getUTCDate()] });
+  }
+  return groups.map(g => andList(g.days, l) + " " + monthName(g.d, l)).join(", ");
 };
-const introHtml = (c, l) => { const x = routeIntro(c, l); const d = TBD(c, l); return `<article class="prose art rt-intro">${d ? `<p><b>${esc(d)}</b></p>` : ""}<h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
+const WD = {
+  ka: ["კვირას", "ორშაბათს", "სამშაბათს", "ოთხშაბათს", "ხუთშაბათს", "პარასკევს", "შაბათს"],
+  ru: ["воскресеньям", "понедельникам", "вторникам", "средам", "четвергам", "пятницам", "субботам"],
+  en: ["Sunday", "Monday", "Tuesday", "Wednesday", "Thursday", "Friday", "Saturday"]
+};
+const wdays = (arr, l) => ({ ka: "", ru: "по ", en: "every " })[l] + andList([...arr].sort((a, b) => (a || 7) - (b || 7)).map(d => WD[l][d]), l);
+
+// წინადადება: რომელ დღეებში, რომელ საათზე და საიდან გადის
+function nextHead(c, l) {
+  const n = c.n[l], t = CFG.stops[c.i], night = !c.rev && t === "00:00", tb = c.i === 4;
+  const w = wdays(c.rev ? CFG.days.ru : night ? CFG.days.ge.map(d => (d + 6) % 7) : CFG.days.ge, l);
+  if (c.rev) return ({
+    ka: (tb ? "მოსკოვი თბილისი ავტობუსი" : "ავტობუსი მოსკოვიდან " + kaLoc(n)) + " გადის " + w + ", მეტრო „ანინოდან“.",
+    ru: "Автобус Москва — " + n + ": отправление " + w + " от метро «Аннино».",
+    en: "Moscow to " + n + " bus: departures " + w + " from Annino metro."
+  })[l];
+  return ({
+    ka: (tb ? "თბილისი მოსკოვი ავტობუსი" : "ავტობუსი " + kaAbl(n) + " მოსკოვამდე") + " გადის " + w + ", " + (night ? "ღამის " : "") + t + "-ზე" + (tb ? ", დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან)" : "") + ".",
+    ru: "Автобус " + n + " — Москва: отправление " + w + (night ? " ночью в " : " в ") + t + (tb ? ", аллея Давида Агмашенебели 29 (у «Мари маркет»)" : "") + ".",
+    en: n + " to Moscow bus: departures " + w + (night ? " at night, " : " at ") + t + "."
+  })[l];
+}
+const NEXT_T = { ka: "უახლოესი გასვლები:", ru: "Ближайшие рейсы:", en: "Next departures:" };
+const nextBlock = (c, l) => {
+  const list = nextDates(c.rev, c.i);
+  if (!list.length) return "";
+  return '<div class="rt-next"><p><b>' + esc(nextHead(c, l)) + "</b></p><p>" + NEXT_T[l] + '</p><ul class="rt-dates">' + list.map(x => '<li data-until="' + x.until + '">' + esc(dayLabel(x.d, l)) + "</li>").join("") + "</ul></div>";
+};
+// თბილისის გვერდების აღწერა Google-ისთვის (ყველაზე ხშირად ეძებენ): მოკლე, 4 უახლოესი თარიღით
+const tbDesc = (c, l) => {
+  if (c.i !== 4 || l === "en") return "";
+  const list = nextDates(c.rev, c.i).slice(0, 4);
+  if (!list.length) return "";
+  const price = (c.rev ? CFG.price.ru : CFG.price.ge) + " " + CFG.cur + " (" + RUB + " ₽)";
+  const w = wdays(c.rev ? CFG.days.ru : CFG.days.ge, l);
+  if (l === "ka") return (c.rev ? "მოსკოვი თბილისი" : "თბილისი მოსკოვი") + " ავტობუსი გადის " + w + (c.rev ? "" : ", " + CFG.stops[4] + "-ზე") + ". უახლოესი: " + dateList(list, l) + ". ბილეთი " + price + ", 30 კგ ბარგი უფასოა.";
+  return "Автобус " + (c.rev ? "Москва — Тбилиси" : "Тбилиси — Москва") + ": отправление " + w + (c.rev ? "" : " в " + CFG.stops[4]) + ". Ближайшие рейсы: " + dateList(list, l) + ". Билет " + price + ", 30 кг багажа бесплатно.";
+};
+const introHtml = (c, l) => { const x = routeIntro(c, l); return `<article class="prose art rt-intro">${nextBlock(c, l)}<h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
 const IMQ = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
 const TBQ = lg => { const d = l => days("ge", l, CFG.stops[4]), t = CFG.stops[4]; return {
@@ -426,14 +496,14 @@ const routesNav = (l, LB) => `<nav class="w ft-routes" aria-label="Routes">${CIT
 
 async function page(l, id, city) {
   const K = TX[l], home = id === "home";
-  const p = city ? { title: RTX(city)[l](city).title, desc: TBD(city, l) ? TBD(city, l) + " " + (l === "ka" ? "ბილეთი 200 ₾ (" + RUB + " ₽), 30 კგ ბარგი უფასოა." : "Билет 200 ₾ (" + RUB + " ₽), 30 кг багажа бесплатно.") : RTX(city)[l](city).desc } : meta(id, l);
+  const p = city ? { title: RTX(city)[l](city).title, desc: tbDesc(city, l) || RTX(city)[l](city).desc } : meta(id, l);
   const pth = city ? "bus/" + city.slug + "/" : path(id);
   const depth = (l === "ka" ? 0 : 1) + pth.split("/").filter(Boolean).length;
   const B = "../".repeat(depth), LB = B + lp(l), U = SITE + lp(l) + pth;
   let html = tpl
     .replace(/<!-- იმერეთი ტური · შაბლონი[\s\S]*?-->\n/, "<!-- იმერეთი ტური · ეს ფაილი იქმნება src/template.html-დან (node tools/build.mjs). ხელით ნუ შეცვლი. -->\n")
     // ფაილის ვერსია (?v=…): ცვლილების შემდეგ ბრაუზერი ძველ js/css-ს აღარ აიღებს ქეშიდან
-    .replace(/\{\{B\}\}((?:css|js)\/[\w.-]+\.(?:css|js))"/g,(m, f) => existsSync(join(ROOT, f)) ? "{{B}}" + f + "?v=" + createHash("md5").update(readFileSync(join(ROOT, f))).digest("hex").slice(0, 8) + "\"" : m)
+    .replace(/\{\{B\}\}((?:css|js)\/[\w.-]+\.(?:css|js))"/g,(m, f) => existsSync(join(ROOT, f)) ? "{{B}}" + f + "?v=" + createHash("md5").update(text(f)).digest("hex").slice(0, 8) + "\"" : m)
     .replaceAll("{{B}}", B)
     .replaceAll("{{PAGE}}", city ? "bus/" + city.slug : home ? "" : id)
     .replaceAll("{{TITLE}}", esc(p.title))
