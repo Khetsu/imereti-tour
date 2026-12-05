@@ -189,7 +189,7 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
 .phgl.on{opacity:1}
 @media (max-width:759px){.phd3{min-height:400px}}
 /* ტელეფონზე 3D-ის ნაცვლად ფოტო: სათაური სუფთად იკითხება და three.js (690 KB) აღარ იტვირთება */
-@media (max-width:759px){.phd3{min-height:290px;background:linear-gradient(180deg,rgba(13,23,48,.35),rgba(13,23,48,.55) 45%,rgba(13,23,48,.92)),url(../images/real/bus-verhoeven-hotel.jpg) center 62%/cover}.phgl{display:none}}
+@media (max-width:759px){.phd3{min-height:290px;background:linear-gradient(180deg,rgba(13,23,48,.35),rgba(13,23,48,.55) 45%,rgba(13,23,48,.92)),url(../images/real/bus-verhoeven-hotel.webp) center 62%/cover}.phgl{display:none}}
 .wd{display:inline-block;overflow:hidden;padding-bottom:.1em;margin-bottom:-.1em;vertical-align:top}
 .wd>span{display:inline-block;transform:translateY(110%) rotate(5deg);animation:wd 1s var(--ease) forwards;animation-delay:calc(var(--d) + .2s)}
 @keyframes wd{to{transform:none}}
@@ -415,23 +415,23 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
    კავკასიონის სილუეტი და ავტობუსი, სექციების განწყობები.
    მთელი ცვლილების გასაუქმებლად წაშალე ეს ბლოკი ფაილის ბოლომდე.
    ===================================================================== */
-body{--a1:255,126,95;--a2:98,132,255;--a3:54,201,170;--a4:255,186,66;--h1:34,48,100;--h2:13,23,48;--ph:url(../images/real/bus-verhoeven-hotel.jpg)}
-body[data-page="buses"]{--a1:0,176,196;--a2:86,140,255;--a3:118,218,160;--a4:255,198,90;--h1:8,104,122;--h2:16,36,64;--ph:url(../images/real/interior-warm.jpg)}
-body[data-page="charter"]{--a1:236,84,150;--a2:124,104,255;--a3:80,200,224;--a4:255,180,80;--h1:128,38,112;--h2:32,26,74;--ph:url(../images/real/bus-white-side.jpg)}
-body[data-page="schedule"]{--a1:70,130,255;--a2:40,200,232;--a3:166,122,255;--a4:255,160,122;--h1:32,76,176;--h2:16,26,62;--ph:url(../images/real/interior-orange.jpg)}
-body[data-page="parcels"]{--a1:255,150,50;--a2:255,95,100;--a3:255,206,70;--a4:76,192,162;--h1:172,84,22;--h2:64,28,44;--ph:url(../images/real/bus-gold-side.jpg)}
-body[data-page="parcel-guide"]{--a1:255,170,60;--a2:255,110,90;--a3:110,200,120;--a4:96,160,255;--h1:150,96,18;--h2:56,36,30;--ph:url(../images/real/interior-blue-night.jpg)}
-body[data-page="info"]{--a1:34,190,142;--a2:70,160,240;--a3:190,220,90;--a4:255,170,90;--h1:12,110,86;--h2:14,40,56;--ph:url(../images/real/interior-red.jpg)}
-body[data-page="faq"]{--a1:164,110,255;--a2:255,110,170;--a3:80,160,255;--a4:255,196,90;--h1:94,50,156;--h2:28,24,70;--ph:url(../images/real/interior-night-lights.jpg)}
-body[data-page="new-year"]{--a1:224,56,76;--a2:40,160,108;--a3:255,202,80;--a4:124,164,255;--h1:148,22,48;--h2:10,52,44;--ph:url(../images/real/bus-kutaisi-lukoil-night.jpg)}
-body[data-page="travel-guide"]{--a1:40,170,220;--a2:255,140,100;--a3:120,200,130;--a4:150,130,255;--h1:18,108,146;--h2:26,34,84;--ph:url(../images/real/bus-sarp-border.jpg)}
-body[data-page="lars"]{--a1:112,170,255;--a2:150,214,255;--a3:110,200,214;--a4:188,160,255;--h1:52,100,162;--h2:18,30,60;--ph:url(../images/real/bus-navy.jpg)}
-body[data-page="lars-status"]{--a1:100,190,240;--a2:170,190,255;--a3:130,220,200;--a4:255,190,120;--h1:38,112,148;--h2:20,28,56;--ph:url(../images/real/bus-navy-front.jpg)}
-body[data-page="how-to-get"]{--a1:108,118,255;--a2:60,200,200;--a3:255,130,120;--a4:255,200,80;--h1:66,76,178;--h2:20,28,62;--ph:url(../images/real/bus-gold-front.jpg)}
-body[data-page="imereti"]{--a1:200,60,100;--a2:70,170,100;--a3:255,180,70;--a4:130,120,240;--h1:120,34,62;--h2:24,64,46;--ph:url(../images/real/interior-warm.jpg)}
-body[data-page^="bus/"]{--a1:255,108,92;--a2:82,132,255;--a3:255,188,72;--a4:62,196,170;--h1:170,52,62;--h2:28,48,116;--ph:url(../images/real/bus-verhoeven-hotel.jpg)}
-body[data-page^="bus/moscow-"]{--a1:82,132,255;--a2:255,108,92;--a3:140,120,255;--a4:255,188,72;--h1:38,62,148;--h2:132,44,78;--ph:url(../images/real/bus-white-side.jpg)}
-body[data-page$="kutaisi-moscow"],body[data-page="bus/moscow-kutaisi"]{--a1:255,150,70;--a2:110,120,255;--a3:80,200,160;--a4:255,100,130;--h1:150,70,40;--h2:30,40,100;--ph:url(../images/real/bus-kutaisi-lukoil-night.jpg)}
+body{--a1:255,126,95;--a2:98,132,255;--a3:54,201,170;--a4:255,186,66;--h1:34,48,100;--h2:13,23,48;--ph:url(../images/real/bus-verhoeven-hotel.webp)}
+body[data-page="buses"]{--a1:0,176,196;--a2:86,140,255;--a3:118,218,160;--a4:255,198,90;--h1:8,104,122;--h2:16,36,64;--ph:url(../images/real/interior-warm.webp)}
+body[data-page="charter"]{--a1:236,84,150;--a2:124,104,255;--a3:80,200,224;--a4:255,180,80;--h1:128,38,112;--h2:32,26,74;--ph:url(../images/real/bus-white-side.webp)}
+body[data-page="schedule"]{--a1:70,130,255;--a2:40,200,232;--a3:166,122,255;--a4:255,160,122;--h1:32,76,176;--h2:16,26,62;--ph:url(../images/real/interior-orange.webp)}
+body[data-page="parcels"]{--a1:255,150,50;--a2:255,95,100;--a3:255,206,70;--a4:76,192,162;--h1:172,84,22;--h2:64,28,44;--ph:url(../images/real/bus-gold-side.webp)}
+body[data-page="parcel-guide"]{--a1:255,170,60;--a2:255,110,90;--a3:110,200,120;--a4:96,160,255;--h1:150,96,18;--h2:56,36,30;--ph:url(../images/real/interior-blue-night.webp)}
+body[data-page="info"]{--a1:34,190,142;--a2:70,160,240;--a3:190,220,90;--a4:255,170,90;--h1:12,110,86;--h2:14,40,56;--ph:url(../images/real/interior-red.webp)}
+body[data-page="faq"]{--a1:164,110,255;--a2:255,110,170;--a3:80,160,255;--a4:255,196,90;--h1:94,50,156;--h2:28,24,70;--ph:url(../images/real/interior-night-lights.webp)}
+body[data-page="new-year"]{--a1:224,56,76;--a2:40,160,108;--a3:255,202,80;--a4:124,164,255;--h1:148,22,48;--h2:10,52,44;--ph:url(../images/real/bus-kutaisi-lukoil-night.webp)}
+body[data-page="travel-guide"]{--a1:40,170,220;--a2:255,140,100;--a3:120,200,130;--a4:150,130,255;--h1:18,108,146;--h2:26,34,84;--ph:url(../images/real/bus-sarp-border.webp)}
+body[data-page="lars"]{--a1:112,170,255;--a2:150,214,255;--a3:110,200,214;--a4:188,160,255;--h1:52,100,162;--h2:18,30,60;--ph:url(../images/real/bus-navy.webp)}
+body[data-page="lars-status"]{--a1:100,190,240;--a2:170,190,255;--a3:130,220,200;--a4:255,190,120;--h1:38,112,148;--h2:20,28,56;--ph:url(../images/real/bus-navy-front.webp)}
+body[data-page="how-to-get"]{--a1:108,118,255;--a2:60,200,200;--a3:255,130,120;--a4:255,200,80;--h1:66,76,178;--h2:20,28,62;--ph:url(../images/real/bus-gold-front.webp)}
+body[data-page="imereti"]{--a1:200,60,100;--a2:70,170,100;--a3:255,180,70;--a4:130,120,240;--h1:120,34,62;--h2:24,64,46;--ph:url(../images/real/interior-warm.webp)}
+body[data-page^="bus/"]{--a1:255,108,92;--a2:82,132,255;--a3:255,188,72;--a4:62,196,170;--h1:170,52,62;--h2:28,48,116;--ph:url(../images/real/bus-verhoeven-hotel.webp)}
+body[data-page^="bus/moscow-"]{--a1:82,132,255;--a2:255,108,92;--a3:140,120,255;--a4:255,188,72;--h1:38,62,148;--h2:132,44,78;--ph:url(../images/real/bus-white-side.webp)}
+body[data-page$="kutaisi-moscow"],body[data-page="bus/moscow-kutaisi"]{--a1:255,150,70;--a2:110,120,255;--a3:80,200,160;--a4:255,100,130;--h1:150,70,40;--h2:30,40,100;--ph:url(../images/real/bus-kutaisi-lukoil-night.webp)}
 
 /* შრიფტი: Google Sans (ქართული, რუსული და ლათინური ერთ სტილში) */
 :root{font-synthesis-weight:none;--font:"Google Sans","Noto Sans Georgian","Noto Sans",system-ui,sans-serif;--display:var(--font);--serif:var(--font)}
