@@ -434,7 +434,7 @@ body[data-page^="bus/moscow-"]{--a1:82,132,255;--a2:255,108,92;--a3:140,120,255;
 body[data-page$="kutaisi-moscow"],body[data-page="bus/moscow-kutaisi"]{--a1:255,150,70;--a2:110,120,255;--a3:80,200,160;--a4:255,100,130;--h1:150,70,40;--h2:30,40,100;--ph:url(../images/real/bus-kutaisi-lukoil-night.jpg)}
 
 /* შრიფტი: Google Sans (ქართული, რუსული და ლათინური ერთ სტილში) */
-:root{--font:"Google Sans","Noto Sans Georgian","Noto Sans",system-ui,sans-serif;--display:var(--font);--serif:var(--font)}
+:root{font-synthesis-weight:none;--font:"Google Sans","Noto Sans Georgian","Noto Sans",system-ui,sans-serif;--display:var(--font);--serif:var(--font)}
 
 /* "რამდენ დღეშია", გაზიარება, ზემოთ ასვლა */
 .rt-dates li small{margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.75);font-size:12px;font-weight:700;white-space:nowrap}
@@ -479,9 +479,10 @@ body::before{background:
 
 /* ბარათები: ფერადი ჩრდილი და აწევა მაუსის მიტანისას */
 .box,.rvl blockquote{box-shadow:0 0 0 1px var(--line),0 20px 40px -28px rgba(var(--h1),.55)}
+/* აწევა ცალკე translate თვისებით, რომ სქროლისას გამოჩენის ანიმაცია (opacity/transform) არ დაიკარგოს */
 @media (hover:hover){
-  .box,.feat div,.gdc,.rvl blockquote,.rt-dates li{transition:transform .3s ease,box-shadow .3s ease}
-  .box:hover,.feat div:hover,.gdc:hover,.rvl blockquote:hover,.rt-dates li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(var(--a1),.55),0 24px 40px -22px rgba(var(--h1),.55)}
+  .box,.feat div,.gdc,.rvl blockquote,.rt-dates li{transition:opacity .8s var(--ease),transform .9s var(--ease),translate .3s ease,box-shadow .3s ease}
+  .box:hover,.feat div:hover,.gdc:hover,.rvl blockquote:hover,.rt-dates li:hover{translate:0 -4px;box-shadow:0 0 0 1px rgba(var(--a1),.55),0 24px 40px -22px rgba(var(--h1),.55)}
 }
 .rt-dates li:first-child{background:linear-gradient(135deg,var(--coral),#FFB547);border-color:transparent;color:var(--navy)}
 
