@@ -158,6 +158,41 @@ Array.prototype.forEach.call(document.querySelectorAll(".rt-dates li[data-until]
     if (+li.getAttribute("data-until") <= Date.now())
         li.parentNode.removeChild(li);
 });
+// "რამდენ დღეშია უახლოესი გასვლა", ბმულის გაზიარება და "ზემოთ ასვლის" ღილაკი
+(function () {
+    var lg = document.body.getAttribute("data-lang") || "ka";
+    function each(sel, fn) { Array.prototype.forEach.call(document.querySelectorAll(sel), fn); }
+    function inDays(n) {
+        if (n <= 0) return { ka: "დღეს", ru: "сегодня", en: "today" }[lg];
+        if (n == 1) return { ka: "ხვალ", ru: "завтра", en: "tomorrow" }[lg];
+        var w = n % 10 == 1 && n % 100 != 11 ? "день" : n % 10 >= 2 && n % 10 <= 4 && (n % 100 < 12 || n % 100 > 14) ? "дня" : "дней";
+        return { ka: n + " დღეში", ru: "через " + n + " " + w, en: "in " + n + " days" }[lg];
+    }
+    each(".rt-dates", function (ul) {
+        var li = ul.querySelector("li[data-day]");
+        if (!li) return;
+        var today = new Date(Date.now() + +ul.getAttribute("data-off") * 36e5).toISOString().slice(0, 10);
+        var tag = document.createElement("small");
+        tag.textContent = inDays(Math.round((Date.parse(li.getAttribute("data-day")) - Date.parse(today)) / 864e5));
+        li.appendChild(tag);
+    });
+    each(".rt-share", function (b) {
+        b.onclick = function () {
+            if (navigator.share) { navigator.share({ title: document.title, url: location.href }).catch(function () { }); return; }
+            if (navigator.clipboard) navigator.clipboard.writeText(location.href).then(function () {
+                b.textContent = { ka: "✓ ბმული დაკოპირდა", ru: "✓ Ссылка скопирована", en: "✓ Link copied" }[lg];
+            });
+        };
+    });
+    var up = document.createElement("button");
+    up.type = "button";
+    up.className = "totop";
+    up.textContent = "↑";
+    up.setAttribute("aria-label", { ka: "ზემოთ ასვლა", ru: "Наверх", en: "Back to top" }[lg]);
+    up.onclick = function () { scrollTo({ top: 0, behavior: matchMedia("(prefers-reduced-motion: reduce)").matches ? "auto" : "smooth" }); };
+    document.body.appendChild(up);
+    addEventListener("scroll", function () { up.classList.toggle("on", scrollY > 900); }, { passive: true });
+})();
 // მომენტი → საათი:წუთი მითითებულ დროის სარტყელში (მაგ. "06:00").
 function hm(t, tz) {
     return new Intl.DateTimeFormat("en-GB", {

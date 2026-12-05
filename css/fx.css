@@ -409,3 +409,87 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
   .hph img{object-position:30% 78%}
   .hero2 .shade{background:linear-gradient(90deg,var(--navy3) 0,var(--navy3) 34%,rgba(13,23,48,.55) 44%,rgba(13,23,48,0) 62%),linear-gradient(0deg,rgba(13,23,48,.85),transparent 30%)}
 }
+
+/* =====================================================================
+   22. ცოცხალი დიზაინი (2026-12-05): თითო გვერდს თავისი ფერები და ფოტო, მოძრავი ფონი,
+   კავკასიონის სილუეტი და ავტობუსი, სექციების განწყობები.
+   მთელი ცვლილების გასაუქმებლად წაშალე ეს ბლოკი ფაილის ბოლომდე.
+   ===================================================================== */
+body{--a1:255,126,95;--a2:98,132,255;--a3:54,201,170;--a4:255,186,66;--h1:34,48,100;--h2:13,23,48;--ph:url(../images/real/bus-verhoeven-hotel.jpg)}
+body[data-page="buses"]{--a1:0,176,196;--a2:86,140,255;--a3:118,218,160;--a4:255,198,90;--h1:8,104,122;--h2:16,36,64;--ph:url(../images/real/interior-warm.jpg)}
+body[data-page="charter"]{--a1:236,84,150;--a2:124,104,255;--a3:80,200,224;--a4:255,180,80;--h1:128,38,112;--h2:32,26,74;--ph:url(../images/real/bus-white-side.jpg)}
+body[data-page="schedule"]{--a1:70,130,255;--a2:40,200,232;--a3:166,122,255;--a4:255,160,122;--h1:32,76,176;--h2:16,26,62;--ph:url(../images/real/interior-orange.jpg)}
+body[data-page="parcels"]{--a1:255,150,50;--a2:255,95,100;--a3:255,206,70;--a4:76,192,162;--h1:172,84,22;--h2:64,28,44;--ph:url(../images/real/bus-gold-side.jpg)}
+body[data-page="parcel-guide"]{--a1:255,170,60;--a2:255,110,90;--a3:110,200,120;--a4:96,160,255;--h1:150,96,18;--h2:56,36,30;--ph:url(../images/real/interior-blue-night.jpg)}
+body[data-page="info"]{--a1:34,190,142;--a2:70,160,240;--a3:190,220,90;--a4:255,170,90;--h1:12,110,86;--h2:14,40,56;--ph:url(../images/real/interior-red.jpg)}
+body[data-page="faq"]{--a1:164,110,255;--a2:255,110,170;--a3:80,160,255;--a4:255,196,90;--h1:94,50,156;--h2:28,24,70;--ph:url(../images/real/interior-night-lights.jpg)}
+body[data-page="new-year"]{--a1:224,56,76;--a2:40,160,108;--a3:255,202,80;--a4:124,164,255;--h1:148,22,48;--h2:10,52,44;--ph:url(../images/real/bus-kutaisi-lukoil-night.jpg)}
+body[data-page="travel-guide"]{--a1:40,170,220;--a2:255,140,100;--a3:120,200,130;--a4:150,130,255;--h1:18,108,146;--h2:26,34,84;--ph:url(../images/real/bus-sarp-border.jpg)}
+body[data-page="lars"]{--a1:112,170,255;--a2:150,214,255;--a3:110,200,214;--a4:188,160,255;--h1:52,100,162;--h2:18,30,60;--ph:url(../images/real/bus-navy.jpg)}
+body[data-page="lars-status"]{--a1:100,190,240;--a2:170,190,255;--a3:130,220,200;--a4:255,190,120;--h1:38,112,148;--h2:20,28,56;--ph:url(../images/real/bus-navy-front.jpg)}
+body[data-page="how-to-get"]{--a1:108,118,255;--a2:60,200,200;--a3:255,130,120;--a4:255,200,80;--h1:66,76,178;--h2:20,28,62;--ph:url(../images/real/bus-gold-front.jpg)}
+body[data-page="imereti"]{--a1:200,60,100;--a2:70,170,100;--a3:255,180,70;--a4:130,120,240;--h1:120,34,62;--h2:24,64,46;--ph:url(../images/real/interior-warm.jpg)}
+body[data-page^="bus/"]{--a1:255,108,92;--a2:82,132,255;--a3:255,188,72;--a4:62,196,170;--h1:170,52,62;--h2:28,48,116;--ph:url(../images/real/bus-verhoeven-hotel.jpg)}
+body[data-page^="bus/moscow-"]{--a1:82,132,255;--a2:255,108,92;--a3:140,120,255;--a4:255,188,72;--h1:38,62,148;--h2:132,44,78;--ph:url(../images/real/bus-white-side.jpg)}
+body[data-page$="kutaisi-moscow"],body[data-page="bus/moscow-kutaisi"]{--a1:255,150,70;--a2:110,120,255;--a3:80,200,160;--a4:255,100,130;--h1:150,70,40;--h2:30,40,100;--ph:url(../images/real/bus-kutaisi-lukoil-night.jpg)}
+
+/* შრიფტი: Google Sans (ქართული, რუსული და ლათინური ერთ სტილში) */
+:root{--font:"Google Sans","Noto Sans Georgian","Noto Sans",system-ui,sans-serif;--display:var(--font);--serif:var(--font)}
+
+/* "რამდენ დღეშია", გაზიარება, ზემოთ ასვლა */
+.rt-dates li small{margin-left:8px;padding:2px 9px;border-radius:99px;background:rgba(255,255,255,.75);font-size:12px;font-weight:700;white-space:nowrap}
+.rt-share{margin-top:12px;padding:11px 18px;border-radius:999px;border:1.5px solid rgba(20,33,61,.18);background:#fff;color:var(--navy);font:700 14px var(--font);cursor:pointer}
+.totop{position:fixed;left:14px;bottom:calc(env(safe-area-inset-bottom) + 92px);z-index:40;width:44px;height:44px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--coral),#FFB547);color:var(--navy);font:700 22px/1 var(--font);box-shadow:0 12px 24px -10px rgba(13,23,48,.6);cursor:pointer;opacity:0;visibility:hidden;transform:translateY(12px);transition:opacity .3s,transform .3s,visibility .3s}
+.totop.on{opacity:1;visibility:visible;transform:none}
+@media (min-width:960px){.totop{bottom:24px}}
+
+/* ფონი: ფერადი ნათებები, რომლებიც ნელა მოძრაობს */
+body::before{background:
+  radial-gradient(46vmax 38vmax at 16% 18%,rgba(var(--a1),.56),transparent 68%),
+  radial-gradient(44vmax 40vmax at 86% 26%,rgba(var(--a2),.5),transparent 68%),
+  radial-gradient(46vmax 40vmax at 20% 80%,rgba(var(--a3),.46),transparent 68%),
+  radial-gradient(42vmax 38vmax at 82% 82%,rgba(var(--a4),.52),transparent 68%),
+  linear-gradient(180deg,#FBF4EE 0%,#EDF2FB 48%,#FAF0EA 100%);animation-duration:18s}
+
+/* შიდა გვერდის თავი */
+.phd3{background:radial-gradient(720px 330px at 88% 6%,rgba(var(--a4),.46),transparent 62%),radial-gradient(540px 300px at 6% 104%,rgba(var(--a1),.4),transparent 66%),linear-gradient(122deg,rgb(var(--h1)),rgb(var(--h2)));padding-bottom:68px}
+@media (max-width:759px){.phd3{background:linear-gradient(180deg,rgba(var(--h1),.4),rgba(var(--h2),.58) 45%,rgba(var(--h2),.9)),var(--ph) center 58%/cover;min-height:300px}}
+.phd3::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:62px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 90' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.14' d='M0 90V62L70 30L120 55L200 8L270 52L330 34L400 66L480 18L560 58L630 36L720 62V90Z'/%3E%3Cpath fill='white' fill-opacity='.6' d='M200 8L180 21L193 19L202 26L210 18L224 23ZM480 18L463 29L474 27L482 33L491 26L503 31Z'/%3E%3Cpath fill='%230D1730' fill-opacity='.58' d='M0 90V74L90 52L170 78L260 56L350 82L450 60L540 80L640 58L720 74V90Z'/%3E%3C/svg%3E") repeat-x left bottom/540px 100%}
+.phd3::before{content:"";position:absolute;left:0;bottom:3px;z-index:1;width:64px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 34'%3E%3Crect x='1' y='3' width='81' height='23' rx='6' fill='%23FF6B5B'/%3E%3Cg fill='%23FFF6E8'%3E%3Crect x='7' y='7' width='11' height='9' rx='2'/%3E%3Crect x='21' y='7' width='11' height='9' rx='2'/%3E%3Crect x='35' y='7' width='11' height='9' rx='2'/%3E%3Crect x='49' y='7' width='11' height='9' rx='2'/%3E%3C/g%3E%3Cpath d='M64 7h11q6 0 7 10H64z' fill='%23BFE3FF'/%3E%3Crect x='1' y='19' width='81' height='3' fill='%23FFB547'/%3E%3Ccircle cx='18' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='64' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='18' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3Ccircle cx='64' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3C/svg%3E") center/contain no-repeat;animation:vdrive 17s linear infinite}
+@keyframes vdrive{from{transform:translate3d(-80px,0,0)}to{transform:translate3d(calc(100vw + 20px),0,0)}}
+
+/* ფუტერის თავზე: მთები და უკან მიმავალი ავტობუსი */
+.ft{position:relative;margin-top:104px}
+.ft::before{content:"";position:absolute;left:0;right:0;bottom:100%;height:76px;margin-bottom:-1px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 90' preserveAspectRatio='none'%3E%3Cpath fill='%235B6FB0' fill-opacity='.42' d='M0 90V62L70 30L120 55L200 8L270 52L330 34L400 66L480 18L560 58L630 36L720 62V90Z'/%3E%3Cpath fill='white' fill-opacity='.6' d='M200 8L180 21L193 19L202 26L210 18L224 23ZM480 18L463 29L474 27L482 33L491 26L503 31Z'/%3E%3Cpath fill='%230D1730' fill-opacity='1' d='M0 90V74L90 52L170 78L260 56L350 82L450 60L540 80L640 58L720 74V90Z'/%3E%3C/svg%3E") repeat-x left bottom/620px 100%}
+.ft::after{content:"";position:absolute;left:0;bottom:calc(100% + 2px);width:72px;height:29px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 34'%3E%3Crect x='1' y='3' width='81' height='23' rx='6' fill='%23FF6B5B'/%3E%3Cg fill='%23FFF6E8'%3E%3Crect x='7' y='7' width='11' height='9' rx='2'/%3E%3Crect x='21' y='7' width='11' height='9' rx='2'/%3E%3Crect x='35' y='7' width='11' height='9' rx='2'/%3E%3Crect x='49' y='7' width='11' height='9' rx='2'/%3E%3C/g%3E%3Cpath d='M64 7h11q6 0 7 10H64z' fill='%23BFE3FF'/%3E%3Crect x='1' y='19' width='81' height='3' fill='%23FFB547'/%3E%3Ccircle cx='18' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='64' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='18' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3Ccircle cx='64' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3C/svg%3E") center/contain no-repeat;animation:vback 21s linear infinite}
+@keyframes vback{from{transform:translate3d(calc(100vw + 20px),0,0) scaleX(-1)}to{transform:translate3d(-90px,0,0) scaleX(-1)}}
+
+/* მთავარი გვერდის სექციების განწყობები */
+.m-sea{background:linear-gradient(180deg,transparent,rgba(63,196,166,.24) 22%,rgba(91,155,255,.24) 78%,transparent)}
+.m-warm{background:linear-gradient(180deg,transparent,rgba(255,181,71,.3) 22%,rgba(255,107,91,.22) 78%,transparent)}
+.m-violet{background:linear-gradient(180deg,transparent,rgba(178,134,255,.28) 22%,rgba(255,120,180,.2) 78%,transparent)}
+.m-night{margin:26px 0;padding:84px 0;color:var(--cream);clip-path:polygon(0 34px,50% 0,100% 34px,100% calc(100% - 34px),50% 100%,0 calc(100% - 34px));background:radial-gradient(640px 320px at 86% 8%,rgba(255,107,91,.38),transparent 65%),radial-gradient(520px 320px at 8% 94%,rgba(63,196,166,.3),transparent 65%),linear-gradient(160deg,#14213D,#2E2368 55%,#0D1730)}
+.m-night .head h2{color:#fff}
+.m-night .rv-avg{color:rgba(246,241,231,.85)}
+.m-night .rv-avg b{color:#fff}
+.m-night .rvl blockquote,.m-night .rv-empty,.m-night .rvf{color:var(--ink)}
+.m-night .rvd>summary.btn{color:var(--cream);border-color:rgba(246,241,231,.55)}
+.m-night .rvy a{color:var(--cream)}
+.marq{background:linear-gradient(100deg,#14213D,#43297A 40%,#B83B5E 74%,#D9663D)}
+
+/* ბარათები: ფერადი ჩრდილი და აწევა მაუსის მიტანისას */
+.box,.rvl blockquote{box-shadow:0 0 0 1px var(--line),0 20px 40px -28px rgba(var(--h1),.55)}
+@media (hover:hover){
+  .box,.feat div,.gdc,.rvl blockquote,.rt-dates li{transition:transform .3s ease,box-shadow .3s ease}
+  .box:hover,.feat div:hover,.gdc:hover,.rvl blockquote:hover,.rt-dates li:hover{transform:translateY(-4px);box-shadow:0 0 0 1px rgba(var(--a1),.55),0 24px 40px -22px rgba(var(--h1),.55)}
+}
+.rt-dates li:first-child{background:linear-gradient(135deg,var(--coral),#FFB547);border-color:transparent;color:var(--navy)}
+
+/* საახალწლო გვერდზე თოვს */
+body[data-page="new-year"]::after{top:-240px;background:radial-gradient(circle at 20% 30%,rgba(110,160,255,.75) 0 3px,transparent 4px),radial-gradient(circle at 70% 12%,rgba(255,255,255,.95) 0 4px,transparent 5px),radial-gradient(circle at 45% 70%,rgba(110,160,255,.6) 0 2px,transparent 3px),radial-gradient(circle at 88% 58%,rgba(255,255,255,.9) 0 3px,transparent 4px);background-size:240px 240px;animation:vsnow 9s linear infinite}
+@keyframes vsnow{to{transform:translate3d(0,240px,0)}}
+
+@media (prefers-reduced-motion:reduce){
+  .phd3::before,.ft::after{display:none}
+  body[data-page="new-year"]::after{animation:none}
+}

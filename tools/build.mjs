@@ -418,10 +418,11 @@ function nextHead(c, l) {
   })[l];
 }
 const NEXT_T = { ka: "უახლოესი გასვლები:", ru: "Ближайшие рейсы:", en: "Next departures:" };
+const SHARE_T = { ka: "📤 გაუზიარე ახლობელს", ru: "📤 Поделиться с близкими", en: "📤 Share with family" };
 const nextBlock = (c, l) => {
   const list = nextDates(c.rev, c.i);
   if (!list.length) return "";
-  return '<div class="rt-next"><p><b>' + esc(nextHead(c, l)) + "</b></p><p>" + NEXT_T[l] + '</p><ul class="rt-dates">' + list.map(x => '<li data-until="' + x.until + '">' + esc(dayLabel(x.d, l)) + "</li>").join("") + "</ul></div>";
+  return '<div class="rt-next"><p><b>' + esc(nextHead(c, l)) + "</b></p><p>" + NEXT_T[l] + '</p><ul class="rt-dates" data-off="' + (c.rev ? 3 : 4) + '">' + list.map(x => '<li data-until="' + x.until + '" data-day="' + x.d.toISOString().slice(0, 10) + '">' + esc(dayLabel(x.d, l)) + "</li>").join("") + '</ul><button type="button" class="rt-share">' + SHARE_T[l] + "</button></div>";
 };
 // თბილისის გვერდების აღწერა Google-ისთვის (ყველაზე ხშირად ეძებენ): მოკლე, 4 უახლოესი თარიღით
 const tbDesc = (c, l) => {
