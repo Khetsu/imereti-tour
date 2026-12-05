@@ -453,10 +453,13 @@ body::before{background:
 
 /* შიდა გვერდის თავი */
 .phd3{background:radial-gradient(720px 330px at 88% 6%,rgba(var(--a4),.46),transparent 62%),radial-gradient(540px 300px at 6% 104%,rgba(var(--a1),.4),transparent 66%),linear-gradient(122deg,rgb(var(--h1)),rgb(var(--h2)));padding-bottom:68px}
-@media (max-width:759px){.phd3{background:linear-gradient(180deg,rgba(var(--h1),.4),rgba(var(--h2),.58) 45%,rgba(var(--h2),.9)),var(--ph) center 58%/cover;min-height:300px}}
+@media (max-width:759px){.phd3{background:linear-gradient(180deg,rgba(var(--h2),.46),rgba(var(--h2),.74) 45%,rgba(var(--h2),.94)),var(--ph) center 58%/cover;min-height:300px}}
 .phd3::after{content:"";position:absolute;left:0;right:0;bottom:-1px;height:62px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 720 90' preserveAspectRatio='none'%3E%3Cpath fill='white' fill-opacity='.14' d='M0 90V62L70 30L120 55L200 8L270 52L330 34L400 66L480 18L560 58L630 36L720 62V90Z'/%3E%3Cpath fill='white' fill-opacity='.6' d='M200 8L180 21L193 19L202 26L210 18L224 23ZM480 18L463 29L474 27L482 33L491 26L503 31Z'/%3E%3Cpath fill='%230D1730' fill-opacity='.58' d='M0 90V74L90 52L170 78L260 56L350 82L450 60L540 80L640 58L720 74V90Z'/%3E%3C/svg%3E") repeat-x left bottom/540px 100%}
 .phd3::before{content:"";position:absolute;left:0;bottom:3px;z-index:1;width:64px;height:26px;pointer-events:none;background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 84 34'%3E%3Crect x='1' y='3' width='81' height='23' rx='6' fill='%23FF6B5B'/%3E%3Cg fill='%23FFF6E8'%3E%3Crect x='7' y='7' width='11' height='9' rx='2'/%3E%3Crect x='21' y='7' width='11' height='9' rx='2'/%3E%3Crect x='35' y='7' width='11' height='9' rx='2'/%3E%3Crect x='49' y='7' width='11' height='9' rx='2'/%3E%3C/g%3E%3Cpath d='M64 7h11q6 0 7 10H64z' fill='%23BFE3FF'/%3E%3Crect x='1' y='19' width='81' height='3' fill='%23FFB547'/%3E%3Ccircle cx='18' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='64' cy='27' r='6' fill='%2314213D'/%3E%3Ccircle cx='18' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3Ccircle cx='64' cy='27' r='2.5' fill='%23F6F1E7'/%3E%3C/svg%3E") center/contain no-repeat;animation:vdrive 17s linear infinite}
 @keyframes vdrive{from{transform:translate3d(-80px,0,0)}to{transform:translate3d(calc(100vw + 20px),0,0)}}
+
+/* ფოტოსა და ფერზე ტექსტი თეთრია, რომ ყველამ ადვილად წაიკითხოს */
+.phd3 .sub{color:rgba(255,255,255,.95)}
 
 /* ფუტერის თავზე: მთები და უკან მიმავალი ავტობუსი */
 .ft{position:relative;margin-top:104px}
