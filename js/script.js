@@ -256,7 +256,8 @@ function fillSt() {
     var sv = $("st").value || 0;
     $("st").innerHTML = S.map(function (s, i) {
         var d = ge && t && i == S.length - 1 ? wname(new Date(t + (tmn(s[0]) - tmn(S[0][0]) + 240) * 6e4).getUTCDay()) + " " : "";
-        return '<option value="' + i + '">' + s[1][L] + " · " + d + shf(s[0], dl) + "</option>";
+        // საათები საქართველოდან გასვლის საათებია, ამიტომ მოსკოვიდან მიმავალს მხოლოდ ქალაქი უჩანს
+        return '<option value="' + i + '">' + s[1][L] + (ge ? " · " + d + shf(s[0], dl) : "") + "</option>";
     }).join("");
     $("st").value = sv;
 }
@@ -1107,13 +1108,34 @@ document.addEventListener("click", function (e) {
     });
 });
 
-// ქალაქის გვერდიდან მოსული (?st=2, მოსკოვიდან: ?st=2&dir=ru): ფორმაში ეს გაჩერება წინასწარ არჩეულია
+// ფორმაში მიმართულება და გაჩერება წინასწარ ირჩევა:
+// ქალაქის გვერდიდან მოსული (?st=2, მოსკოვიდან: ?st=2&dir=ru), ან თვითონ გვერდი ამბობს მიმართულებას
+// (bus/moscow-batumi, new-year, imereti, how-to-get → მოსკოვიდან; bus/batumi-moscow → საქართველოდან).
+// უამისოდ მოსკოვის გვერდებიდან WhatsApp-ში „საქართველო → მოსკოვი“ იგზავნებოდა.
 (function () {
-    var m = /[?&]st=([0-9])/.exec(location.search);
+    var m = /[?&]st=([0-9])/.exec(location.search), dir = "", st = -1;
     if (m && S[+m[1]]) {
-        $("dir").value = /[?&]dir=ru/.test(location.search) ? "ru" : "ge";
-        render();
-        $("st").value = m[1];
+        st = +m[1];
+        dir = /[?&]dir=ru/.test(location.search) ? "ru" : "ge";
+    }
+    else {
+        var r = /^bus\/(moscow-)?([a-z]+?)(-moscow)?$/.exec(PG);
+        if (r) {
+            dir = r[1] ? "ru" : "ge";
+            S.forEach(function (s, i) {
+                if (s[1].en.toLowerCase() == r[2])
+                    st = i;
+            });
+        }
+        else if (["new-year", "imereti", "how-to-get"].indexOf(PG) >= 0)
+            dir = "ru";
+    }
+    if (!dir)
+        return;
+    $("dir").value = dir;
+    render();
+    if (S[st]) {
+        $("st").value = st;
         upd();
     }
 })();
