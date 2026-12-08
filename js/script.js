@@ -84,6 +84,17 @@ var LANGP = document.body.dataset.lang || "", LB = BASE + (LANGP && LANGP != "ka
 var SC = window.SCHEDULE || {};
 // გადახდის ანგარიშები (მფლობელის მოთხოვნა, 2026-11-27): ჩანს ჯავშნის WhatsApp-მესიჯში და ფორმის ქვეშ
 var BANK = ["GE28BG0000000613796712", "GE62TB7216445061100102"];
+
+// WhatsApp-ის ბმული. wa.me სმაილებს (👤, 🏦, 📦 …) „�“ ნიშნად აქცევს, ამიტომ ისინი ტექსტიდან ამოგვაქვს.
+function waLink(text, phone) {
+    var t = String(text).replace(/[\uD800-\uDFFF\uFE0F\u200D]/g, "").replace(/^[ \t]+|[ \t]+$/gm, "").replace(/\n{3,}/g, "\n\n").trim();
+    return "https://wa.me/" + (phone === undefined ? "995598808022" : phone) + "?text=" + encodeURIComponent(t);
+}
+// ფორმის ხაზი „დასახელება: მნიშვნელობა“. ცარიელი ველი საერთოდ არ იწერება.
+function waLine(label, value) {
+    var v = String(value == null ? "" : value).trim();
+    return v ? label + ": " + v : null;
+}
 SC.days = SC.days || {
     ge: [3, 6], ru: [2, 6]
 };
@@ -310,7 +321,7 @@ function render() {
     document.querySelectorAll("[data-i]").forEach(function (e) {
         if (k[e.dataset.i] != null) e.textContent = k[e.dataset.i];
     });
-    document.querySelectorAll(".chwa").forEach(function (a) { a.href = "https://wa.me/995598808022?text=" + encodeURIComponent(k.chM); });
+    document.querySelectorAll(".chwa").forEach(function (a) { a.href = waLink(k.chM); });
     document.querySelectorAll(".lang button").forEach(function (b) {
         b.setAttribute("aria-pressed", b.dataset.l == L);
     });
@@ -368,11 +379,19 @@ function render() {
 // ანახლებს WhatsApp-ის ბმულს ფორმაში შევსებული მონაცემებით.
 function upd() {
     var k = T[L], ge = $("dir").value == "ge", dt = $("dt").selectedOptions[0], st = $("st").selectedOptions[0];
-    var tx = k.msg + "\n" + k.f + ": " + (ge ? k.ge : k.ru) + "\n" + k.w + ": " + (dt ? dt.dataset.m : "") + "\n" + k.s + ": " + (st ? st.textContent : "") + "\n" + k.p + ": " + $("px").value + "\n" + k.pm + ": " + $("pay").selectedOptions[0].textContent + (pinfo() ? "\n" + k.tot + ": " + pinfo().tot + " " + SC.cur + "\n" + k.dep + ": " + pinfo().dep + " " + SC.cur : "") + "\n" + k.n + ": " + $("nm").value + "\n" + k.t + ": " + $("ph").value + ($("heard").value ? "\n" + k.hdm + ": " + txt("heard") : "");
-    tx += "\n\n" + k.bkL + "\n👤 " + k.rcp + "\n🏦 " + k.b1 + "\n" + BANK[0] + "\n🏦 " + k.b2 + "\n" + BANK[1] + "\n" + k.bkR;
+    var pi = pinfo();
+    var tx = [k.msg,
+        waLine(k.f, ge ? k.ge : k.ru), waLine(k.w, dt ? dt.dataset.m : ""), waLine(k.s, st ? st.textContent : ""), waLine(k.p, $("px").value),
+        waLine(k.pm, $("pay").selectedOptions[0].textContent),
+        pi ? waLine(k.tot, pi.tot + " " + SC.cur + (SC.rub ? " (" + SC.rub * pi.n + " ₽)" : "")) : null,
+        pi ? waLine(k.dep, pi.dep + " " + SC.cur) : null,
+        waLine(k.n, $("nm").value), waLine(k.t, $("ph").value),
+        $("heard").value ? waLine(k.hdm, txt("heard")) : null,
+        "", k.bkL, k.rcp, "• " + k.b1, BANK[0], "• " + k.b2, BANK[1], k.bkR
+    ].filter(function (x) { return x !== null; }).join("\n");
     prShow();
     pupd();
-    $("wa").href = "https://wa.me/995598808022?text=" + encodeURIComponent(tx);
+    $("wa").href = waLink(tx);
 }
 document.querySelectorAll(".lang button").forEach(function (b) {
     b.onclick = function () {
@@ -458,9 +477,9 @@ function route() {
 // პირველი ეკრანის მოკლე ფაქტები და „ერთი დაჭერით მოგვწერეთ“
 // ======================================================================
 var QM = {
-    ka: { bag: "30 კგ ბარგი უფასო", par: "ამანათები", t: "ფორმის გარეშე: ერთი დაჭერით მოგვწერეთ", a: [["🎫 ადგილი მინდა", "გამარჯობა! ავტობუსში ადგილი მინდა (საქართველო ⇄ მოსკოვი). თარიღი: "], ["📦 ამანათი მაქვს", "გამარჯობა! ამანათის გაგზავნა მინდა. საიდან სად და რა: "], ["🚌 ავტობუსის ქირაობა", "გამარჯობა! ავტობუსის დაქირავება მაინტერესებს."]] },
-    ru: { bag: "30 кг багажа бесплатно", par: "Посылки", t: "Без формы: напишите нам в одно касание", a: [["🎫 Нужно место", "Здравствуйте! Нужно место в автобусе (Грузия ⇄ Москва). Дата: "], ["📦 Есть посылка", "Здравствуйте! Хочу отправить посылку. Откуда, куда и что: "], ["🚌 Аренда автобуса", "Здравствуйте! Интересует аренда автобуса."]] },
-    en: { bag: "30 kg luggage free", par: "Parcels", t: "No form needed: message us in one tap", a: [["🎫 I need a seat", "Hello! I need a seat on the bus (Georgia ⇄ Moscow). Date: "], ["📦 I have a parcel", "Hello! I want to send a parcel. From, to and what: "], ["🚌 Bus charter", "Hello! I am interested in renting a bus."]] }
+    ka: { bag: "30 კგ ბარგი უფასო", par: "ამანათები", t: "ფორმის გარეშე: ერთი დაჭერით მოგვწერეთ", a: [["🎫 ადგილი მინდა", "გამარჯობა! ავტობუსში ადგილის დაჯავშნა მინდა (საქართველო ⇄ მოსკოვი)."], ["📦 ამანათი მაქვს", "გამარჯობა! ამანათის გაგზავნა მინდა."], ["🚌 ავტობუსის ქირაობა", "გამარჯობა! ავტობუსის დაქირავება მაინტერესებს."]] },
+    ru: { bag: "30 кг багажа бесплатно", par: "Посылки", t: "Без формы: напишите нам в одно касание", a: [["🎫 Нужно место", "Здравствуйте! Хочу забронировать место в автобусе (Грузия ⇄ Москва)."], ["📦 Есть посылка", "Здравствуйте! Хочу отправить посылку."], ["🚌 Аренда автобуса", "Здравствуйте! Интересует аренда автобуса."]] },
+    en: { bag: "30 kg luggage free", par: "Parcels", t: "No form needed: message us in one tap", a: [["🎫 I need a seat", "Hello! I would like to book a seat on the bus (Georgia ⇄ Moscow)."], ["📦 I have a parcel", "Hello! I would like to send a parcel."], ["🚌 Bus charter", "Hello! I am interested in renting a bus."]] }
 };
 function quick() {
     var q = QM[L], h = $("hfacts"), m = $("qm");
@@ -470,7 +489,7 @@ function quick() {
     }
     if (m)
         m.innerHTML = "<p>" + q.t + "</p><div>" + q.a.map(function (x) {
-            return '<a href="https://wa.me/995598808022?text=' + encodeURIComponent(x[1]) + '" target="_blank" rel="noopener">' + x[0] + "</a>";
+            return '<a href="' + waLink(x[1]) + '" target="_blank" rel="noopener">' + x[0] + "</a>";
         }).join("") + "</div>";
 }
 
@@ -526,7 +545,9 @@ function pupd() {
     e.hidden = !(kp > 0 && w > 0);
     if (!e.hidden)
         e.textContent = k.est + ": " + pr + " " + SC.cur + (SC.kgRub ? " (" + SC.kgRub * w + " ₽)" : "");
-    $("pwa").href = "https://wa.me/995598808022?text=" + encodeURIComponent(k.pmsg + "\n" + k.f + ": " + (ge ? k.ge : k.ru) + "\n" + k.pwhat + ": " + $("pwh").value + (w ? "\n" + k.kgl + ": " + w : "") + (e.hidden ? "" : "\n" + k.est + ": " + pr + " " + SC.cur + (SC.kgRub ? " (" + SC.kgRub * w + " ₽)" : "")) + "\n" + k.n + ": " + $("pnm").value + "\n" + k.t + ": " + $("pph").value);
+    $("pwa").href = waLink([k.pmsg, waLine(k.f, ge ? k.ge : k.ru), waLine(k.pwhat, $("pwh").value), w ? waLine(k.kgl, w) : null,
+        e.hidden ? null : waLine(k.est, pr + " " + SC.cur + (SC.kgRub ? " (" + SC.kgRub * w + " ₽)" : "")),
+        waLine(k.n, $("pnm").value), waLine(k.t, $("pph").value)].filter(function (x) { return x !== null; }).join("\n"));
 }
 ["pdir", "pwh", "pkg", "pnm", "pph"].forEach(function (i) {
     $(i).oninput = pupd;
@@ -1194,7 +1215,7 @@ document.addEventListener("click", function (e) {
     e.preventDefault();
     var k = T[L], u = location.origin + location.pathname;
     if (navigator.share) { navigator.share({ title: k.nyH, text: k.nyMsg, url: u }).catch(function () {}); return; }
-    window.open("https://wa.me/?text=" + encodeURIComponent(k.nyMsg + " " + u), "_blank", "noopener");
+    window.open(waLink(k.nyMsg + " " + u, ""), "_blank", "noopener");
 });
 
 // ფოტოგალერეა: ფოტოზე დაჭერით დიდ ზომაში იხსნება (← → ისრები, Esc, თითით გადაფურცვლა)
