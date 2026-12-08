@@ -155,8 +155,9 @@ function trips(kind, n) {
         if (a.k == kind)
             o.push(at(a.date, a.time || base, off));
     });
+    // მოსკოვის გასვლის დრო (SC.ruTime) თუ მითითებული არ არის, რეისი დღის ბოლომდე ჩანს; თუ არის, გასვლისთანავე ქრება.
     o = o.filter(function (t) {
-        return ge ? t > now : t + 864e5 > now;
+        return t + (ge || SC.ruTime ? 0 : 864e5) > now;
     }).sort(function (a, b) {
         return a - b;
     }).filter(function (t, i, a) {

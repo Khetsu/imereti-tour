@@ -372,8 +372,8 @@ function nextDates(rev, stop) {
   const shift = rev ? 0 : (mins(CFG.stops[stop]) - mins(CFG.stops[0])) * 6e4;
   return [...new Set(trips.map(t => t + shift))].sort((a, b) => a - b)
     .map(t => {
-      // მოსკოვიდან გასვლის საათი მითითებული არ არის: თარიღი დღის ბოლომდე რჩება
-      const until = rev ? t + 864e5 : t;
+      // მოსკოვიდან გასვლის საათი თუ მითითებული არ არის, თარიღი დღის ბოლომდე რჩება
+      const until = rev && !CFG.ruTime ? t + 864e5 : t;
       // საქართველოდან 00:00-ზე გასვლა საიტზე წინა დღით იწერება ("სამშაბათი ... ღამის 00:00")
       const night = !rev && new Date(t + off).toISOString().slice(11, 16) === "00:00";
       return { until, d: new Date(t + off - (night ? 6e4 : 0)) };
