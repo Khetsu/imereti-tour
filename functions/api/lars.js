@@ -77,21 +77,31 @@ export function roadState(t) {
 }
 
 export async function road() {
-  const get = async u => { const r = await fetch(u, { headers: { "User-Agent": "imeretitour.com lars-status/1.0" } }); if (!r.ok) throw new Error(u + " " + r.status); return r.text(); };
+  // რუსული ბმული კირილიცას შეიცავს: new URL(...).href მას სწორად კოდავს (%D0%...)
+  const get = async u => { const r = await fetch(new URL(u).href, { headers: { "User-Agent": "imeretitour.com lars-status/1.0", "Accept-Language": "ru,en;q=0.8" } }); if (!r.ok) throw new Error(r.status + " " + u.slice(RS.length, RS.length + 40)); return r.text(); };
+  const errs = [];
   const one = async lang => {
-    const url = roadLink(await get(RS + ROAD[lang].list), lang);
-    if (!url) return null;
-    const x = roadText(await get(url), lang);
-    return x && { ...x, url };
+    for (let i = 0; ; i++) {
+      try {
+        const url = roadLink(await get(RS + ROAD[lang].list), lang);
+        if (!url) throw new Error("no link");
+        const x = roadText(await get(url), lang);
+        if (!x) throw new Error("no text");
+        return { ...x, url };
+      } catch (e) {
+        if (i) { errs.push(lang + ": " + String(e && e.message || e).slice(0, 80)); return null; }
+        await new Promise(r => setTimeout(r, 700));
+      }
+    }
   };
-  const [ru, en] = await Promise.all(["ru", "en"].map(l => one(l).catch(() => null)));
+  const [ru, en] = await Promise.all(["ru", "en"].map(one));
   if (!ru && !en) return null;
-  return { st: roadState((ru || en).t), ru, en, source: "rescue.mia.gov.am" };
+  return { st: roadState((ru || en).t), ru, en, source: "rescue.mia.gov.am", ...(errs.length ? { errs } : {}) };
 }
 
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const key = new Request(new URL("/api/lars?v=2", context.request.url));
+  const key = new Request(new URL("/api/lars?v=3", context.request.url));
   const hit = await cache.match(key);
   if (hit) return hit;
   const weather = async () => {
@@ -106,7 +116,9 @@ export async function onRequestGet(context) {
   };
   const [w, rd] = await Promise.all([weather().catch(() => null), road().catch(() => null)]);
   if (!w && !rd) return reply({ error: true }, 502, "no-store");
-  const res = reply({ source: "MET Norway", points: w, road: rd }, 200, "public, max-age=1200");
+  // თუ რომელიმე ნაწილი ვერ მოვიდა, მოკლე ქეში (5 წთ), რომ მალე ხელახლა ვცადოთ
+  const full = w && rd && rd.ru && rd.en;
+  const res = reply({ source: "MET Norway", points: w, road: rd }, 200, "public, max-age=" + (full ? 1200 : 300));
   context.waitUntil(cache.put(key, res.clone()));
   return res;
 }
