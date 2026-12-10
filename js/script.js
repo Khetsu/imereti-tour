@@ -471,7 +471,7 @@ function route() {
         });
         $(h.slice(1)).scrollIntoView();
     }
-    else if (h)
+    else if (h && h != "#review") // #review: შეფასების ფორმაზე ჩასვლა (openRv), თავში არ ავიდეს
         window.scrollTo(0, 0);
 }
 
@@ -1297,7 +1297,15 @@ document.addEventListener("click", function (e) {
         if (location.hash != "#review") return;
         var d = document.querySelector(".rvd"); if (!d || d.offsetParent === null) return;
         d.open = true;
-        setTimeout(function () { var hd = document.querySelector(".hd"); scrollTo({ top: d.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 70) - 12, behavior: "smooth" }); }, 400);
+        // პირდაპირ ვხტებით ფორმასთან (QR-ით შემოსულს გრძელი „ცურვა“ არ სჭირდება); გვერდის ჩატვირთვისას
+        // სხვა სკრიპტებმა შეიძლება შეაჩერონ, ამიტომ 1.5 წამში ვამოწმებთ და საჭიროებისას ვიმეორებთ
+        var go = function () {
+            var hd = document.querySelector(".hd"), y = d.getBoundingClientRect().top + scrollY - (hd ? hd.offsetHeight : 70) - 12;
+            if (Math.abs(y - scrollY) < 40) return;
+            var de = document.documentElement, sb = de.style.scrollBehavior;
+            de.style.scrollBehavior = "auto"; scrollTo(0, y); de.style.scrollBehavior = sb;
+        };
+        setTimeout(go, 300); setTimeout(go, 1500);
     }
     if (document.readyState == "complete") openRv(); else addEventListener("load", openRv);
     addEventListener("hashchange", openRv);
