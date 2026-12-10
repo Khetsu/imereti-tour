@@ -2,7 +2,8 @@
 
 ავტობუსი საქართველო ⇄ მოსკოვი და ამანათები. საიტი აწყობილია **Astro + TypeScript**-ზე:
 კომპონენტებიდან იქმნება 72 სტატიკური გვერდი (3 ენა × 14 გვერდი + 10 ქალაქის მიმართულება).
-აწყობას Cloudflare Pages თავად აკეთებს ყოველ `git push`-ზე, ამიტომ მზა HTML რეპოზიტორიაში აღარ ინახება.
+მზა გვერდებს აწყობს GitHub Action და ინახავს `dist/`-ში; Cloudflare Pages მხოლოდ ტვირთავს მათ.
+`dist/` აწყობის შედეგია: ხელით არ შეცვალო (`.gitattributes`-ის გამო GitHub მას ენების სტატისტიკაში არ ითვლის).
 
 ## რა სად არის
 
@@ -70,7 +71,7 @@ imereti-tour/
 ```
 npm install          (პირველად)
 npm run dev          → http://localhost:4321 (ცვლილება მაშინვე ჩანს)
-npm run build        → dist/ (ზუსტად ის, რაც საიტზე აიტვირთება)
+npm run build:site   → dist/ (ზუსტად ის, რაც საიტზე აიტვირთება)
 npm run preview      → dist/-ის ნახვა
 ```
 
@@ -79,12 +80,13 @@ Node.js 24 (`.node-version`). Cloudflare-ის ფუნქციებით (
 
 ## როგორ განახლდება საიტი
 
-1. ცვლილება → `git pull` → `git add .` → `git commit -m "რა შეიცვალა"` → `git push`.
-2. Cloudflare Pages ასრულებს `npm run build`-ს და ტვირთავს `dist/`-ს (≈1–2 წუთი).
+1. ცვლილება → `git pull` → `npm run build:site` → `git add .` → `git commit -m "რა შეიცვალა"` → `git push`.
+   (თუ `dist/` არ ააწყე, არაუშავს: რობოტი ერთ წუთში თავად ააწყობს და შეინახავს.)
+2. Cloudflare Pages ტვირთავს `dist/`-ს (≈1 წუთი). `npm run build` Cloudflare-ისთვის განზრახ არაფერს აკეთებს.
    dash.cloudflare.com → Workers & Pages → imereti-tour → Deployments.
 3. GitHub Actions (`build.yml`) ღამით ორჯერ და ყოველ ცვლილებაზე საიტს თავიდან აწყობს: ქალაქების
    გვერდებიდან გასული თარიღები ქრება, ახალი შეფასებები ჩნდება. თუ რომელიმე გვერდი შეიცვალა,
-   რობოტი ინახავს `src/data/lastmod.json`-ს და Cloudflare საიტს ანახლებს.
+   რობოტი ინახავს `dist/`-ს და `src/data/lastmod.json`-ს, Cloudflare კი საიტს ანახლებს.
 4. საიტის განახლების შემდეგ: `node tools/indexnow.mjs` (Bing, Yandex).
 
 რობოტიც წერს რეპოზიტორიაში — ცვლილებამდე ყოველთვის `git pull`.

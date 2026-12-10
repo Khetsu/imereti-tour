@@ -2,11 +2,12 @@
   "name": "imereti-tour",
   "private": true,
   "type": "module",
-  "description": "იმერეთი ტური — www.imeretitour.com. Astro + TypeScript: npm run build ქმნის dist/-ს",
+  "description": "იმერეთი ტური — www.imeretitour.com. Astro + TypeScript: npm run build:site ქმნის dist/-ს (GitHub Action აწყობს და ინახავს, Cloudflare მხოლოდ ტვირთავს)",
   "scripts": {
     "dev": "astro dev",
-    "build": "astro build",
-    "preview": "astro preview"
+    "build:site": "astro build",
+    "preview": "astro preview",
+    "build": "echo \"dist/ is built by the GitHub Action (npm run build:site); Cloudflare only uploads it\""
   },
   "dependencies": {
     "astro": "^7.5.0"

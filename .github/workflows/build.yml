@@ -1,6 +1,6 @@
 # საიტის ავტომატური აწყობა (Astro): ქალაქის გვერდებიდან გასული თარიღები ქრება, ახალი შეფასებები ჩნდება.
-# თუ რომელიმე გვერდი შეიცვალა, რობოტი ინახავს src/data/lastmod.json-ს (sitemap-ის თარიღები) —
-# ეს ატვირთვა Cloudflare Pages-ს საიტის ხელახლა აწყობას აწყებინებს. HTML რეპოზიტორიაში აღარ ინახება.
+# თუ რომელიმე გვერდი შეიცვალა, რობოტი ინახავს dist/-ს (მზა გვერდები) და src/data/lastmod.json-ს
+# (sitemap-ის თარიღები) — ეს ატვირთვა Cloudflare Pages-ს dist/-ის ატვირთვას აწყებინებს.
 # ხელით: Actions → საიტის განახლება → Run workflow.
 name: საიტის განახლება
 
@@ -32,8 +32,8 @@ jobs:
           node-version-file: .node-version
           cache: npm
       - run: npm ci
-      - run: npm run build
-      - name: ცვლილებების ატვირთვა (lastmod.json; თუ საჭიროა, schedule-config.js-ის გადატანა)
+      - run: npm run build:site
+      - name: ცვლილებების ატვირთვა (dist/, lastmod.json; თუ საჭიროა, schedule-config.js-ის გადატანა)
         run: |
           git add -A
           if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi

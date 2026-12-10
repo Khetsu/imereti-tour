@@ -1,4 +1,4 @@
-# Cloudflare Pages: საიტს Cloudflare აწყობს (npm run build), აიტვირთება dist/ საქაღალდე.
+# Cloudflare Pages: აიტვირთება dist/ საქაღალდე (მას GitHub Action აწყობს და ინახავს; npm run build აქ არაფერს აკეთებს).
 # functions/ (ლარსი, /review) მთავარი საქაღალდიდან იკითხება.
 name = "imereti-tour"
 pages_build_output_dir = "./dist"
