@@ -1,0 +1,82 @@
+// სტრუქტურირებული მონაცემები (JSON-LD): საიტის სახელი, კომპანია, ლოგო, კითხვები, ბილიკი, მარშრუტი
+import type { Dict } from "./i18n";
+import { SITE, PHONE, LANGS, NAV, lp, urlOf, meta, type Lang, type PageMeta } from "./site";
+import { CFG } from "./schedule";
+import { HOMESEO } from "./home";
+import { faqOf, RTX, type City } from "./routes";
+
+const script = (g: object) => '<script type="application/ld+json">' + JSON.stringify(g).replace(/</g, "\\u003c") + "</script>";
+
+function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
+  const name = K.brand || "იმერეთი ტური";
+  const g: object[] = [
+    { "@type": "WebSite", "@id": SITE + "#site", name: "იმერეთი ტური", alternateName: ["Imereti Tour", "Имерети Тур", "imeretitour.com"], url: SITE, inLanguage: LANGS },
+    {
+      "@type": ["Organization", "TravelAgency"], "@id": SITE + "#org", name: "იმერეთი ტური", alternateName: ["Imereti Tour", "Имерети Тур"], url: SITE,
+      logo: SITE + "images/icon-512.png", image: [SITE + "images/og.jpg"].concat(["bus-verhoeven-hotel", "bus-alaibus-side", "interior-warm", "interior-blue", "bus-kutaisi-lukoil-night", "bus-sarp-border"].map(n => SITE + "images/real/" + n + ".jpg")), telephone: PHONE, sameAs: ["https://yandex.ru/maps/org/imereti_tour/213269777081/", "https://t.me/imeretitour", "https://www.facebook.com/profile.php?id=61596622898121", "https://www.facebook.com/Imeretitour/", "https://vk.com/imeretitour", "https://ok.ru/group/70000060538721"],
+      description: meta("home", l).desc, areaServed: ["GE", "RU"],
+      address: { "@type": "PostalAddress", streetAddress: "8 Baku Street", addressLocality: "Batumi", addressCountry: "GE" },
+      geo: { "@type": "GeoCoordinates", latitude: 41.6465879, longitude: 41.6465561 },
+      contactPoint: { "@type": "ContactPoint", telephone: PHONE, contactType: "customer service", availableLanguage: ["ka", "ru", "en"] },
+      priceRange: "200 GEL / 6500 RUB", currenciesAccepted: "GEL, RUB",
+      knowsAbout: ["Bus Moscow — Georgia", "Автобус Москва — Грузия", "Автобус Москва — Тбилиси", "Автобус Москва — Кутаиси", "Автобус Москва — Батуми", "Посылки в Грузию из Москвы", "Upper Lars border crossing"],
+      hasOfferCatalog: { "@type": "OfferCatalog", name: "Imereti Tour", itemListElement: [
+        { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: 200, priceCurrency: "GEL", url: SITE },
+        { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: 6500, priceCurrency: "RUB", url: SITE + "ru/" },
+        { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow, per kg", price: 10, priceCurrency: "GEL", url: SITE + "parcels/" },
+        { "@type": "Offer", name: "Bus charter in Georgia and to Europe", url: SITE + "charter/" }] }
+    },
+    { "@type": "WebPage", "@id": urlOf(id, l) + "#page", url: urlOf(id, l), name: p.title, description: p.desc, isPartOf: { "@id": SITE + "#site" }, about: { "@id": SITE + "#org" }, inLanguage: l }
+  ];
+  if (id !== "home") g.push({
+    "@type": "BreadcrumbList", itemListElement: [
+      { "@type": "ListItem", position: 1, name: K.nv0 || name, item: urlOf("home", l) },
+      { "@type": "ListItem", position: 2, name: id === "new-year" ? K.nyN : id === "travel-guide" ? K.tgN : id === "lars" ? K.laN : id === "how-to-get" ? K.hgN : id === "lars-status" ? K.lsN : id === "imereti" ? K.imN : id === "parcel-guide" ? K.pgN : K[NAV.find(n => n[0] === id)![1]], item: urlOf(id, l) }]
+  });
+  // ავტობუსის დაქირავება: სერვისი + ხშირი კითხვები; ზემო ლარსი: სტატია
+  if (id === "charter") g.push(
+    { "@type": "Service", name: K.cpH, description: K.chT, serviceType: "Bus charter", provider: { "@id": SITE + "#org" },
+      areaServed: ["GE", "Europe"], url: urlOf(id, l), inLanguage: l },
+    { "@type": "FAQPage", mainEntity: [1, 2, 3].map(i => ({ "@type": "Question", name: K["cq" + i], acceptedAnswer: { "@type": "Answer", text: K["ca" + i] } })) });
+  if (id === "parcel-guide") g.push({ "@type": "Article", headline: K.pgH, description: K.pgS, inLanguage: l, url: urlOf(id, l),
+    image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-20", dateModified: "2026-11-20" });
+  if (id === "travel-guide") g.push({ "@type": "Article", headline: K.tgH, description: K.tgS, inLanguage: l, url: urlOf(id, l),
+    image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-21", dateModified: "2026-11-21" },
+    { "@type": "FAQPage", mainEntity: [7, 8, 9].map(i => ({ "@type": "Question", name: K["q" + i], acceptedAnswer: { "@type": "Answer", text: K["a" + i] } })) });
+  if (id === "lars-status" || id === "imereti") { const p = id === "imereti" ? "im" : "ls", q = id === "imereti" ? "imq" : "lsq", a = id === "imereti" ? "ima" : "lsa";
+    g.push({ "@type": "Article", headline: K[p + "H"], description: K[p + "S"], inLanguage: l, url: urlOf(id, l),
+    image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-27", dateModified: "2026-11-27" },
+    { "@type": "FAQPage", mainEntity: [1, 2, 3].map(i => ({ "@type": "Question", name: K[q + i], acceptedAnswer: { "@type": "Answer", text: K[a + i] } })) }); }
+  if (id === "how-to-get") g.push({ "@type": "Article", headline: K.hgH, description: K.hgS, inLanguage: l, url: urlOf(id, l),
+    image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-27", dateModified: "2026-11-27" },
+    { "@type": "FAQPage", mainEntity: [1, 2, 3].map(i => ({ "@type": "Question", name: K["hgq" + i], acceptedAnswer: { "@type": "Answer", text: K["hga" + i] } })) });
+  if (id === "lars") g.push({ "@type": "Article", headline: K.laH, description: K.laS, inLanguage: l, url: urlOf(id, l),
+    image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-18", dateModified: "2026-11-29" },
+    { "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map(i => ({ "@type": "Question", name: K["laq" + i], acceptedAnswer: { "@type": "Answer", text: K["laa" + i] } })) });
+  if (id === "parcels") g.push({ "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5].map(i => ({ "@type": "Question", name: K["pkq" + i], acceptedAnswer: { "@type": "Answer", text: K["pka" + i] } })) });
+  if (id === "home") g.push({ "@type": "FAQPage", mainEntity: HOMESEO[l].q.map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
+  if (id === "faq") g.push({
+    "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(i => K["q" + i] && K["a" + i]).map(i => ({
+      "@type": "Question", name: K["q" + i], acceptedAnswer: { "@type": "Answer", text: K["a" + i] }
+    }))
+  });
+  return g;
+}
+
+// ჩვეულებრივი გვერდი
+export const pageJsonld = (id: string, l: Lang, p: PageMeta, K: Dict) =>
+  script({ "@context": "https://schema.org", "@graph": graphOf(id, l, p, K) });
+
+// ქალაქის გვერდი: მთავარის მონაცემები + საკუთარი ბილიკი, კითხვები და მარშრუტი (BusTrip)
+export function routeJsonld(city: City, l: Lang, p: PageMeta, K: Dict, U: string) {
+  const t = RTX(city)[l](city);
+  const g: any[] = graphOf("home", l, p, K)
+    .filter((x: any) => x["@type"] !== "BreadcrumbList" && x["@type"] !== "FAQPage")
+    .map((x: any) => x["@type"] === "WebPage" ? { ...x, "@id": U + "#page", url: U } : x);
+  g.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: K.nv0, item: SITE + lp(l) }, { "@type": "ListItem", position: 2, name: t.h1, item: U }] });
+  g.push({ "@type": "FAQPage", mainEntity: faqOf(city, l, t).map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
+  const MSK = { "@type": "BusStop", name: city.rev ? t.start : t.end, address: "МКАД 33 км, владение 6, стр. 5, Москва", geo: { "@type": "GeoCoordinates", latitude: 55.578679, longitude: 37.588061 } }, GEO = { "@type": "BusStop", name: city.n[l] };
+  const pr = city.rev ? CFG.price.ru : CFG.price.ge;
+  g.push({ "@type": "BusTrip", name: t.h1, provider: { "@id": SITE + "#org" }, departureBusStop: city.rev ? MSK : GEO, arrivalBusStop: city.rev ? GEO : MSK, ...(pr > 0 ? { offers: { "@type": "Offer", price: pr, priceCurrency: "GEL", url: U } } : {}) });
+  return script({ "@context": "https://schema.org", "@graph": g });
+}

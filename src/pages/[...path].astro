@@ -1,0 +1,9 @@
+---
+import { allPages } from "../lib/paths";
+import { renderPage } from "../lib/legacy-page";
+export function getStaticPaths() {
+  return allPages().map(e => ({ params: { path: (e.l === "ka" ? "" : e.l + "/") + e.pth.replace(/\/$/, "") || undefined }, props: { e } }));
+}
+const html = renderPage(Astro.props.e);
+---
+<Fragment set:html={html} />

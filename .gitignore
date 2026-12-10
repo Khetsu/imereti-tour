@@ -2,3 +2,9 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# აწყობის შედეგი და პაკეტები (Cloudflare თავისით აწყობს)
+node_modules/
+dist/
+.astro/
+.wrangler/
