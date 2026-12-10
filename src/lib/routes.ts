@@ -150,7 +150,7 @@ export const SHARE_T: Record<Lang, string> = { ka: "📤 გაუზიარ�
 // თბილისის გვერდების აღწერა Google-ისთვის (ყველაზე ხშირად ეძებენ): მოკლე, 4 უახლოესი თარიღით
 export const tbDesc = (c: City, l: Lang) => {
   if (c.i !== 4 || l === "en") return "";
-  const list = nextDates(c.rev, c.i).slice(0, 4);
+  const list = nextDates(!!c.rev, c.i).slice(0, 4);
   if (!list.length) return "";
   const price = (c.rev ? CFG.price.ru : CFG.price.ge) + " " + CFG.cur + " (" + RUB + " ₽)";
   const w = wdays(c.rev ? CFG.days.ru : CFG.days.ge, l);
@@ -159,7 +159,7 @@ export const tbDesc = (c: City, l: Lang) => {
 };
 const IMQ: Record<Lang, Faq> = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
-const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stops[4]), t = CFG.stops[4]; return {
+const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stops[4]), t = CFG.stops[4]; const q: Record<Lang, Faq[]> = {
   ka: [["საიდან გადის ავტობუსი თბილისიდან მოსკოვში?", `დავით აღმაშენებლის ხეივანი 29, მარი მარკეტთან. გასვლა: ${d("ka")}, ${t}-ზე.`], ["სად ვიყიდო ავტობუსის ბილეთები თბილისი — მოსკოვი?", "ონლაინ, ამ საიტზე: აირჩიეთ თარიღი და გამოგვიგზავნეთ ჯავშანი WhatsApp-ში (+995 598 80 80 22). რეგისტრაცია არ სჭირდება, საკმარისია 25% წინასწარ."],
     // Google-ში ხშირად ეძებენ „თბილისი მოსკოვი მინივენი / მარშუტკა“ და „თბილისი მოსკოვი ამანათი“
     ["მინივენით (მარშუტკით) მიდიხართ თბილისიდან მოსკოვში?", "არა, დიდი ტურისტული ავტობუსით: კონდიციონერი, Wi-Fi, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."],
@@ -170,5 +170,5 @@ const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stop
   en: [["Where does the Tbilisi — Moscow bus leave from?", `29 Davit Aghmashenebeli Alley, by Mari Market. Departures: ${d("en")}, ${t}.`], ["Where can I buy a Tbilisi — Moscow bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22). No sign-up, only 25% prepayment."],
     ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."],
     ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus: 10 GEL per kg. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp first."]]
-}[lg]; };
+}; return q[lg]; };
 export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : []);
