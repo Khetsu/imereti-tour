@@ -1278,3 +1278,101 @@ document.addEventListener("click", function (e) {
     if (document.readyState == "complete") openRv(); else addEventListener("load", openRv);
     addEventListener("hashchange", openRv);
 })();
+
+// ======================================================================
+// 18. საახალწლო ბარათი „მოვდივარ სახლში!“ (new-year/ გვერდზე): მგზავრი ირჩევს რეისს და ქალაქს,
+//     იღებს სურათს (1080×1350) და უგზავნის ოჯახს. სურათზე ჩანს imeretitour.com.
+// ======================================================================
+(function () {
+    var box = document.getElementById("nyc");
+    if (!box) return;
+    var X = {
+        ka: { h: "ბარათი ოჯახისთვის: „მოვდივარ სახლში!“", s: "აირჩიეთ რეისი და ქალაქი, ჩაწერეთ სახელები — ბარათი მზადაა. გაუგზავნეთ ოჯახს WhatsApp-ში.", who: "ვის უგზავნით", whoP: "დედა", me: "თქვენი სახელი", meP: "ნინო", dt: "რეისი მოსკოვიდან", city: "სად ჩამოდიხართ", t: "მოვდივარ სახლში!", meet: "დამხვდით", sh: "გაგზავნა", dl: "სურათის შენახვა", bk: "ამ რეისზე ადგილის დაჯავშნა", msg: "მოვდივარ სახლში!" },
+        ru: { h: "Открытка родным: «Еду домой!»", s: "Выберите рейс и город, впишите имена — открытка готова. Отправьте её семье в WhatsApp.", who: "Кому", whoP: "мама", me: "Ваше имя", meP: "Нино", dt: "Рейс из Москвы", city: "Куда едете", t: "Еду домой!", meet: "Встречайте", sh: "Отправить", dl: "Сохранить картинку", bk: "Забронировать место на этот рейс", msg: "Еду домой!" },
+        en: { h: "A card for your family: “Coming home!”", s: "Pick your trip and city, add names — the card is ready. Send it to your family on WhatsApp.", who: "To", whoP: "Mom", me: "Your name", meP: "Nino", dt: "Trip from Moscow", city: "Your city", t: "Coming home!", meet: "Meet me", sh: "Send", dl: "Save image", bk: "Book a seat on this trip", msg: "Coming home!" }
+    }[L] || {};
+    var k = T[L], F = '"FiraGO","Noto Sans Georgian",sans-serif', img = new Image(), ready = false;
+    var nw = new Date(), ny = Date.UTC(nw.getUTCMonth() == 0 && nw.getUTCDate() < 15 ? nw.getUTCFullYear() : nw.getUTCFullYear() + 1, 0, 1);
+    var ts = trips("ru", BOOK_N).filter(function (t) { return t < ny + 10 * 864e5; });
+    if (!ts.length) { box.hidden = true; return; }
+    function e(s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); }
+    box.innerHTML = '<h2><span aria-hidden="true">💌</span> ' + e(X.h) + '</h2><p class="nycs">' + e(X.s) + '</p><div class="nycw"><div class="nycf">' +
+        '<label>' + e(X.who) + '<input id="ncw" maxlength="24" placeholder="' + e(X.whoP) + '"></label>' +
+        '<label>' + e(X.me) + '<input id="ncm" maxlength="24" placeholder="' + e(X.meP) + '"></label>' +
+        '<label>' + e(X.dt) + '<select id="ncd">' + ts.map(function (t, i) { return '<option value="' + i + '">' + e(fmt(t, "Europe/Moscow")) + "</option>"; }).join("") + "</select></label>" +
+        '<label>' + e(X.city) + '<select id="ncc">' + S.map(function (s, i) { return '<option value="' + i + '"' + (i == 3 ? " selected" : "") + ">" + e(s[1][L]) + "</option>"; }).join("") + "</select></label>" +
+        '<p class="nycb"><button type="button" class="btn coral" id="ncs">' + e(X.sh) + '</button> <button type="button" class="btn ghost" id="ncl">' + e(X.dl) + '</button></p>' +
+        '<p><a href="#book" id="ncb">' + e(X.bk) + ' →</a></p></div>' +
+        '<canvas id="ncv" width="1080" height="1350" aria-label="' + e(X.t) + '"></canvas></div>';
+    var cv = document.getElementById("ncv"), g = cv.getContext("2d");
+    function v(id) { return document.getElementById(id); }
+    function day(t) { var s = fmt(t, "Europe/Moscow"); return s.slice(s.indexOf(",") + 1).trim(); }
+    function fit(txt, max, size, w) { do { g.font = w + " " + size + "px " + F; size -= 2; } while (g.measureText(txt).width > max && size > 20); }
+    function draw() {
+        var W = 1080, H = 1350, t = ts[+v("ncd").value || 0], city = S[+v("ncc").value][1][L];
+        var who = v("ncw").value.trim(), me = v("ncm").value.trim();
+        var bg = g.createLinearGradient(0, 0, 0, H); bg.addColorStop(0, "#14213D"); bg.addColorStop(1, "#0D1730");
+        g.fillStyle = bg; g.fillRect(0, 0, W, H);
+        if (ready) {
+            var ph = 780, r = Math.max(W / img.width, ph / img.height), iw = img.width * r, ih = img.height * r;
+            g.save(); g.beginPath(); g.rect(0, 0, W, ph); g.clip();
+            g.drawImage(img, (W - iw) / 2, Math.min(0, (ph - ih) / 2), iw, ih);
+            g.restore();
+            var sh = g.createLinearGradient(0, 430, 0, ph + 1); sh.addColorStop(0, "rgba(13,23,48,0)"); sh.addColorStop(1, "#0F1A36");
+            g.fillStyle = sh; g.fillRect(0, 0, W, ph);
+            var tp = g.createLinearGradient(0, 0, 0, 220); tp.addColorStop(0, "rgba(13,23,48,.75)"); tp.addColorStop(1, "rgba(13,23,48,0)");
+            g.fillStyle = tp; g.fillRect(0, 0, W, 220);
+        }
+        // გირლიანდა და თოვლი
+        g.strokeStyle = "rgba(255,255,255,.35)"; g.lineWidth = 3; g.beginPath();
+        for (var x = 0; x <= W; x += 10) g.lineTo(x, 34 + Math.sin(x / 90) * 16);
+        g.stroke();
+        var cols = ["#FF6B5B", "#FFD34D", "#5BC0FF", "#6EE7A8"];
+        for (var i = 0; i < 18; i++) {
+            var bx = 30 + i * 60, by = 50 + Math.sin(bx / 90) * 16;
+            g.fillStyle = cols[i % 4]; g.shadowColor = cols[i % 4]; g.shadowBlur = 24;
+            g.beginPath(); g.ellipse(bx, by, 12, 16, 0, 0, 7); g.fill();
+        }
+        g.shadowBlur = 0; g.fillStyle = "rgba(255,255,255,.85)";
+        for (i = 0; i < 90; i++) { var sx = (i * 397) % W, sy = 90 + (i * 263) % 660, rr = 2 + (i % 4); g.beginPath(); g.arc(sx, sy, rr, 0, 7); g.fill(); }
+        // ბრენდი
+        g.textAlign = "center"; g.font = "800 34px " + F;
+        var bw = g.measureText(k.brand).width + 70;
+        g.fillStyle = "#fff"; g.beginPath(); g.roundRect((W - bw) / 2, 110, bw, 64, 32); g.fill();
+        g.fillStyle = "#14213D"; g.fillText(k.brand, W / 2, 154);
+        // ტექსტი
+        g.fillStyle = "#FFD34D"; fit(X.t, W - 120, 118, "900"); g.fillText(X.t, W / 2, 880);
+        g.fillStyle = "#fff"; fit(k.cMo + "  →  " + city, W - 140, 64, "800"); g.fillText(k.cMo + "  →  " + city, W / 2, 975);
+        g.fillStyle = "rgba(246,241,231,.82)"; fit(day(t), W - 160, 50, "700"); g.fillText(day(t), W / 2, 1050);
+        if (who) { g.fillStyle = "#fff"; fit(X.meet + ", " + who + "!", W - 140, 60, "800"); g.fillText(X.meet + ", " + who + "!", W / 2, 1150); }
+        if (me) { g.fillStyle = "#FF8A7D"; fit("— " + me, W - 200, 46, "700"); g.fillText("— " + me, W / 2, who ? 1215 : 1150); }
+        g.fillStyle = "rgba(246,241,231,.6)"; g.font = "700 32px " + F; g.fillText("imeretitour.com", W / 2, H - 42);
+    }
+    function msg() {
+        var t = ts[+v("ncd").value || 0];
+        return X.msg + " " + k.cMo + " → " + S[+v("ncc").value][1][L] + ", " + day(t) + ".";
+    }
+    function file(cb) { cv.toBlob(function (b) { cb(new File([b], "imereti-tour-card.jpg", { type: "image/jpeg" })); }, "image/jpeg", .9); }
+    function save(f) { var a = document.createElement("a"); a.href = URL.createObjectURL(f); a.download = f.name; a.click(); }
+    ["ncw", "ncm", "ncd", "ncc"].forEach(function (id) { v(id).addEventListener("input", draw); v(id).addEventListener("change", draw); });
+    v("ncs").onclick = function () {
+        goal("ny_card");
+        file(function (f) {
+            if (navigator.canShare && navigator.canShare({ files: [f] })) { navigator.share({ files: [f], text: msg() }).catch(function () { }); return; }
+            save(f);
+            window.open(waLink(msg() + " https://www.imeretitour.com/" + (L == "ka" ? "" : L + "/") + "new-year/", ""), "_blank", "noopener");
+        });
+    };
+    v("ncl").onclick = function () { goal("ny_card"); file(save); };
+    // „დაჯავშნე ეს რეისი“: ჯავშნის ფორმაში ირჩევს იმავე რეისს და ქალაქს
+    v("ncb").onclick = function () {
+        var t = ts[+v("ncd").value || 0];
+        $("dir").value = "ru"; render();
+        var i = trips("ru", BOOK_N).indexOf(t);
+        if (i >= 0) { $("dt").value = i; fillSt(); }
+        $("st").value = v("ncc").value; upd();
+    };
+    img.onload = function () { ready = true; draw(); };
+    img.src = BASE + "images/real/bus-verhoeven-hotel.jpg";
+    (document.fonts ? document.fonts.load('900 40px "FiraGO"') : Promise.resolve()).then(draw, draw);
+})();

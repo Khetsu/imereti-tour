@@ -419,3 +419,15 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media (max-width:759px){.ckb{gap:8px;padding:11px 12px;border-radius:14px}.ckb p{font-size:12px;line-height:1.35}.ckb .btn{padding:8px 12px;font-size:13px;min-height:36px}}
 @keyframes ckin{from{opacity:0;transform:translateY(20px)}}
 @media print{.ckb{display:none!important}}
+
+/* 18. საახალწლო ბარათი „მოვდივარ სახლში!“ (new-year/) */
+.nyc{margin:28px 0;padding:24px;border-radius:24px}
+.nyc h2{margin:0 0 6px;font-size:clamp(20px,3vw,26px)}
+.nycs{margin:0 0 18px;color:var(--muted)}
+.nycw{display:grid;grid-template-columns:1fr minmax(0,340px);gap:24px;align-items:start}
+.nycf label{display:block;margin-bottom:12px;font-weight:700;font-size:14px}
+.nycf input,.nycf select{display:block;width:100%;margin-top:6px;padding:12px 14px;border:1px solid var(--line);border-radius:12px;font:500 16px var(--font);background:#fff;color:var(--ink);box-sizing:border-box}
+.nycb{display:flex;flex-wrap:wrap;gap:10px;margin:16px 0 8px}
+.nycf a{color:var(--coral);font-weight:700}
+#ncv{width:100%;height:auto;border-radius:18px;box-shadow:0 20px 40px -20px rgba(20,33,61,.6)}
+@media (max-width:760px){.nycw{grid-template-columns:1fr}#ncv{max-width:360px;margin:0 auto;display:block;order:-1}.nyc{padding:18px}}
