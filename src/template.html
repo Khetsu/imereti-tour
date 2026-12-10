@@ -31,7 +31,9 @@
     <link rel="manifest" href="{{B}}site.webmanifest">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-    <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap">
+    <!-- შრიფტი გვერდის გამოჩენას არ აჩერებს: თუ Google ნელა პასუხობს (მაგ. რუსეთში), გვერდი მაშინვე ჩანს სათადარიგო შრიფტით -->
+    <link rel="preload" as="style" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap" onload="this.onload=null;this.rel='stylesheet'">
+    <noscript><link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&amp;display=swap"></noscript>
     <link rel="stylesheet" href="{{B}}css/style.css">
     <link rel="stylesheet" href="{{B}}css/fx.css">
   </head>
@@ -66,7 +68,7 @@
     <!-- ზედა ზოლი: ლოგო, მენიუ, ძებნა, ენა -->
     <header class="hd" id="hd">
       <div class="w hd-in">
-        <a class="logo" href="{{B}}./" aria-label="Imereti Tour"><img src="{{B}}images/logo.svg" alt="" width="40" height="40"><span><b data-i="brand"></b><small data-i="tag"></small></span></a>
+        <a class="logo" href="{{B}}./"><img src="{{B}}images/logo.svg" alt="" width="40" height="40"><span><b data-i="brand"></b><small data-i="tag"></small></span></a>
         <nav class="mn" id="mn" aria-label="Pages"></nav>
         <div class="hd-r">
           <button type="button" class="ic-btn" id="qbtn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
@@ -124,7 +126,7 @@
             <div class="tk-f">
               <label class="fld wide"><span data-i="dt"></span><select id="dt"></select></label>
               <label class="fld"><span id="stl"></span><select id="st"></select></label>
-              <div class="fld"><span data-i="px"></span><div class="stepper"><button type="button" id="pxm" aria-label="−">−</button><input id="px" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" id="pxp" aria-label="+">+</button></div></div>
+              <div class="fld"><span id="pxl" data-i="px"></span><div class="stepper"><button type="button" id="pxm" aria-label="−">−</button><input id="px" aria-labelledby="pxl" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" id="pxp" aria-label="+">+</button></div></div>
               <a id="stm" class="map" target="_blank" rel="noopener"></a>
               <a class="map" href="{{STOPSMAP}}" target="_blank" rel="noopener" data-i="smN"></a>
               <label class="fld"><span data-i="nm"></span><input id="nm" autocomplete="name"></label>

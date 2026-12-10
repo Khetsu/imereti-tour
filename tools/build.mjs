@@ -31,6 +31,18 @@ const tpl = text("src/template.html");
 // Google My Maps ბმული ყველა გაჩერებით (src/stops-map.txt)
 const STOPSMAP = existsSync(join(ROOT, "src/stops-map.txt")) ? text("src/stops-map.txt").trim() : "https://www.imeretitour.com/";
 const pages = JSON.parse(text("src/pages.json"));
+// შიდა გვერდის ზედა ფოტო (--ph) css/fx.css-დან: body[data-page…] წესებიდან ბოლო შესაბამისი იგებს, როგორც ბრაუზერში
+const PH_RULES = [...text("css/fx.css").matchAll(/(?:^|})\s*((?:body(?:\[data-page[^\]]*\])?\s*,?\s*)+)\{[^}]*--ph:url\(\.\.\/([^)]+)\)/g)]
+  .map(m => ({ sels: m[1].split(",").map(s => s.trim()).filter(Boolean), img: m[2] }));
+function phOf(pg) {
+  let img = null, best = -1;
+  for (const r of PH_RULES) for (const s of r.sels) {
+    const a = s.match(/^body\[data-page([\^$]?)="([^"]*)"\]$/);
+    const ok = !a ? s === "body" : a[1] === "^" ? pg.startsWith(a[2]) : a[1] === "$" ? pg.endsWith(a[2]) : pg === a[2];
+    if (ok && (a ? 1 : 0) >= best) { best = a ? 1 : 0; img = r.img; }
+  }
+  return img;
+}
 const esc = s => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
 // ტექსტები js/script.js-დან (T, T2, T3)
@@ -566,6 +578,9 @@ async function page(l, id, city) {
     ld = '<script type="application/ld+json">' + JSON.stringify(g).replace(/</g, "\\u003c") + "</script>";
   }
   html = html.replace("</head>", "    " + ld + "\n  </head>");
+  // ტელეფონზე შიდა გვერდის ზედა ფოტო CSS-იდან მოდის და ბრაუზერი მას გვიან პოულობს: წინასწარ ვეუბნებით (იგივე ფაილი, ორჯერ არ იტვირთება)
+  const ph = home ? null : phOf(city ? "bus/" + city.slug : id);
+  if (ph && html.includes('class="phd phd3"')) html = html.replace(/(\n\s*<link rel="stylesheet" href="[^"]*css\/style\.css)/, `\n    <link rel="preload" as="image" href="${B}${ph}" media="(max-width:759px)" fetchpriority="high">$1`);
   const out = join(ROOT, lp(l), pth, "index.html");
   await mkdir(dirname(out), { recursive: true });
   // sitemap-ის lastmod-ისთვის: შეიცვალა თუ არა გვერდი (ფაილების ?v= ვერსია არ ითვლება)

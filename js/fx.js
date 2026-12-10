@@ -370,24 +370,32 @@
     addEventListener("load", function () { hsSize(); ringSize(); });
 
     var prog = $("prog").firstChild, t0 = performance.now();
+    // სქროლზე დამოკიდებული ეფექტები ითვლება მხოლოდ მაშინ, როცა გვერდი გადაიხვია (და ყოველ ~20 კადრში ერთხელ, თუ შიგთავსი შეიცვალა):
+    // ასე ტელეფონი ყოველ კადრში აღარ ზომავს მთელ გვერდს (ნაკლები დატვირთვა, ბატარეა)
+    var tickY = -1, tickN = 0, marqW = 1;
     function loop(t) {
         var dt = Math.min(0.05, (t - t0) / 1000);
         t0 = t;
         var y = scrollY, d = y - lastY;
         lastY = y;
         vel += (d - vel) * 0.12;
-        var max = document.documentElement.scrollHeight - VH;
-        prog.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4) + ")";
-        tripTick();
-        hsTick();
-        ticketTick();
+        if (y !== tickY || ++tickN >= 20) {
+            tickY = y;
+            tickN = 0;
+            if (marq && marq.firstChild) marqW = marq.firstChild.offsetWidth / 2 || 1;
+            var max = document.documentElement.scrollHeight - VH;
+            prog.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4) + ")";
+            tripTick();
+            hsTick();
+            ticketTick();
+            rboxTick();
+            unboxTick();
+            stackTick();
+        }
         ringTick(dt);
-        rboxTick();
-        unboxTick();
-        stackTick();
         if (marq && marq.firstChild && !RM && !$("p-home").hidden) {
             mx -= (40 + Math.abs(vel) * 18) * dt;
-            var w = marq.firstChild.offsetWidth / 2 || 1;
+            var w = marqW;
             if (-mx > w) mx += w;
             marq.style.setProperty("--x", mx.toFixed(1) + "px");
             marq.style.setProperty("--sk", clamp(vel * -0.25, -8, 8).toFixed(2) + "deg");
