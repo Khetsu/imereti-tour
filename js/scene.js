@@ -830,13 +830,18 @@ function mini(canvas, kind) {
 // სუსტი მოწყობილობა ან ნელი ინტერნეტი: 3D-ს გარეშე (ჩანს ფონის სურათი)
 const NC = navigator.connection || {};
 const LITE = NC.saveData || /(^|-)2g/.test(NC.effectiveType || "") || (navigator.deviceMemory && navigator.deviceMemory < 2);
-if (!webgl() || LITE) document.documentElement.classList.add("no3d");
+if (LITE) document.documentElement.classList.add("no3d");
 else {
     if (document.readyState !== "complete") await new Promise(r => addEventListener("load", r, { once: true }));
     await new Promise(r => (window.requestIdleCallback || setTimeout)(r, { timeout: 1200 }));
     // Three.js (690 KB) იტვირთება მხოლოდ მაშინ, როცა გვერდზე 3D ტილო ჩანს (მთავარ გვერდზე აღარ არის).
     const want = () => [...document.querySelectorAll(".phgl")].some(c => c.offsetParent !== null);
     while (!want()) await new Promise(r => addEventListener("hashchange", () => setTimeout(r, 50), { once: true }));
+    // WebGL-ის შემოწმება ძვირია (ტილოს შექმნა, ტელეფონზე ~0,25 წმ): ვამოწმებთ მხოლოდ მაშინ, როცა 3D ტილო მართლა ჩანს
+    if (!webgl()) document.documentElement.classList.add("no3d");
+    else await run3d();
+}
+async function run3d() {
     THREE = await import("./vendor/three.module.min.js");
     const live = new Map();
     const seen = new WeakMap();
