@@ -35,12 +35,66 @@ const reply = (body, status, cache) => new Response(JSON.stringify(body), {
   status, headers: { "content-type": "application/json; charset=utf-8", "cache-control": cache, "x-robots-tag": "noindex" }
 });
 
+// ზემო ლარსის გზის ოფიციალური სტატუსი: სომხეთის შსს სამაშველო სამსახურის ყოველდღიური ცნობა გზების შესახებ
+// (rescue.mia.gov.am; ისინი წერენ საქართველოს შსს-ისა და ჩრდილოეთ ოსეთის მონაცემებით). ვიღებთ უახლეს ცნობას,
+// მისგან მხოლოდ „О Ларсе / About Larsi“ აბზაცს, უცვლელად, წყაროსა და განახლების დროსთან ერთად.
+const RS = "https://rescue.mia.gov.am";
+const ROAD = {
+  ru: { list: "/ru/all-news-1", link: /href="(\/ru\/articles\/news\/[^"]*(?:закрыт|автодорог|roads)[^"]*)"/i, head: /О\s+Ларсе/i, stop: /Напоминание/i },
+  en: { list: "/en/all-news-1", link: /href="(\/en\/articles\/news\/[^"]*(?:roads|closed)[^"]*)"/i, head: /About\s+Lars/i, stop: /Reminder/i }
+};
+const strip = s => s.replace(/<[^>]+>/g, " ").replace(/&nbsp;/g, " ").replace(/&quot;/g, '"').replace(/&#39;/g, "'").replace(/&amp;/g, "&").replace(/\s+/g, " ").trim();
+
+// უახლესი ცნობის ბმული სიიდან (სიაში უახლესი პირველია)
+export function roadLink(listHtml, lang) {
+  const m = listHtml.match(ROAD[lang].link);
+  return m ? RS + m[1] : null;
+}
+
+// ცნობიდან ლარსის აბზაცი (1-2 აბზაცი სათაურის შემდეგ) და განახლების დრო
+export function roadText(html, lang) {
+  const R = ROAD[lang], body = html.split("__NUXT_DATA__")[0];
+  const ps = body.match(/<p[^>]*>[\s\S]*?<\/p>/g) || [];
+  const i = ps.findIndex(p => R.head.test(strip(p)) && strip(p).length < 40);
+  if (i < 0) return null;
+  const out = [];
+  for (const p of ps.slice(i + 1, i + 3)) {
+    const t = strip(p);
+    if (!t || R.stop.test(t) || /^<p[^>]*>\s*<em>/.test(p)) break;
+    out.push(t);
+  }
+  if (!out.length || !/Ларс|Lars/i.test(out.join(" "))) return null;
+  const upd = (html.match(/og:updated:time" content="([^"]+)"/) || html.match(/article:published_time" content="([^"]+)"/) || [])[1] || null;
+  return { t: out.join(" "), upd };
+}
+
+// მოკლე ნიშანი: closed / open / limited. ეჭვის შემთხვევაში — limited (მომხმარებელი სრულ ტექსტს მაინც ხედავს)
+export function roadState(t) {
+  const s = t.toLowerCase(), closed = /закрыт|closed/.test(s), open = /открыт|\bopen/.test(s);
+  if (closed && !open && /(всех видов|all types)/.test(s) && !/кроме|except/.test(s)) return "closed";
+  if (open && !closed && /(всех видов|all types)/.test(s)) return "open";
+  return "limited";
+}
+
+export async function road() {
+  const get = async u => { const r = await fetch(u, { headers: { "User-Agent": "imeretitour.com lars-status/1.0" } }); if (!r.ok) throw new Error(u + " " + r.status); return r.text(); };
+  const one = async lang => {
+    const url = roadLink(await get(RS + ROAD[lang].list), lang);
+    if (!url) return null;
+    const x = roadText(await get(url), lang);
+    return x && { ...x, url };
+  };
+  const [ru, en] = await Promise.all(["ru", "en"].map(l => one(l).catch(() => null)));
+  if (!ru && !en) return null;
+  return { st: roadState((ru || en).t), ru, en, source: "rescue.mia.gov.am" };
+}
+
 export async function onRequestGet(context) {
   const cache = caches.default;
-  const key = new Request(new URL("/api/lars?v=1", context.request.url));
+  const key = new Request(new URL("/api/lars?v=2", context.request.url));
   const hit = await cache.match(key);
   if (hit) return hit;
-  try {
+  const weather = async () => {
     const points = {};
     await Promise.all(POINTS.map(async ([id, lat, lon, alt]) => {
       const r = await fetch(`https://api.met.no/weatherapi/locationforecast/2.0/compact?lat=${lat}&lon=${lon}&altitude=${alt}`,
@@ -48,10 +102,11 @@ export async function onRequestGet(context) {
       if (!r.ok) throw new Error("met " + r.status);
       points[id] = summarize(await r.json());
     }));
-    const res = reply({ source: "MET Norway", points }, 200, "public, max-age=1800");
-    context.waitUntil(cache.put(key, res.clone()));
-    return res;
-  } catch (e) {
-    return reply({ error: true }, 502, "no-store");
-  }
+    return points;
+  };
+  const [w, rd] = await Promise.all([weather().catch(() => null), road().catch(() => null)]);
+  if (!w && !rd) return reply({ error: true }, 502, "no-store");
+  const res = reply({ source: "MET Norway", points: w, road: rd }, 200, "public, max-age=1200");
+  context.waitUntil(cache.put(key, res.clone()));
+  return res;
 }

@@ -508,10 +508,33 @@ function lwSym(c) {
     var i = /thunder/.test(c) ? 8 : /sleet/.test(c) ? 6 : /snow/.test(c) ? 7 : /rain/.test(c) ? 5 : /fog/.test(c) ? 4 : /^partlycloudy/.test(c) ? 2 : /^cloudy/.test(c) ? 3 : /^fair/.test(c) ? 1 : /^clearsky/.test(c) ? 0 : 3;
     return { e: ["☀️", "🌤️", "⛅", "☁️", "🌫️", "🌧️", "🌨️", "❄️", "⛈️"][i], i: i };
 }
+// გზის ოფიციალური სტატუსი (სომხეთის შსს სამაშველო სამსახურის ცნობა, უცვლელი ციტატა). 48 საათზე ძველი ცნობა არ ჩანს.
+var LRT = {
+    ka: { h: "ზემო ლარსი: ოფიციალური ცნობა გზის შესახებ", st: { closed: "გზა სტეფანწმინდა — ლარსი დაკეტილია", open: "გზა სტეფანწმინდა — ლარსი ღიაა", limited: "გზაზე შეზღუდვებია — იხილეთ ცნობა" }, by: "სომხეთის შსს სამაშველო სამსახური (საქართველოს შსს-ისა და ჩრდილოეთ ოსეთის მონაცემებით)", upd: "განახლდა", tz: "თბილისის დროით", src: "წყარო", note: "სტატუსი შეიძლება საათობრივად შეიცვალოს. ჩვენი რეისის შესახებ მოგვწერეთ WhatsApp-ში: +995 598 80 80 22.", mo: ["იან", "თებ", "მარ", "აპრ", "მაი", "ივნ", "ივლ", "აგვ", "სექ", "ოქტ", "ნოე", "დეკ"] },
+    ru: { h: "Верхний Ларс: официальная сводка о дороге", st: { closed: "Дорога Степанцминда — Ларс закрыта", open: "Дорога Степанцминда — Ларс открыта", limited: "На дороге ограничения — см. сводку" }, by: "Спасательная служба МВД Армении (по данным МВД Грузии и МЧС Северной Осетии)", upd: "обновлено", tz: "по Тбилиси", msk: "мск", src: "Источник", note: "Обстановка может меняться по часам. О нашем рейсе спросите в WhatsApp: +995 598 80 80 22.", mo: ["янв", "фев", "мар", "апр", "мая", "июн", "июл", "авг", "сен", "окт", "ноя", "дек"] },
+    en: { h: "Upper Lars: official road bulletin", st: { closed: "Stepantsminda — Lars road is closed", open: "Stepantsminda — Lars road is open", limited: "Restrictions on the road — see the bulletin" }, by: "Rescue Service of Armenia's Ministry of Internal Affairs (based on data from Georgia's MIA and North Ossetia's EMERCOM)", upd: "updated", tz: "Tbilisi time", src: "Source", note: "The situation can change by the hour. Ask us about our trip on WhatsApp: +995 598 80 80 22.", mo: ["Jan", "Feb", "Mar", "Apr", "May", "Jun", "Jul", "Aug", "Sep", "Oct", "Nov", "Dec"] }
+};
+function lrHtml() {
+    var r = LW && LW.road, t = LRT[L];
+    if (!r) return "";
+    var b = (L == "en" ? r.en : r.ru) || r.ru || r.en;
+    if (!b || !b.upd || Date.now() - Date.parse(b.upd) > 48 * 36e5) return "";
+    var hm = function (ms) { var d = new Date(ms); return ("0" + d.getUTCHours()).slice(-2) + ":" + ("0" + d.getUTCMinutes()).slice(-2); };
+    var u = Date.parse(b.upd), g = new Date(u + 4 * 36e5);
+    var when = g.getUTCDate() + " " + t.mo[g.getUTCMonth()] + ", " + hm(u + 4 * 36e5) + " " + t.tz + (L == "ru" ? " (" + hm(u + 3 * 36e5) + " " + t.msk + ")" : "");
+    var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
+    var st = t.st[r.st] ? r.st : "limited";
+    return '<div class="lr lr-' + st + '"><h2>' + t.h + '</h2><p class="lr-st"><b>' + t.st[st] + "</b></p><blockquote>«" + esc(b.t) + '»</blockquote><p class="note">' + t.by + ", " + t.upd + ": " + when + '. <a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + t.src + ' →</a></p><p class="note">' + t.note + "</p></div>";
+}
 function lwDraw() {
     var boxes = document.querySelectorAll("[data-lw]");
     if (!LW || !boxes.length)
         return;
+    if (!LW.points) {
+        var only = lrHtml();
+        boxes.forEach(function (b) { b.innerHTML = only; b.hidden = !only; });
+        return;
+    }
     var t = LWT[L], sg = function (v) { v = Math.round(v); return (v > 0 ? "+" : "") + v + "°"; };
     var card = function (id) {
         var p = LW.points[id], n = lwSym(p.now.code);
@@ -522,7 +545,7 @@ function lwDraw() {
             }).join("") + "</ul></div>";
     };
     var snow = LW.points.pass.days.some(function (d) { return d.snow && d.mm >= 5; });
-    var html = "<h2>" + t.h + '</h2><div class="lw-g">' + card("lars") + card("pass") + "</div>" + (snow ? '<p class="lw-w">⚠️ ' + t.warn + "</p>" : "") +
+    var html = lrHtml() + "<h2>" + t.h + '</h2><div class="lw-g">' + card("lars") + card("pass") + "</div>" + (snow ? '<p class="lw-w">⚠️ ' + t.warn + "</p>" : "") +
         '<p class="note">' + t.note + ' <a href="https://georoad.ge" target="_blank" rel="noopener">georoad.ge</a>, <a href="https://police.ge" target="_blank" rel="noopener">police.ge</a>. ' + t.src + ".</p>";
     boxes.forEach(function (b) { b.innerHTML = html; b.hidden = false; });
 }
@@ -533,7 +556,8 @@ function larsWx() {
         return;
     LWbusy = true;
     fetch("/api/lars").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
-        if (j.points && j.points.lars && j.points.pass) { LW = j; lwDraw(); }
+        var ok = j.points && j.points.lars && j.points.pass;
+        if (ok || j.road) { if (!ok) j.points = null; LW = j; lwDraw(); }
     }).catch(function () { }).then(function () { LWbusy = false; });
 }
 

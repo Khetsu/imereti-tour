@@ -124,7 +124,8 @@
         if (!st) return;
         var k = T[L], v = [[S.length, k.st_s], [SC.days.ge.length + SC.days.ru.length, k.st_w], [2, k.st_d], [30, k.st_l]];
         st.innerHTML = v.map(function (x) {
-            return '<div><b data-count="' + x[0] + '">' + (counted || RM ? x[0] : 0) + "</b><span>" + esc(x[1]) + "</span></div>";
+            // ნამდვილი რიცხვი თავიდანვე წერია (საძიებოები/AI ხედავენ 5-ს და არა 0-ს); ანიმაცია ხილვისას 0-დან იწყება
+            return '<div><b data-count="' + x[0] + '">' + x[0] + "</b><span>" + esc(x[1]) + "</span></div>";
         }).join("");
     }
     function countUp() {

@@ -159,6 +159,17 @@ const STOPS = grabArr("S");
 const MAPS = text("src/maps.html"); // გაჩერებების რუკები (თბილისი, მოსკოვი)
 const cfgSrc = text("js/schedule-config.js");
 const CFG = Function("var window={};" + cfgSrc + ";return window.SCHEDULE")();
+// მგზავრების შეფასებები სტატიკურ HTML-შიც, რომ საძიებოებმა და AI-მ JS-ის გარეშეც დაინახონ:
+// ცხრილიდან დადასტურებული (Approved) + ადმინიდან დამატებული (CFG.reviews). იგივე სია და რიგი, რაც js/script.js-ის rvRender-ში.
+let SHEET_RV = [];
+if (CFG.sheet) {
+  try { SHEET_RV = ((await (await fetch(CFG.sheet, { signal: AbortSignal.timeout(15000) })).json()).reviews || []).filter(r => r.n && r.t); }
+  catch (e) { console.warn("! reviews sheet:", e.message); }
+}
+const RVALL = SHEET_RV.concat((CFG.reviews || []).map(r => ({ n: r.n, t: r.t, c: r.c, s: r.s || 5 })));
+const starsHtml = n => { n = Math.max(1, Math.min(5, Math.round(+n || 5))); return `<span class="rstars" aria-label="${n}/5">${"★★★★★".slice(0, n)}<i>${"★★★★★".slice(n)}</i></span>`; };
+const reviewsHtml = () => RVALL.map(r => `<blockquote>${starsHtml(r.s)}<p${/[ა-ჿ]/.test(r.t) ? ' lang="ka"' : ""}>${esc(r.t)}</p><cite>— ${esc(r.n)}${r.c ? ", " + esc(r.c) : ""}</cite></blockquote>`).join("");
+const reviewsAvg = l => { if (!RVALL.length) return ""; const a = RVALL.reduce((s, r) => s + (+r.s || 5), 0) / RVALL.length; return `${starsHtml(a)} <b>${a.toFixed(1)}</b> · ${RVALL.length} ${esc(TX[l].rvn)}`; };
 const dnames = (a, l) => a.slice().sort((a, b) => (a || 7) - (b || 7))
   .map(d => new Intl.DateTimeFormat(l, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + d)))).join(", ");
 // შუაღამის (00:00) გასვლა საქართველოდან იწერება წინა დღით
@@ -515,6 +526,8 @@ async function page(l, id, city) {
     .replace("{{ROUTE}}", city ? (city.rev ? routeHtmlR : routeHtml)(city, l, LB) + "<div class=\"w\">{{GUIDES}}</div>" : "")
     .replaceAll("{{GUIDES}}", GUIDES)
     .replace("{{HOMESEO}}", home ? homeSeo(l, LB) : "")
+    .replace('<p class="rv-avg" id="rvavg" hidden></p>', home && RVALL.length ? `<p class="rv-avg" id="rvavg">${reviewsAvg(l)}</p>` : '<p class="rv-avg" id="rvavg" hidden></p>')
+    .replace('<div class="rvl" id="rvl"></div>', home ? `<div class="rvl" id="rvl">${reviewsHtml()}</div>` : '<div class="rvl" id="rvl"></div>')
     .replaceAll("{{STOPSMAP}}", esc(STOPSMAP));
   if (!city && p.og) html = html.replace("images/og.jpg?v=4", p.og);
   if (l !== "ka") html = html.replaceAll("images/og.jpg?v=4", "images/og-" + l + ".jpg?v=2"); // ru/en გვერდებს — საკუთარი ენის OG სურათი

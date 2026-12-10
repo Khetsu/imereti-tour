@@ -366,6 +366,15 @@ html.lbo{overflow:hidden}
 .lw-c li em:empty{display:none}
 .lw-w{margin:12px 0 0;padding:12px 14px;border-radius:14px;background:#FFF1C7;color:#5A4300;font-weight:700}
 @media (max-width:420px){.lw-c{padding:12px 10px}.lw-now strong{font-size:28px}}
+/* ლარსის გზის ოფიციალური სტატუსი (js: lrHtml) */
+.lr{margin:0 0 26px;padding:16px 18px;border-radius:18px;border:2px solid var(--line);background:var(--paper)}
+.lr h2{margin-top:0}
+.lr-st{margin:0 0 10px}
+.lr-st b{display:inline-block;padding:7px 14px;border-radius:999px;font:800 15px/1.3 var(--font)}
+.lr-closed{border-color:#F3B3AA}.lr-closed .lr-st b{background:#FFE3DE;color:#9C1C0E}
+.lr-open{border-color:#A9DDBA}.lr-open .lr-st b{background:#DDF5E5;color:#0F5B2A}
+.lr-limited{border-color:#F0D88A}.lr-limited .lr-st b{background:#FFF1C7;color:#5A4300}
+.prose .lr blockquote{margin:0 0 10px;padding:10px 14px;border-left:4px solid var(--coral);background:var(--cream);border-radius:0 12px 12px 0;font-size:15px;line-height:1.5}
 /* ტელეფონზე ფაქტები ცვლის ქვესათაურს, რომ ღილაკები ქვედა პანელის ქვეშ არ მოექცეს */
 @media (max-width:760px){#heroT .sub{display:none}.hfacts{margin-top:14px;gap:5px}.hfacts span,.hfacts a{font-size:12px;padding:6px 9px}}
 
