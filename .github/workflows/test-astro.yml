@@ -1,0 +1,30 @@
+# დროებითი: Astro აწყობის შემოწმება Linux-ზე (ბრენჩი astro). არაფერს ინახავს.
+name: test astro build
+on:
+  push:
+    branches: [astro]
+jobs:
+  build:
+    strategy:
+      fail-fast: false
+      matrix:
+        node: ["file", "22.16.0"]
+    runs-on: ubuntu-22.04
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        if: matrix.node == 'file'
+        with:
+          node-version-file: .node-version
+      - uses: actions/setup-node@v4
+        if: matrix.node != 'file'
+        with:
+          node-version: ${{ matrix.node }}
+      - name: node version
+        run: node -v && npm -v
+      - name: install
+        run: npm clean-install --progress=false
+      - name: build
+        run: npm run build
+      - name: output
+        run: ls dist | head && test -f dist/index.html && test -f dist/sitemap.xml
