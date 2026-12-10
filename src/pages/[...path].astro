@@ -1,9 +1,48 @@
 ---
-import { allPages } from "../lib/paths";
-import { renderPage } from "../lib/legacy-page";
+// ყველა გვერდი (72): 3 ენა × (14 გვერდი + 10 ქალაქის მიმართულება). სია: src/lib/paths.ts
+// თითო გვერდზე სრულად ჩანს მხოლოდ თავისი ბლოკი (Section), დანარჩენიდან რჩება ნაკვალევი js-ისთვის.
+import Site from "../layouts/Site.astro";
+import Home from "../components/Home.astro";
+import Section from "../components/Section.astro";
+import Buses from "../components/pages/Buses.astro";
+import Charter from "../components/pages/Charter.astro";
+import Lars from "../components/pages/Lars.astro";
+import NewYear from "../components/pages/NewYear.astro";
+import TravelGuide from "../components/pages/TravelGuide.astro";
+import LarsStatus from "../components/pages/LarsStatus.astro";
+import Imereti from "../components/pages/Imereti.astro";
+import HowToGet from "../components/pages/HowToGet.astro";
+import ParcelGuide from "../components/pages/ParcelGuide.astro";
+import Schedule from "../components/pages/Schedule.astro";
+import Parcels from "../components/pages/Parcels.astro";
+import Info from "../components/pages/Info.astro";
+import Faq from "../components/pages/Faq.astro";
+import Admin from "../components/pages/Admin.astro";
+import Route from "../components/route/Route.astro";
+import { allPages, type PageEntry } from "../lib/paths";
+import { ctxOf } from "../lib/page";
+
 export function getStaticPaths() {
   return allPages().map(e => ({ params: { path: (e.l === "ka" ? "" : e.l + "/") + e.pth.replace(/\/$/, "") || undefined }, props: { e } }));
 }
-const html = renderPage(Astro.props.e);
+interface Props { e: PageEntry }
+const c = ctxOf(Astro.props.e);
 ---
-<Fragment set:html={html} />
+<Site c={c}>
+  <Home c={c} />
+  <Section c={c} id="buses"><Buses c={c} /></Section>
+  <Section c={c} id="charter"><Charter c={c} /></Section>
+  <Section c={c} id="lars"><Lars c={c} /></Section>
+  <Section c={c} id="new-year"><NewYear c={c} /></Section>
+  <Section c={c} id="travel-guide"><TravelGuide c={c} /></Section>
+  <Section c={c} id="lars-status"><LarsStatus c={c} /></Section>
+  <Section c={c} id="imereti"><Imereti c={c} /></Section>
+  <Section c={c} id="how-to-get"><HowToGet c={c} /></Section>
+  <Section c={c} id="parcel-guide"><ParcelGuide c={c} /></Section>
+  <Section c={c} id="schedule"><Schedule c={c} /></Section>
+  <Section c={c} id="parcels"><Parcels c={c} /></Section>
+  <Section c={c} id="info"><Info c={c} /></Section>
+  <Section c={c} id="faq"><Faq c={c} /></Section>
+  <Section c={c} id="route" cls="pg rt">{c.city && <Route c={c} />}</Section>
+  <Section c={c} id="admin" nosnippet><Admin c={c} /></Section>
+</Site>

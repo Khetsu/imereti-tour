@@ -1,0 +1,19 @@
+---
+// ფუტერი: კონტაქტი, მარშრუტების ბმულები, ენები
+import { LANGS, LANG_NAME, STOPSMAP, WA_URL, lp } from "../lib/site";
+import { CITY, CITYR, RT, RTR } from "../lib/routes";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, B, LB, l, pth, link } = c;
+// სტატიები და სასარგებლო გვერდები ძირის მენიუში
+const ARTICLES = [["travel-guide", "tgN"], ["new-year", "nyN"], ["charter", "cpH"], ["lars", "laN"], ["how-to-get", "hgN"], ["lars-status", "lsN"], ["imereti", "imN"], ["parcel-guide", "pgN"]];
+---
+<footer class="ft">
+  <div class="w ft-in">
+    <a class="logo" href={B + "./"}><img src={B + "images/logo.svg"} alt="" width="36" height="36"><span><b data-i="brand">{K.brand}</b><small data-i="tag">{K.tag}</small></span></a>
+    <p>© 2026 Imereti Tour · <a href={WA_URL} target="_blank" rel="noopener">+995 598 80 80 22</a> · <a href="https://t.me/imeretitour" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.facebook.com/profile.php?id=61596622898121" target="_blank" rel="noopener">Facebook</a> · <a href="https://vk.com/imeretitour" target="_blank" rel="noopener">VK</a> · <a href="https://ok.ru/group/70000060538721" target="_blank" rel="noopener">OK</a> · <a href="#" id="ckset">ქუქები</a></p>
+  </div>
+  <nav class="w ft-routes" aria-label="Routes">{CITY.map(r => <a href={LB + "bus/" + r.slug + "/"}>{RT[l](r).h1}</a>)}{CITYR.map(r => <a href={LB + "bus/" + r.slug + "/"}>{RTR[l](r).h1}</a>)}{ARTICLES.map(([h, k]) => <a href={link(h)}>{K[k]}</a>)}<a href={STOPSMAP} target="_blank" rel="noopener">{K.smN}</a></nav>
+  <nav class="w ft-lang" aria-label="Language">{LANGS.map(x => <a href={B + lp(x) + pth || "./"} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}>{LANG_NAME[x]}</a>)}</nav>
+</footer>

@@ -1,0 +1,36 @@
+---
+// საიტის ჩარჩო: <head>, ზედა ზოლი, ფუტერი, სკრიპტები. გვერდის შიგთავსი ჩაისმის <slot />-ში.
+import Head from "../components/Head.astro";
+import Sprite from "../components/Sprite.astro";
+import Header from "../components/Header.astro";
+import Footer from "../components/Footer.astro";
+import Sticky from "../components/Sticky.astro";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { l, K, B, asset } = c;
+const dataPage = c.city ? "bus/" + c.city.slug : c.home ? "" : c.id;
+---
+<html lang={l}>
+  <Head c={c} />
+  <body data-lang={l} data-page={dataPage} data-base={B}>
+    <Sprite />
+    {/* ჩატვირთვის ეკრანი, გვერდებს შორის ფარდა, სქროლის ზოლი (js/fx.js) */}
+    <div class="pre" id="pre" aria-hidden="true"><div class="pre-in"><img src={B + "images/logo.svg"} alt="" width="64" height="64"><b data-i="brand">{K.brand}</b><div class="pre-road"><i></i></div></div></div>
+    <div class="curtain" id="curtain" aria-hidden="true"><img src={B + "images/logo.svg"} alt="" width="56" height="56"></div>
+    <div class="prog" id="prog" aria-hidden="true"><i></i></div>
+    {/* ზედა გაფრთხილების ზოლი (ჩანს, თუ ადმინ-გვერდზე ტექსტი ჩაწერე) */}
+    <div class="nb" id="nb" hidden role="status"><span id="nbt"></span><button type="button" id="nbx" aria-label="Close">×</button></div>
+    <Header c={c} />
+    <slot />
+    {/* რეკლამის ზოლი შიდა გვერდებზე (მთავრისა და ადმინის გარდა) */}
+    <aside class="w adbar" id="adbar" hidden></aside>
+    <Footer c={c} />
+    <Sticky c={c} />
+    {/* სკრიპტები: 1) პარამეტრები, 2) მთავარი პროგრამა, 3) ანიმაციები და რეკლამა, 4) 3D სცენები (Three.js) */}
+    <script is:inline src={asset("js/schedule-config.js")}></script>
+    <script is:inline src={asset("js/script.js")}></script>
+    <script is:inline src={asset("js/fx.js")}></script>
+    <script is:inline type="module" src={asset("js/scene.js")}></script>
+  </body>
+</html>

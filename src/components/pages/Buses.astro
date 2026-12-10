@@ -1,0 +1,51 @@
+---
+// ავტობუსები (buses/): ფოტოები, კომფორტი, დაქირავება
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import CharterBox from "../CharterBox.astro";
+import Guides from "../Guides.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, B, alt } = c;
+---
+<PageHero c={c} scene="bus" kicker="brand" h1="bh" sub="bsub" />
+<div class="w">
+  <div class="ringw" id="ringw">
+    <div class="ring" id="ring">
+      <figure><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/interior-blue-night.webp"} alt={alt.salon} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/interior-warm.webp"} alt={alt.salon} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/interior-night-lights.webp"} alt={alt.salon} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-kutaisi-lukoil-night.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/interior-blue.webp"} alt={alt.salon} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-alaibus-front.webp"} alt={alt.bus} loading="lazy"></figure>
+      <figure><img src={B + "images/real/bus-navy.webp"} alt={alt.bus} loading="lazy"></figure>
+    </div>
+    <p class="ring-h"><span>⟲</span> <span data-i="spin">{K.spin}</span></p>
+  </div>
+  <section class="pgw" id="photos">
+    <h2 class="h2" data-i="phH">{K.phH}</h2>
+    <h3 class="pgh"><span data-i="phE">{K.phE}</span> <small>14</small></h3>
+    <div class="pgal"><figure><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-forest.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-kutaisi-lukoil-night.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-gold-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-hotel.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-gold-side.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-navy.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-side.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-side.webp"} alt={alt.bus} loading="lazy"></figure></div>
+    <h3 class="pgh"><span data-i="phI">{K.phI}</span> <small>6</small></h3>
+    <div class="pgal"><figure><img src={B + "images/real/interior-blue-night.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-warm.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-night-lights.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-blue.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-orange.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-red.webp"} alt={alt.salon} loading="lazy"></figure></div>
+  </section>
+  <h2 class="h2" data-i="amh">{K.amh}</h2>
+  <div class="am flip">
+    <div><svg><use href="#i-seat"/></svg><span data-i="am1">{K.am1}</span></div>
+    <div><svg><use href="#i-shield"/></svg><span data-i="am2">{K.am2}</span></div>
+    <div><svg><use href="#i-snow"/></svg><span data-i="am3">{K.am3}</span></div>
+    <div><svg><use href="#i-wifi"/></svg><span>Wi-Fi</span></div>
+    <div><svg><use href="#i-plug"/></svg><span data-i="am5">{K.am5}</span></div>
+  </div>
+  <Guides c={c} />
+  <CtaRow c={c} />
+  {/* ავტობუსის დაქირავება: საქართველოს მასშტაბით და საზღვარგარეთ (ტექსტები: js/script.js T3 ch*) */}
+  <h2 class="h2" data-i="chH">{K.chH}</h2>
+  <CharterBox c={c} />
+</div>

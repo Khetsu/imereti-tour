@@ -1,0 +1,10 @@
+---
+// ღილაკების რიგი სტატიის ბოლოს: დაჯავშნა და/ან WhatsApp (+ დამატებითი ღილაკი slot-ში)
+import BookButton from "./BookButton.astro";
+import WaButton from "./WaButton.astro";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx; book?: boolean; wa?: boolean }
+const { c, book = true, wa = false } = Astro.props;
+const extra = Astro.slots.has("default");
+---
+<p class="cta-row">{book && <BookButton c={c} />}{book && wa && " "}{wa && <WaButton />}{extra && " "}<slot /></p>

@@ -1,0 +1,8 @@
+---
+// „სასარგებლო“: ბმულები სტატიებზე (ახალი წელი, დაქირავება, ლარსი, ამანათი)
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { K, link } = Astro.props.c;
+const GUIDES = [["new-year", "🎄"], ["charter", "🚌"], ["lars", "🛂"], ["parcel-guide", "📦"]];
+---
+<div class="gd rv"><div class="head"><span class="kicker" data-i="gdK">{K.gdK}</span><h2 data-i="gdH">{K.gdH}</h2></div><div class="gdl">{GUIDES.map(([h, icon], i) => <a class={"gdc gdc" + i} href={link(h)} data-href={h}><span class="gdi" aria-hidden="true">{icon}</span><span class="gdx"><b data-i={"gd" + i}>{K["gd" + i]}</b><small data-i={"gd" + i + "t"}>{K["gd" + i + "t"]}</small></span><svg class="gda"><use href="#i-arrow"/></svg></a>)}</div></div>

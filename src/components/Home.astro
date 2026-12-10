@@ -1,0 +1,56 @@
+---
+// მთავარი გვერდი (#p-home). სხვა გვერდებზე აქედან რჩება დაჯავშნის ფორმა (#book) და კონტაქტი (#contact),
+// დანარჩენი — მხოლოდ ნაკვალევი (Stub), რომ js-მა საჭირო ელემენტები იპოვოს.
+import Hero from "./home/Hero.astro";
+import NewYearBanner from "./home/NewYearBanner.astro";
+import Book from "./home/Book.astro";
+import Guides from "./Guides.astro";
+import Windows from "./home/Windows.astro";
+import Stats from "./home/Stats.astro";
+import ParcelPromo from "./home/ParcelPromo.astro";
+import Ads from "./home/Ads.astro";
+import Rent from "./home/Rent.astro";
+import Reviews from "./home/Reviews.astro";
+import About from "./home/About.astro";
+import Contact from "./home/Contact.astro";
+import Stub from "./Stub.astro";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+---
+<div id="p-home">
+  {c.home ? (
+    <>
+      <Hero c={c} />
+      <NewYearBanner c={c} />
+      <Book c={c} />
+      <section class="band gdb m-sea"><div class="w"><Guides c={c} /></div></section>
+      <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+      <Windows c={c} />
+      <Stats c={c} />
+      <ParcelPromo c={c} />
+      <Ads c={c} />
+      <Rent c={c} />
+      <Reviews c={c} />
+      <About c={c} />
+      <Contact c={c} />
+    </>
+  ) : (
+    <>
+      <Book c={c} />
+      <Contact c={c} />
+      <Stub>
+        <Hero c={c} />
+        <NewYearBanner c={c} />
+        <section class="band gdb m-sea"><div class="w"><Guides c={c} /></div></section>
+        <div class="marq" aria-hidden="true"><div class="marq-in" id="marq"></div></div>
+        <Windows c={c} />
+        <Stats c={c} />
+        <ParcelPromo c={c} />
+        <Ads c={c} />
+        <Rent c={c} />
+        <Reviews c={c} />
+      </Stub>
+    </>
+  )}
+</div>

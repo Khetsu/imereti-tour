@@ -1,0 +1,22 @@
+---
+// სტატია: მგზავრობის გზამკვლევი (travel-guide/)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="bus" kicker="brand" h1="tgH" sub="tgS" />
+<div class="w narrow">
+  <article class="prose art">
+    <h2 data-i="tg1h">{K.tg1h}</h2><p data-i="tg1">{K.tg1}</p>
+    <h2 data-i="tg2h">{K.tg2h}</h2><ul><li data-i="tg2a">{K.tg2a}</li><li data-i="tg2b">{K.tg2b}</li></ul><p>📅 <a href={link("schedule")} data-href="schedule" data-i="tg2c">{K.tg2c}</a></p>
+    <h2 data-i="tg3h">{K.tg3h}</h2><p><span data-i="tgP">{K.tgP}</span> <b id="tgPr"></b></p><p data-i="tg3">{K.tg3}</p>
+    <h2 data-i="tg4h">{K.tg4h}</h2><p data-i="tg4">{K.tg4}</p>
+    <h2 data-i="tg5h">{K.tg5h}</h2><p data-i="tg5">{K.tg5}</p><p>📦 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a></p>
+    <h2 data-i="tg6h">{K.tg6h}</h2><ul><li data-i="tg6a">{K.tg6a}</li><li data-i="tg6b">{K.tg6b}</li><li data-i="tg6c">{K.tg6c}</li><li data-i="tg6d">{K.tg6d}</li></ul>
+    <p>🛂 <a href={link("lars")} data-href="lars" data-i="nyL">{K.nyL}</a> · 🎄 <a href={link("new-year")} data-href="new-year" data-i="nyN">{K.nyN}</a></p>
+  </article>
+  <CtaRow c={c} wa />
+</div>

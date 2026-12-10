@@ -1,8 +1,6 @@
-// მთავარი გვერდის ტექსტი Google-ისთვის და AI-სთვის, „სასარგებლო სტატიების“ ბლოკი და ძირის მარშრუტების მენიუ
-import { TX } from "./i18n";
-import { esc, STOPSMAP, type Lang } from "./site";
+import type { Lang } from "./site";
 import { RUB, PR, KG, days, geAll } from "./schedule";
-import { CITY, CITYR, RT, RTR, type Faq } from "./routes";
+import type { Faq } from "./routes";
 
 // მთავარი გვერდის ტექსტი Google-ისთვის და AI-სთვის: რას ეძებენ ხალხი (ბილეთი, ფასი, განრიგი, რამდენ ხანს მივდივართ, ამანათი)
 // ---------------------------------------------------------------------
@@ -47,20 +45,3 @@ export const HOMESEO: Record<Lang, { k: string; h: string; p: string[]; rH: stri
       ["How do I book?", "Pick a date and stop on the website and send the request on WhatsApp, or call +995 598 80 80 22."]]
   }
 };
-export function homeSeo(l: Lang, LB: string): string {
-  const t = HOMESEO[l];
-  const links = CITYR.map(c => `<a href="${LB}bus/${c.slug}/">${esc((l === "ka" ? "ავტობუსი " : l === "ru" ? "Автобус " : "Bus ") + RTR[l](c).h1)}</a>`)
-    .concat(CITY.map(c => `<a href="${LB}bus/${c.slug}/">${esc((l === "ka" ? "ავტობუსი " : l === "ru" ? "Автобус " : "Bus ") + RT[l](c).h1)}</a>`)).join("");
-  return `<section class="band" id="about">
-        <div class="w narrow">
-          <div class="head"><span class="kicker">${esc(t.k)}</span><h2>${esc(t.h)}</h2></div>
-          <article class="prose art">${t.p.map(x => `<p>${esc(x)}</p>`).join("")}</article>
-          <h3 class="h2">${esc(t.rH)}</h3>
-          <div class="rt-other">${links}</div>
-          <h3 class="h2">${esc(t.qH)}</h3>
-          <div class="faq f3d">${t.q.map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</div>
-        </div>
-      </section>`;
-}
-export const GUIDES = "<div class=\"gd rv\"><div class=\"head\"><span class=\"kicker\" data-i=\"gdK\"></span><h2 data-i=\"gdH\"></h2></div><div class=\"gdl\"><a class=\"gdc gdc0\" data-href=\"new-year\"><span class=\"gdi\" aria-hidden=\"true\">🎄</span><span class=\"gdx\"><b data-i=\"gd0\"></b><small data-i=\"gd0t\"></small></span><svg class=\"gda\"><use href=\"#i-arrow\"/></svg></a><a class=\"gdc gdc1\" data-href=\"charter\"><span class=\"gdi\" aria-hidden=\"true\">🚌</span><span class=\"gdx\"><b data-i=\"gd1\"></b><small data-i=\"gd1t\"></small></span><svg class=\"gda\"><use href=\"#i-arrow\"/></svg></a><a class=\"gdc gdc2\" data-href=\"lars\"><span class=\"gdi\" aria-hidden=\"true\">🛂</span><span class=\"gdx\"><b data-i=\"gd2\"></b><small data-i=\"gd2t\"></small></span><svg class=\"gda\"><use href=\"#i-arrow\"/></svg></a><a class=\"gdc gdc3\" data-href=\"parcel-guide\"><span class=\"gdi\" aria-hidden=\"true\">📦</span><span class=\"gdx\"><b data-i=\"gd3\"></b><small data-i=\"gd3t\"></small></span><svg class=\"gda\"><use href=\"#i-arrow\"/></svg></a></div></div>";
-export const routesNav = (l: Lang, LB: string) => `<nav class="w ft-routes" aria-label="Routes">${CITY.map(c => `<a href="${LB}bus/${c.slug}/">${esc(RT[l](c).h1)}</a>`).join("")}${CITYR.map(c => `<a href="${LB}bus/${c.slug}/">${esc(RTR[l](c).h1)}</a>`).join("")}<a href="${LB}travel-guide/">${esc(TX[l].tgN)}</a><a href="${LB}new-year/">${esc(TX[l].nyN)}</a><a href="${LB}charter/">${esc(TX[l].cpH)}</a><a href="${LB}lars/">${esc(TX[l].laN)}</a><a href="${LB}how-to-get/">${esc(TX[l].hgN)}</a><a href="${LB}lars-status/">${esc(TX[l].lsN)}</a><a href="${LB}imereti/">${esc(TX[l].imN)}</a><a href="${LB}parcel-guide/">${esc(TX[l].pgN)}</a><a href="${esc(STOPSMAP)}" target="_blank" rel="noopener">${esc(TX[l].smN)}</a></nav>`;

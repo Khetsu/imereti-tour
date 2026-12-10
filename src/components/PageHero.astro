@@ -1,0 +1,8 @@
+---
+// შიდა გვერდის თავი: ფონის ფოტო (css/fx.css → --ph), 3D სცენა (js/scene.js → data-scene), სათაური
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx; scene: string; kicker: string; h1: string; sub?: string }
+const { c, scene, kicker, h1, sub } = Astro.props;
+const { K } = c;
+---
+<div class="phd phd3" data-scene={scene}><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><span class="kicker" data-i={kicker}>{K[kicker]}</span><h1 data-i={h1}>{K[h1]}</h1>{sub && <p class="sub" data-i={sub}>{K[sub]}</p>}</div></div>

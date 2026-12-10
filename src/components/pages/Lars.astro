@@ -1,0 +1,26 @@
+---
+// სტატია: ზემო ლარსი (lars/). div[data-lw]-ში სერვერი (functions/_middleware.js) გზის ოფიციალურ ცნობას წერს
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="planes" kicker="brand" h1="laH" sub="laS" />
+<div class="w narrow">
+  <a class="lars-cta" href="#book" data-i="laBus">{K.laBus}</a>
+  <article class="prose art">
+    <p class="note">🚦 <a href={link("lars-status")} data-href="lars-status" data-i="la0s">{K.la0s}</a></p>
+    <h2 data-i="la1h">{K.la1h}</h2><p data-i="la0">{K.la0}</p><p data-i="la1">{K.la1}</p>
+    <div class="lw" data-lw hidden></div>
+    <h2 data-i="la2h">{K.la2h}</h2><ul><li data-i="la2a">{K.la2a}</li><li data-i="la2b">{K.la2b}</li></ul><p class="note" data-i="la2c">{K.la2c}</p>
+    <h2 data-i="la3h">{K.la3h}</h2><ul><li data-i="la3a">{K.la3a}</li><li data-i="la3b">{K.la3b}</li><li data-i="la3c">{K.la3c}</li><li data-i="la3d">{K.la3d}</li><li data-i="la3e">{K.la3e}</li></ul>
+    <h2 data-i="la5h">{K.la5h}</h2><ul><li data-i="la5a">{K.la5a}</li><li data-i="la5b">{K.la5b}</li><li data-i="la5c">{K.la5c}</li><li data-i="la5d">{K.la5d}</li></ul><p class="note" data-i="la5e">{K.la5e}</p>
+    <h2 data-i="la6h">{K.la6h}</h2><p data-i="la6a">{K.la6a}</p><p data-i="la6b">{K.la6b}</p>
+    <h2 data-i="la7h">{K.la7h}</h2><h3 data-i="laq1">{K.laq1}</h3><p data-i="laa1">{K.laa1}</p><h3 data-i="laq2">{K.laq2}</h3><p data-i="laa2">{K.laa2}</p><h3 data-i="laq3">{K.laq3}</h3><p data-i="laa3">{K.laa3}</p><h3 data-i="laq4">{K.laq4}</h3><p data-i="laa4">{K.laa4}</p>
+    <p data-i="la4">{K.la4}</p>
+    <p>🚦 <a href={link("lars-status")} data-href="lars-status" data-i="lsN">{K.lsN}</a> · 🧭 <a href={link("how-to-get")} data-href="how-to-get" data-i="hgN">{K.hgN}</a></p>
+  </article>
+  <CtaRow c={c} wa />
+</div>

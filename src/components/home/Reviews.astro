@@ -1,0 +1,32 @@
+---
+// მგზავრების შეფასებები
+import { REVIEWS, reviewsAvg, reviewsHtml } from "../../lib/reviews";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+// შეფასებები HTML-შიც იწერება (საძიებოებისთვის); ბრაუზერში js/script.js მათ ცხრილიდან ანახლებს
+const showAvg = c.home && REVIEWS.length > 0;
+---
+<section class="band m-night" id="rvs">
+  <div class="w">
+    <div class="head rv"><span class="kicker" data-i="rvk">{K.rvk}</span><h2 data-i="rvh">{K.rvh}</h2>{showAvg ? <p class="rv-avg" id="rvavg"><Fragment set:html={reviewsAvg(c.l)} /></p> : <p class="rv-avg" id="rvavg" hidden></p>}</div>
+    <div class="rvl" id="rvl">{c.home && <Fragment set:html={reviewsHtml()} />}</div>
+    <p class="rv-empty" id="rvempty" data-i="rve" hidden>{K.rve}</p>
+    {/* შეფასების დატოვება: მიდის Google-ის ცხრილში (ფურცელი Reviews), საიტზე ჩანს მხოლოდ მას შემდეგ, რაც სვეტში Approved ჩაწერ yes ან კი */}
+    <details class="rvd"><summary class="btn ghost">✍ <span data-i="rvw">{K.rvw}</span></summary>
+    <form class="ticket rvf" id="rvf" onsubmit="return false">
+      <h3 data-i="rvw">{K.rvw}</h3>
+      <div class="stars" id="rfs" role="radiogroup" aria-label="Rating"><button type="button" data-s="1" aria-label="1">★</button><button type="button" data-s="2" aria-label="2">★</button><button type="button" data-s="3" aria-label="3">★</button><button type="button" data-s="4" aria-label="4">★</button><button type="button" data-s="5" aria-label="5">★</button></div>
+      <div class="tk-f">
+        <label class="fld"><span data-i="nm">{K.nm}</span><input id="rfn" maxlength="60" autocomplete="name"></label>
+        <label class="fld"><span data-i="rvc">{K.rvc}</span><input id="rfc" maxlength="40"></label>
+        <label class="fld wide"><span data-i="rvt2">{K.rvt2}</span><textarea id="rft" rows="3" maxlength="600"></textarea></label>
+      </div>
+      <button type="button" class="btn coral" id="rfsend"><span data-i="rvb">{K.rvb}</span></button>
+      <p class="note" id="rfmsg" role="status" hidden></p>
+    </form>
+    </details>
+    <p class="rvy"><a href="https://yandex.ru/maps/org/imereti_tour/213269777081/reviews/" target="_blank" rel="noopener">★ <span data-i="rvY">{K.rvY}</span> →</a></p>
+  </div>
+</section>

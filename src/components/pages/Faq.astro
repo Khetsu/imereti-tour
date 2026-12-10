@@ -1,0 +1,23 @@
+---
+// ხშირი კითხვები (faq/)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="gems" kicker="brand" h1="fh" />
+<div class="w narrow faq f3d">
+  <details><summary data-i="q1">{K.q1}</summary><p data-i="a1">{K.a1}</p></details>
+  <details><summary data-i="q2">{K.q2}</summary><p data-i="a2">{K.a2}</p></details>
+  <details><summary data-i="q3">{K.q3}</summary><p data-i="a3" id="a3">{K.a3}</p></details>
+  <details><summary data-i="q4">{K.q4}</summary><p data-i="a4">{K.a4}</p></details>
+  <details><summary data-i="q5">{K.q5}</summary><p data-i="a5">{K.a5}</p></details>
+  <details><summary data-i="q6">{K.q6}</summary><p data-i="a6">{K.a6}</p></details>
+  <details><summary data-i="q7">{K.q7}</summary><p data-i="a7">{K.a7}</p></details>
+  <details><summary data-i="q8">{K.q8}</summary><p data-i="a8">{K.a8}</p></details>
+  <details><summary data-i="q9">{K.q9}</summary><p data-i="a9">{K.a9}</p></details>
+  <p class="note">📖 <a href={link("travel-guide")} data-href="travel-guide" data-i="tgN">{K.tgN}</a></p>
+  <CtaRow c={c} />
+</div>

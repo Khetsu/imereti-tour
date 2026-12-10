@@ -1,0 +1,23 @@
+---
+// ახალი წელი სახლში (new-year/) — სეზონური
+import WaButton from "../WaButton.astro";
+import BookButton from "../BookButton.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<div class="phd phd3" data-scene="bus"><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><span class="kicker">🎄 <span data-i="brand">{K.brand}</span></span><h1 data-i="nyH">{K.nyH}</h1><p class="sub" data-i="nyS">{K.nyS}</p></div></div>
+<div class="w">
+  <div class="two board">
+    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nyA">{K.nyA}</span></h2><ul class="dl" id="nyRu"></ul></div>
+    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nyB">{K.nyB}</span></h2><ul class="dl" id="nyGe"></ul></div>
+  </div>
+  <p class="cta-row"><BookButton c={c} /> <WaButton /> <button class="btn ghost nysh" type="button">❤ <span data-i="nySh">{K.nySh}</span></button></p>
+  <div class="box nyc" id="nyc"></div>
+  <article class="prose art">
+    <h2 data-i="ny1h">{K.ny1h}</h2><ul><li data-i="ny1a">{K.ny1a}</li><li data-i="ny1b">{K.ny1b}</li><li data-i="ny1c">{K.ny1c}</li></ul>
+    <h2 data-i="ny2h">{K.ny2h}</h2><ul><li data-i="ny2a">{K.ny2a}</li><li data-i="ny2b">{K.ny2b}</li><li data-i="ny2c">{K.ny2c}</li></ul>
+    <p>🛂 <a href={link("lars")} data-href="lars" data-i="nyL">{K.nyL}</a> · 📦 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a></p>
+  </article>
+</div>

@@ -3,6 +3,8 @@ import { text } from "./files";
 
 export const SITE = "https://www.imeretitour.com/";
 export const PHONE = "+995598808022";
+export const WA_URL = "https://wa.me/995598808022";
+export const TEL_URL = "tel:+995598808022";
 export const LANGS = ["ka", "ru", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export const LOCALE: Record<Lang, string> = { ka: "ka_GE", ru: "ru_RU", en: "en_US" };

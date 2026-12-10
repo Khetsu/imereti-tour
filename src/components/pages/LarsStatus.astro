@@ -1,0 +1,23 @@
+---
+// სტატია: ზემო ლარსი ახლა (lars-status/)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="planes" kicker="brand" h1="lsH" sub="lsS" />
+<div class="w narrow">
+  <a class="lars-cta" href="#book" data-i="laBus">{K.laBus}</a>
+  <article class="prose art">
+    <div class="lw" data-lw hidden></div>
+    <h2 data-i="ls1h">{K.ls1h}</h2><p data-i="ls1">{K.ls1}</p><ul><li><a href="https://georoad.ge" target="_blank" rel="noopener">georoad.ge</a> — <span data-i="ls1a">{K.ls1a}</span></li><li><a href="https://police.ge" target="_blank" rel="noopener">police.ge</a> — <span data-i="ls1b">{K.ls1b}</span></li><li><a href="https://rosgranstroy.ru" target="_blank" rel="noopener">rosgranstroy.ru</a> — <span data-i="ls1c">{K.ls1c}</span></li><li><a href="https://rescue.mia.gov.am/en" target="_blank" rel="noopener">rescue.mia.gov.am</a> — <span data-i="ls1d">{K.ls1d}</span></li></ul>
+    <h2 data-i="ls2h">{K.ls2h}</h2><p data-i="ls2">{K.ls2}</p>
+    <h2 data-i="ls3h">{K.ls3h}</h2><p data-i="ls3">{K.ls3}</p>
+    <h2 data-i="ls4h">{K.ls4h}</h2><ul><li data-i="ls4a">{K.ls4a}</li><li data-i="ls4b">{K.ls4b}</li><li data-i="ls4c">{K.ls4c}</li><li data-i="ls4d">{K.ls4d}</li></ul>
+    <h2 data-i="la7h">{K.la7h}</h2><h3 data-i="lsq1">{K.lsq1}</h3><p data-i="lsa1">{K.lsa1}</p><h3 data-i="lsq2">{K.lsq2}</h3><p data-i="lsa2">{K.lsa2}</p><h3 data-i="lsq3">{K.lsq3}</h3><p data-i="lsa3">{K.lsa3}</p>
+    <p>🛂 <a href={link("lars")} data-href="lars" data-i="laN">{K.laN}</a> · 🧭 <a href={link("how-to-get")} data-href="how-to-get" data-i="hgN">{K.hgN}</a> · 📅 <a href={link("schedule")} data-href="schedule" data-i="nv2">{K.nv2}</a></p>
+  </article>
+  <CtaRow c={c} wa />
+</div>

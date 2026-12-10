@@ -1,0 +1,24 @@
+---
+// „ფანჯრები“: ჰორიზონტალური გალერეა ავტობუსის ფანჯრის ჩარჩოებში (სქროლით გვერდზე მოძრაობს)
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, B, link, alt } = c;
+---
+<section class="hs" id="hs">
+  <div class="hs-st">
+    <div class="w head"><span class="kicker" data-i="bh">{K.bh}</span><h2 data-i="whyt">{K.whyt}</h2></div>
+    <div class="hs-tr" id="hstr">
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-gold-side.webp"} alt={alt.bus} loading="lazy"></span><b data-i="c1">{K.c1}</b><small data-i="c1t">{K.c1t}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-gold-front.webp"} alt={alt.bus} loading="lazy"></span><b data-i="bh">{K.bh}</b><small data-i="w3">{K.w3}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-white-forest.webp"} alt={alt.bus} loading="lazy"></span><b data-i="brand">{K.brand}</b><small data-i="bsub">{K.bsub}</small></a>
+      <a class="win" href={link("charter")} data-href="charter"><span class="win-f"><img src={B + "images/real/bus-white-hotel.webp"} alt={alt.bus} loading="lazy"></span><b data-i="chH">{K.chH}</b><small data-i="cpS">{K.cpS}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></span><b data-i="nv1">{K.nv1}</b><small data-i="am2">{K.am2}</small></a>
+      <a class="win" href={link("schedule")} data-href="schedule"><span class="win-f"><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></span><b data-i="nv2">{K.nv2}</b><small data-i="hw1t">{K.hw1t}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-navy.webp"} alt={alt.bus} loading="lazy"></span><b data-i="am1">{K.am1}</b><small data-i="am3">{K.am3}</small></a>
+      <a class="win" href={link("parcels")} data-href="parcels"><span class="win-f"><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></span><b data-i="pc">{K.pc}</b><small data-i="c3t">{K.c3t}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></span><b data-i="amh">{K.amh}</b><small data-i="am5">{K.am5}</small></a>
+      <a class="win" href={link("buses")} data-href="buses"><span class="win-f"><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></span><b data-i="phA">{K.phA}</b><small data-i="phAt">{K.phAt}</small></a>
+    </div>
+  </div>
+</section>

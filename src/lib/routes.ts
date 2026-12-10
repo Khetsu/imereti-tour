@@ -1,9 +1,8 @@
 // ქალაქების გვერდები: bus/batumi-moscow/ … და საპირისპირო bus/moscow-batumi/ … (თითო გაჩერებაზე, სამ ენაზე).
 // გაჩერებები public/js/script.js-დან (S), დრო/დღეები/ფასი public/js/schedule-config.js-დან.
-import { text } from "./files";
-import { TX, STOPS } from "./i18n";
-import { esc, type Lang } from "./site";
-import { CFG, RUB, price, priceR, PR, KG, days, nextDates, dayLabel, dateList, wdays } from "./schedule";
+import { STOPS } from "./i18n";
+import type { Lang } from "./site";
+import { CFG, RUB, price, priceR, PR, KG, days, nextDates, dateList, wdays } from "./schedule";
 
 export interface City { i: number; slug: string; n: Record<Lang, string>; time?: string; rev?: boolean }
 export type Faq = [string, string];
@@ -13,9 +12,6 @@ export interface RouteText {
   rH: string; wH: string; li: string[]; cta: string; sch: string; qH: string; oH: string;
   faq: (Faq | "")[]; msg: string; other: (o: City) => string; back?: string;
 }
-
-// გაჩერებების რუკები (თბილისი, მოსკოვი …)
-const MAPS = text("src/data/maps.html");
 
 export const CITY: City[] = STOPS.map((s, i) => ({ i, slug: s[1].en.toLowerCase() + "-moscow", n: s[1], time: CFG.stops[i] || s[0] }));
 const kaAbl = (n: string) => n + "დან", kaLoc = (n: string) => n.replace(/ი$/, "") + "ში";
@@ -116,7 +112,7 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
 };
 export const RTX = (c: City) => (c.rev ? RTR : RT);
 // მარშრუტის გვერდის აღწერა („როგორ ჩავიდეთ …“) + ამანათები ამ მიმართულებით
-function routeIntro(c: City, l: Lang): string[] {
+export function routeIntro(c: City, l: Lang): string[] {
   const n = c.n[l], rev = !!c.rev, t = (rev ? CFG.stops : CFG.stops)[c.i] || "";
   if (l === "ka") return rev
     ? [`როგორ ჩავიდეთ მოსკოვიდან ${kaLoc(n)} ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი მოსკოვი — ${n} გადის მოსკოვიდან, მეტრო „ანინოსთან“ (МКАД 33 კმ): ${days("ru", "ka")}. მარშრუტი ზემო ლარსის გავლით მიდის, გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${CFG.price.ru || PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — ${KG} ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
@@ -135,7 +131,7 @@ function routeIntro(c: City, l: Lang): string[] {
       `Parcels from ${n} to Moscow`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
 }
 // წინადადება: რომელ დღეებში, რომელ საათზე და საიდან გადის
-function nextHead(c: City, l: Lang): string {
+export function nextHead(c: City, l: Lang): string {
   const n = c.n[l], t = CFG.stops[c.i], night = !c.rev && t === "00:00", tb = c.i === 4;
   const w = wdays(c.rev ? CFG.days.ru : night ? CFG.days.ge.map(d => (d + 6) % 7) : CFG.days.ge, l);
   if (c.rev) return ({
@@ -149,13 +145,8 @@ function nextHead(c: City, l: Lang): string {
     en: n + " to Moscow bus: departures " + w + (night ? " at night, " : " at ") + t + "."
   })[l];
 }
-const NEXT_T: Record<Lang, string> = { ka: "უახლოესი გასვლები:", ru: "Ближайшие рейсы:", en: "Next departures:" };
-const SHARE_T: Record<Lang, string> = { ka: "📤 გაუზიარე ახლობელს", ru: "📤 Поделиться с близкими", en: "📤 Share with family" };
-const nextBlock = (c: City, l: Lang) => {
-  const list = nextDates(c.rev, c.i);
-  if (!list.length) return "";
-  return '<div class="rt-next"><p><b>' + esc(nextHead(c, l)) + "</b></p><p>" + NEXT_T[l] + '</p><ul class="rt-dates" data-off="' + (c.rev ? 3 : 4) + '">' + list.map(x => '<li data-until="' + x.until + '" data-day="' + x.d.toISOString().slice(0, 10) + '">' + esc(dayLabel(x.d, l)) + "</li>").join("") + '</ul><button type="button" class="rt-share">' + SHARE_T[l] + "</button></div>";
-};
+export const NEXT_T: Record<Lang, string> = { ka: "უახლოესი გასვლები:", ru: "Ближайшие рейсы:", en: "Next departures:" };
+export const SHARE_T: Record<Lang, string> = { ka: "📤 გაუზიარე ახლობელს", ru: "📤 Поделиться с близкими", en: "📤 Share with family" };
 // თბილისის გვერდების აღწერა Google-ისთვის (ყველაზე ხშირად ეძებენ): მოკლე, 4 უახლოესი თარიღით
 export const tbDesc = (c: City, l: Lang) => {
   if (c.i !== 4 || l === "en") return "";
@@ -166,7 +157,6 @@ export const tbDesc = (c: City, l: Lang) => {
   if (l === "ka") return (c.rev ? "მოსკოვი თბილისი" : "თბილისი მოსკოვი") + " ავტობუსი გადის " + w + (c.rev ? "" : ", " + CFG.stops[4] + "-ზე") + ". უახლოესი: " + dateList(list, l) + ". ბილეთი " + price + ", 30 კგ ბარგი უფასოა.";
   return "Автобус " + (c.rev ? "Москва — Тбилиси" : "Тбилиси — Москва") + ": отправление " + w + (c.rev ? "" : " в " + CFG.stops[4]) + ". Ближайшие рейсы: " + dateList(list, l) + ". Билет " + price + ", 30 кг багажа бесплатно.";
 };
-const introHtml = (c: City, l: Lang) => { const x = routeIntro(c, l); return `<article class="prose art rt-intro">${nextBlock(c, l)}<h2>${esc(x[0])}</h2><p>${esc(x[1])}</p><h2>${esc(x[2])}</h2><p>${esc(x[3])}</p></article>`; };
 const IMQ: Record<Lang, Faq> = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
 const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stops[4]), t = CFG.stops[4]; return {
@@ -182,52 +172,3 @@ const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stop
     ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus: 10 GEL per kg. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp first."]]
 }[lg]; };
 export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : []);
-export function routeHtmlR(c: City, l: Lang, LB: string): string {
-  const t = RTR[l](c), K = TX[l];
-  const stops = `<li class="me"><b>${esc(t.start)}</b></li>` + STOPS.slice().reverse().map(s => `<li${STOPS.indexOf(s) === c.i ? ' class="me"' : ""}>${esc(s[1][l])}</li>`).join("");
-  const fwd = CITY.find(o => o.i === c.i)!;
-  return `
-      <div class="phd phd3" data-scene="bus"><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><h1>${esc(t.kick + " " + t.h1)}</h1><p class="sub">${esc(t.sub)}</p></div></div>
-      <div class="w">
-        <div class="rt-facts"><div><small>${t.fS}</small><b>${esc(t.start)}</b></div><div><small>${t.fD}</small><b>${esc(days("ru", l))}</b></div>${priceR ? `<div><small>${t.fP}</small><b>${esc(priceR)}</b></div>` : ""}<div><small>${t.fE}</small><b>${esc(t.end)}</b></div></div>
-        <div class="two">
-          <div class="box rbox"><h2>${t.rH}</h2><ol class="route rt-route">${stops}</ol></div>
-          <div class="box"><h2>${t.wH}</h2><ul class="rt-list">${t.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-            <p class="ctas"><a class="btn coral mag" href="${LB || "./"}?st=${c.i}&dir=ru#book">${esc(t.cta)}</a><a class="btn wa" href="https://wa.me/995598808022?text=${encodeURIComponent(t.msg)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="${LB}schedule/">${esc(t.sch)}</a></p></div>
-        </div>
-        ${introHtml(c, l)}
-        ${cityMaps(fwd)}
-        <h2 class="h2">${t.qH}</h2>
-        <div class="faq f3d">${faqOf(c, l, t).map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</div>
-        <h2 class="h2">${t.oH}</h2>
-        <div class="rt-other">${c.i === 3 ? `<a href="${LB}imereti/">${esc(TX[l].imN)}</a>` : ""}<a href="${LB}bus/${fwd.slug}/">${esc(t.back)}</a>${CITYR.filter(o => o !== c).map(o => `<a href="${LB}bus/${o.slug}/">${esc(t.other(o))}</a>`).join("")}</div>
-      </div>`;
-}
-// ქალაქის გვერდზე: მხოლოდ ამ ქალაქის გაჩერება (თუ რუკა გვაქვს) + მოსკოვი — ყველა ქალაქის გვერდი უნიკალური რომ იყოს
-function cityMaps(c: City): string {
-  return MAPS.replace(/\n\s*<figure class="mapc">[\s\S]*?<\/figure>/g, f => {
-    const t = (f.match(/title="([^"]+)"/) || [])[1];
-    return t === "Moscow" || t === c.n.en ? f : "";
-  });
-}
-export function routeHtml(c: City, l: Lang, LB: string): string {
-  const t = RT[l](c), K = TX[l];
-  const stops = STOPS.map((s, i) => `<li${i === c.i ? ' class="me"' : ""}><time>${CFG.stops[i] || s[0]}</time>${esc(s[1][l])}</li>`).join("") +
-    `<li class="end"><b>${esc(t.end)}</b><small>${esc((K.rtl || "") + ": " + days("ru", l))}</small></li>`;
-  return `
-      <div class="phd phd3" data-scene="bus"><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><h1>${esc(t.kick + " " + t.h1)}</h1><p class="sub">${esc(t.sub)}</p></div></div>
-      <div class="w">
-        <div class="rt-facts"><div><small>${t.fT}</small><b>${c.time}</b></div><div><small>${t.fD}</small><b>${esc(days("ge", l, c.time))}</b></div>${price ? `<div><small>${t.fP}</small><b>${esc(price)}</b></div>` : ""}<div><small>${t.fE}</small><b>${esc(t.end)}</b></div></div>
-        <div class="two">
-          <div class="box rbox"><h2>${t.rH}</h2><ol class="route rt-route">${stops}</ol></div>
-          <div class="box"><h2>${t.wH}</h2><ul class="rt-list">${t.li.map(x => `<li>${esc(x)}</li>`).join("")}</ul>
-            <p class="ctas"><a class="btn coral mag" href="${LB || "./"}?st=${c.i}#book">${esc(t.cta)}</a><a class="btn wa" href="https://wa.me/995598808022?text=${encodeURIComponent(t.msg)}" target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href="${LB}schedule/">${esc(t.sch)}</a></p></div>
-        </div>
-        ${introHtml(c, l)}
-        ${cityMaps(c)}
-        <h2 class="h2">${t.qH}</h2>
-        <div class="faq f3d">${faqOf(c, l, t).map(q => `<details><summary>${esc(q[0])}</summary><p>${esc(q[1])}</p></details>`).join("")}</div>
-        <h2 class="h2">${t.oH}</h2>
-        <div class="rt-other">${c.i === 3 ? `<a href="${LB}imereti/">${esc(TX[l].imN)}</a>` : ""}<a href="${LB}bus/moscow-${c.n.en.toLowerCase()}/">${esc(RTR[l](c).h1)}</a>${CITY.filter(o => o !== c).map(o => `<a href="${LB}bus/${o.slug}/">${esc(t.other(o))}</a>`).join("")}</div>
-      </div>`;
-}

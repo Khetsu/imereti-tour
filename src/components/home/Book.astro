@@ -1,0 +1,44 @@
+---
+// დაჯავშნა: ბილეთის ფორმა → WhatsApp (ადგილებს ოფისი ანაწილებს). ფორმას js/script.js მართავს
+import { STOPSMAP } from "../../lib/site";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<section class="book" id="book">
+  <div class="w qm" id="qm"></div>
+  <div class="w book-in">
+    <div class="book-t rv">
+      <span class="kicker" data-i="bk">{K.bk}</span>
+      <h2 data-i="hw">{K.hw}</h2>
+      <ol class="how">
+        <li><b data-i="hw1">{K.hw1}</b><span data-i="hw1t">{K.hw1t}</span></li>
+        <li><b data-i="hw2">{K.hw2}</b><span data-i="hw2t">{K.hw2t}</span></li>
+        <li><b data-i="hw3">{K.hw3}</b><span data-i="hw3t">{K.hw3t}</span></li>
+      </ol>
+    </div>
+    <form class="ticket rv" id="f" data-tilt onsubmit="return false">
+      <div class="tk-dir">
+        <div><small data-i="fr">{K.fr}</small><b id="tkA"></b></div>
+        <button type="button" class="swap" id="swap" data-i-aria="swp"><svg><use href="#i-swap"/></svg></button>
+        <div><small data-i="to">{K.to}</small><b id="tkB"></b></div>
+        <select id="dir" class="vh" tabindex="-1" aria-hidden="true"><option value="ge" data-i="d1o">{K.d1o}</option><option value="ru" data-i="d2o">{K.d2o}</option></select>
+      </div>
+      <div class="tk-f">
+        <label class="fld wide"><span data-i="dt">{K.dt}</span><select id="dt"></select></label>
+        <label class="fld"><span id="stl"></span><select id="st"></select></label>
+        <div class="fld"><span id="pxl" data-i="px">{K.px}</span><div class="stepper"><button type="button" id="pxm" aria-label="−">−</button><input id="px" aria-labelledby="pxl" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" id="pxp" aria-label="+">+</button></div></div>
+        <a id="stm" class="map" target="_blank" rel="noopener"></a>
+        <a class="map" href={STOPSMAP} target="_blank" rel="noopener" data-i="smN">{K.smN}</a>
+        <label class="fld"><span data-i="nm">{K.nm}</span><input id="nm" autocomplete="name"></label>
+        <label class="fld"><span data-i="ph">{K.ph}</span><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></label>
+        <label class="fld wide"><span data-i="pay">{K.pay}</span><select id="pay"><option value="1" data-i="pay1">{K.pay1}</option><option value="2" data-i="pay2">{K.pay2}</option></select></label>
+        <label class="fld wide"><span data-i="hd">{K.hd}</span><select id="heard"><option value="" data-i="hd0">{K.hd0}</option><option value="fb">Facebook</option><option value="tg">Telegram</option><option value="gg">Google</option><option value="ya">Yandex</option><option value="fr" data-i="hd4">{K.hd4}</option><option value="bf" data-i="hd5">{K.hd5}</option><option value="ot" data-i="hd6">{K.hd6}</option></select></label>
+      </div>
+      <p class="price" id="pr" hidden></p>
+      <a class="btn coral full" id="wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+      <p class="note" data-i="note">{K.note}</p>
+    </form>
+  </div>
+</section>

@@ -1,0 +1,8 @@
+---
+// ახალი წლის ბანერი (სეზონური)
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<div class="w nybw"><a class="nyb" href={link("new-year")} data-href="new-year"><span class="nyt" aria-hidden="true">🎄</span><b data-i="nyBn">{K.nyBn}</b><svg><use href="#i-arrow"/></svg></a></div>

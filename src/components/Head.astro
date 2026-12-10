@@ -1,0 +1,59 @@
+---
+// <head>: სათაური, აღწერა, სოციალური ქსელების ბარათი (og), თარგმანები (hreflang), სტილები, JSON-LD
+import { SITE, LANGS, LOCALE, lp } from "../lib/site";
+import { pageJsonld, routeJsonld } from "../lib/jsonld";
+import { phOf } from "../lib/slim";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { l, p, url, pth, B, city, home, K, asset } = c;
+const og = {
+  title: l === "ka" && !city ? p.ogTitle || p.title : p.title,
+  desc: l === "ka" && !city ? p.ogDesc || p.desc : p.desc,
+  image: SITE + (!city && p.og ? p.og : l === "ka" ? "images/og.jpg?v=4" : "images/og-" + l + ".jpg?v=2")
+};
+// ტელეფონზე შიდა გვერდის ზედა ფოტო CSS-იდან მოდის და ბრაუზერი მას გვიან პოულობს: წინასწარ ვეუბნებით
+const ph = home ? null : phOf(city ? "bus/" + city.slug : c.id);
+const ld = city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
+const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap";
+---
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+  {/* ქუქების თანხმობა (Google Consent Mode v2): სანამ სტუმარი „ვეთანხმები“-ს არ დააჭერს, ქუქები არ იწერება.
+      არჩევანი ინახება localStorage-ში ("ck": y = ვეთანხმები, n = უარი). ბანერი: js/script.js, სექცია 13 */}
+  <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=localStorage.getItem("ck")}catch(e){}var v=c=="y"?"granted":"denied";gtag("consent","default",{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,functionality_storage:"granted",security_storage:"granted",wait_for_update:500});gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true)})();</script>
+  <title>{p.title}</title>
+  <meta name="description" content={p.desc}>
+  <meta name="theme-color" content="#14213D">
+  <meta property="og:type" content="website">
+  <meta property="og:title" content={og.title}>
+  <meta property="og:description" content={og.desc}>
+  <meta property="og:image" content={og.image}>
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta property="og:image:alt" content="იმერეთი ტური · საქართველო ⇄ მოსკოვი · დაჯავშნე საიტზე">
+  <meta property="og:site_name" content="იმერეთი ტური">
+  <meta property="og:locale" content={LOCALE[l]}>
+  <meta property="og:url" content={url}>
+  <meta name="twitter:card" content="summary_large_image">
+  <link rel="canonical" href={url}>
+  {LANGS.map(x => <link rel="alternate" hreflang={x} href={SITE + lp(x) + pth}>)}
+  <link rel="alternate" hreflang="x-default" href={SITE + pth}>
+  <link rel="icon" href="/favicon.ico" sizes="48x48">
+  <link rel="icon" href="/images/favicon-96.png" sizes="96x96" type="image/png">
+  <link rel="icon" href="/images/favicon-192.png" sizes="192x192" type="image/png">
+  <link rel="icon" href={B + "images/logo.svg"} type="image/svg+xml">
+  <link rel="apple-touch-icon" href={B + "images/apple-touch-icon.png"}>
+  <link rel="manifest" href={B + "site.webmanifest"}>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  {/* შრიფტი გვერდის გამოჩენას არ აჩერებს: თუ Google ნელა პასუხობს (მაგ. რუსეთში), გვერდი მაშინვე ჩანს სათადარიგო შრიფტით.
+      ეს ბმული ისევ render-blocking არ უნდა გახდეს */}
+  <link rel="preload" as="style" href={FONT} onload="this.onload=null;this.rel='stylesheet'">
+  <noscript><link rel="stylesheet" href={FONT}></noscript>
+  {ph && <link rel="preload" as="image" href={B + ph} media="(max-width:759px)" fetchpriority="high">}
+  <link rel="stylesheet" href={asset("css/style.css")}>
+  <link rel="stylesheet" href={asset("css/fx.css")}>
+  <Fragment set:html={ld} />
+</head>

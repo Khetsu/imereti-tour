@@ -1,0 +1,24 @@
+---
+// განრიგი (schedule/): ცხრილებს js/script.js ავსებს
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import StopMaps from "../StopMaps.astro";
+import Guides from "../Guides.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<PageHero c={c} scene="orbit" kicker="brand" h1="sh" />
+<div class="w">
+  <div class="two board">
+    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx1">{K.nx1}</span></h2><ul class="dl" id="sg"></ul></div>
+    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx2">{K.nx2}</span></h2><ul class="dl" id="sm"></ul></div>
+  </div>
+  <div class="box rbox" id="rbox"><h2><svg><use href="#i-pin"/></svg><span data-i="rt">{K.rt}</span></h2><ol class="route" id="route2"></ol></div>
+  <StopMaps c={c} />
+  <Guides c={c} />
+  <div id="pl"></div>
+  <p class="note" data-i="note">{K.note}</p>
+  <CtaRow c={c} />
+</div>
