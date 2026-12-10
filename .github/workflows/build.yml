@@ -1,5 +1,7 @@
-# საიტის ავტომატური აწყობა: ქალაქის გვერდებიდან გასული თარიღები ქრება,
-# ადმინიდან ატვირთული განრიგი კი გვერდებშიც იწერება. ხელით: Actions → საიტის განახლება → Run workflow.
+# საიტის ავტომატური აწყობა (Astro): ქალაქის გვერდებიდან გასული თარიღები ქრება, ახალი შეფასებები ჩნდება.
+# თუ რომელიმე გვერდი შეიცვალა, რობოტი ინახავს src/data/lastmod.json-ს (sitemap-ის თარიღები) —
+# ეს ატვირთვა Cloudflare Pages-ს საიტის ხელახლა აწყობას აწყებინებს. HTML რეპოზიტორიაში აღარ ინახება.
+# ხელით: Actions → საიტის განახლება → Run workflow.
 name: საიტის განახლება
 
 on:
@@ -8,7 +10,7 @@ on:
     - cron: "15 2 * * *"    # 06:15 თბილისი
   push:
     branches: [main]
-    paths: ["src/**", "js/**", "css/**", "tools/build.mjs", ".github/workflows/build.yml"]
+    paths: ["src/**", "public/**", "js/**", "astro.config.mjs", "package.json", ".github/workflows/build.yml"]
   workflow_dispatch:
 
 permissions:
@@ -27,14 +29,16 @@ jobs:
           ref: main
       - uses: actions/setup-node@v4
         with:
-          node-version: 24
-      - run: node tools/build.mjs
-      - name: ცვლილებების ატვირთვა
+          node-version-file: .node-version
+          cache: npm
+      - run: npm ci
+      - run: npm run build
+      - name: ცვლილებების ატვირთვა (lastmod.json; თუ საჭიროა, schedule-config.js-ის გადატანა)
         run: |
           git add -A
           if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
-          git commit -m "auto: გვერდების განახლება (გასვლის თარიღები)"
+          git commit -m "auto: გვერდების განახლება (გასვლის თარიღები, შეფასებები)"
           git pull --rebase origin main
           git push origin HEAD:main

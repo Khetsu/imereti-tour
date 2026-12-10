@@ -2,26 +2,18 @@
 // ავტობუსის დაქირავება (charter/)
 import PageHero from "../PageHero.astro";
 import CharterBox from "../CharterBox.astro";
+import Photo from "../Photo.astro";
+import { CHARTER } from "../../data/photos";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
-const { K, B, alt } = c;
+const { K } = c;
 ---
 <PageHero c={c} scene="bus" kicker="brand" h1="cpH" sub="cpS" />
 <div class="w">
   <CharterBox c={c} />
   <div class="gal chgal">
-    <figure class="big"><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/interior-blue-night.webp"} alt={alt.salon} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/interior-warm.webp"} alt={alt.salon} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-kutaisi-lukoil-night.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-white-hotel.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/bus-gold-front.webp"} alt={alt.bus} loading="lazy"></figure>
-    <figure><img src={B + "images/real/interior-night-lights.webp"} alt={alt.salon} loading="lazy"></figure>
+    {CHARTER.map((p, i) => <Photo c={c} photo={p} big={i === 0} />)}
   </div>
   <h2 class="h2" data-i="cpHow">{K.cpHow}</h2>
   <ol class="steps"><li><b data-i="cs1">{K.cs1}</b><span data-i="cs1t">{K.cs1t}</span></li><li><b data-i="cs2">{K.cs2}</b><span data-i="cs2t">{K.cs2t}</span></li><li><b data-i="cs3">{K.cs3}</b><span data-i="cs3t">{K.cs3t}</span></li></ol>

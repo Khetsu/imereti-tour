@@ -4,36 +4,27 @@ import PageHero from "../PageHero.astro";
 import CtaRow from "../CtaRow.astro";
 import CharterBox from "../CharterBox.astro";
 import Guides from "../Guides.astro";
+import Photo from "../Photo.astro";
+import { RING, EXTERIOR, INTERIOR } from "../../data/photos";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
-const { K, B, alt } = c;
+const { K } = c;
 ---
 <PageHero c={c} scene="bus" kicker="brand" h1="bh" sub="bsub" />
 <div class="w">
   <div class="ringw" id="ringw">
     <div class="ring" id="ring">
-      <figure><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/interior-blue-night.webp"} alt={alt.salon} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/interior-warm.webp"} alt={alt.salon} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/interior-night-lights.webp"} alt={alt.salon} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-kutaisi-lukoil-night.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/interior-blue.webp"} alt={alt.salon} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-alaibus-front.webp"} alt={alt.bus} loading="lazy"></figure>
-      <figure><img src={B + "images/real/bus-navy.webp"} alt={alt.bus} loading="lazy"></figure>
+      {RING.map(p => <Photo c={c} photo={p} />)}
     </div>
     <p class="ring-h"><span>⟲</span> <span data-i="spin">{K.spin}</span></p>
   </div>
   <section class="pgw" id="photos">
     <h2 class="h2" data-i="phH">{K.phH}</h2>
-    <h3 class="pgh"><span data-i="phE">{K.phE}</span> <small>14</small></h3>
-    <div class="pgal"><figure><img src={B + "images/real/bus-alaibus-sunny.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-night.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-forest.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-kutaisi-lukoil-night.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-navy-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-gold-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-hotel.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-sarp-border.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-front.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-gold-side.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-navy.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-alaibus-side.webp"} alt={alt.bus} loading="lazy"></figure><figure><img src={B + "images/real/bus-white-side.webp"} alt={alt.bus} loading="lazy"></figure></div>
-    <h3 class="pgh"><span data-i="phI">{K.phI}</span> <small>6</small></h3>
-    <div class="pgal"><figure><img src={B + "images/real/interior-blue-night.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-warm.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-night-lights.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-blue.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-orange.webp"} alt={alt.salon} loading="lazy"></figure><figure><img src={B + "images/real/interior-red.webp"} alt={alt.salon} loading="lazy"></figure></div>
+    <h3 class="pgh"><span data-i="phE">{K.phE}</span> <small>{EXTERIOR.length}</small></h3>
+    <div class="pgal">{EXTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
+    <h3 class="pgh"><span data-i="phI">{K.phI}</span> <small>{INTERIOR.length}</small></h3>
+    <div class="pgal">{INTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
   </section>
   <h2 class="h2" data-i="amh">{K.amh}</h2>
   <div class="am flip">
