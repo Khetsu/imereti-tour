@@ -503,4 +503,4 @@ body[data-page="new-year"]::after{top:-240px;background:radial-gradient(circle a
 /* წაკითხვადობა: პატარა მარჯნისფერი წარწერები ღია ფონზე უფრო მუქი ტონით (კონტრასტი 4.5:1-ზე მეტი). მუქ ფონზე და ღილაკებზე ფერი არ იცვლება. */
 :root{--coral-t:#C0392B}
 .kicker,.rt-facts small,.mapc a,.map,.rvl cite{color:var(--coral-t)}
-.phd .kicker,.rt-facts div:first-child small{color:var(--coral)}
+.phd .kicker,.m-night .kicker,.rt-facts div:first-child small{color:var(--coral)}
