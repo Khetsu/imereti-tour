@@ -555,7 +555,7 @@ function larsWx() {
     if (LWbusy || !window.fetch)
         return;
     LWbusy = true;
-    fetch("/api/lars").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
+    fetch("/api/lars?v=3").then(function (r) { if (!r.ok) throw r.status; return r.json(); }).then(function (j) {
         var ok = j.points && j.points.lars && j.points.pass;
         if (ok || j.road) { if (!ok) j.points = null; LW = j; lwDraw(); }
     }).catch(function () { }).then(function () { LWbusy = false; });
