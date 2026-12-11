@@ -1,0 +1,39 @@
+# ზემო ლარსის შეტყობინება Telegram-ის არხზე (tools/lars-alert.mjs): ყოველ 30 წუთში ამოწმებს საიტის /api/lars-ს
+# და წერს, როცა ლარსი იკეტება ან იხსნება. საჭიროა საიდუმლო TELEGRAM_BOT_TOKEN
+# (Settings → Secrets and variables → Actions); ბოტი არხის ადმინი უნდა იყოს მხოლოდ „Post messages“ უფლებით.
+# საიდუმლოს გარეშე მხოლოდ სტატუსს იმახსოვრებს. მდგომარეობა (lars-state.json) Action-ის cache-შია, რეპოში არაფერს წერს.
+name: ლარსის შეტყობინება
+
+on:
+  schedule:
+    - cron: "7,37 * * * *"
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+concurrency:
+  group: lars-alert
+  cancel-in-progress: false
+
+jobs:
+  check:
+    runs-on: ubuntu-latest
+    timeout-minutes: 5
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: tools
+      - uses: actions/cache/restore@v4
+        with:
+          path: lars-state.json
+          key: lars-state-${{ github.run_id }}
+          restore-keys: lars-state-
+      - run: node tools/lars-alert.mjs
+        env:
+          TELEGRAM_BOT_TOKEN: ${{ secrets.TELEGRAM_BOT_TOKEN }}
+      - uses: actions/cache/save@v4
+        if: always()
+        with:
+          path: lars-state.json
+          key: lars-state-${{ github.run_id }}

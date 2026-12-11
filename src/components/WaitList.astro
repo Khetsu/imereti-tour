@@ -1,9 +1,9 @@
 ---
-// „ლოდინის სია“: WhatsApp-ის ღილაკი მზა ტექსტით (ლარსის გვერდებზე). პასუხს მფლობელი თავად წერს; ენის შეცვლისას ბმულს js/script.js (render → .wlwa) ანახლებს.
+// „ლოდინის სია“: WhatsApp-ის ღილაკი მზა ტექსტით (ლარსის გვერდებზე) და Telegram-ის არხის ბმული. პასუხს მფლობელი თავად წერს; ენის შეცვლისას ბმულს js/script.js (render → .wlwa) ანახლებს.
 import { WA_URL } from "../lib/site";
 import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { K } = Astro.props.c;
 const href = WA_URL + "?text=" + encodeURIComponent(String(K.wlM));
 ---
-<div class="box wl" id="waitlist"><h2 data-i="wlH">{K.wlH}</h2><p data-i="wlP">{K.wlP}</p><a class="btn wa wlwa" href={href} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="wlB">{K.wlB}</span></a></div>
+<div class="box wl" id="waitlist"><h2 data-i="wlH">{K.wlH}</h2><p data-i="wlP">{K.wlP}</p><a class="btn wa wlwa" href={href} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="wlB">{K.wlB}</span></a><p class="wlt" data-i="wlT">{K.wlT}</p><a class="btn tg" href="https://t.me/imeretitour" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="wlTB">{K.wlTB}</span></a></div>

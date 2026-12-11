@@ -30,7 +30,7 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
       desc: `ამანათის გაგზავნა მოსკოვიდან ${kaLoc(n)} და ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით: ${KG} ლარი 1 კგ, გზაში დაახლოებით დღე-ნახევარი. მოგვწერეთ WhatsApp-ში.`,
       kick: K.pc, h1: `ამანათები მოსკოვი ⇄ ${n}`,
       sub: `გაგზავნეთ ამანათი მოსკოვიდან ${kaLoc(n)} ან ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით — ${KG} ლარი 1 კგ.`,
-      facts: [["ფასი", `${KG} ₾ 1 კგ`], [kaAbl(n), `${dG}, ${t}`], ["მოსკოვიდან", dR], ["გზაში", "~1,5 დღე"]],
+      facts: [["ფასი", `${KG} ₾/კგ`], [kaAbl(n), `${dG}, ${t}`], ["მოსკოვიდან", dR], ["გზაში", "~1,5 დღე"]],
       dirs: [
         { h: `მოსკოვიდან ${kaLoc(n)}`, li: [`ჩაბარება: ${K.mwA}, ავტობუსის გასვლისას — ${dR}.`, `მიღება: ${kaLoc(n)}, ` + (A ? `გაჩერებაზე: ${A}.` : "ავტობუსის გაჩერებაზე. ზუსტ ადგილს WhatsApp-ში გეტყვით."), "ჩამოსვლის დროს WhatsApp-ში გეტყვით."] },
         { h: `${kaAbl(n)} მოსკოვში`, li: [`ჩაბარება: ` + (A ? A : `${kaGen(n)} გაჩერებაზე (ადგილს WhatsApp-ში დაგიზუსტებთ)`) + `, ავტობუსის გასვლისას — ${dG}, ${t}.`, "მიღება: მოსკოვში, მეტრო „ანინოსთან“.", `ფასი: ${KG} ლარი 1 კგ.`] }],
@@ -52,7 +52,7 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
       desc: `Отправить посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом: ${KG} лари за кг, в пути около полутора суток. Заявка в WhatsApp.`,
       kick: K.pc, h1: `Посылки Москва ⇄ ${n}`,
       sub: `Отправьте посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом — ${KG} лари за кг.`,
-      facts: [["Цена", `${KG} ₾ за кг`], [`Из ${n}`, `${dG}, ${t}`], ["Из Москвы", dR], ["В пути", "~1,5 суток"]],
+      facts: [["Цена", `${KG} ₾/кг`], [`Из ${n}`, `${dG}, ${t}`], ["Из Москвы", dR], ["В пути", "~1,5 суток"]],
       dirs: [
         { h: `Из Москвы в ${n}`, li: [`Сдать: ${K.mwA}, к отправлению автобуса — ${dR}.`, `Получить: в ${n}, ` + (A ? `на остановке: ${A}.` : "на остановке автобуса. Точное место подскажем в WhatsApp."), "Время прибытия подскажем в WhatsApp."] },
         { h: `Из ${n} в Москву`, li: [`Сдать: ` + (A ? A : `в ${n}, на остановке автобуса (место уточним в WhatsApp)`) + `, к отправлению автобуса — ${dG}, ${t}.`, "Получить: в Москве, у метро «Аннино».", `Цена: ${KG} лари за кг.`] }],
@@ -74,7 +74,7 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
       desc: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus: ${KG} GEL per kg, about a day and a half on the road. Message us on WhatsApp.`,
       kick: K.pc, h1: `Parcels Moscow ⇄ ${n}`,
       sub: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus — ${KG} GEL per kg.`,
-      facts: [["Price", `${KG} GEL per kg`], [`From ${n}`, `${dG}, ${t}`], ["From Moscow", dR], ["On the road", "~1.5 days"]],
+      facts: [["Price", `${KG} GEL/kg`], [`From ${n}`, `${dG}, ${t}`], ["From Moscow", dR], ["On the road", "~1.5 days"]],
       dirs: [
         { h: `Moscow to ${n}`, li: [`Drop-off: ${K.mwA}, when the bus departs — ${dR}.`, `Pick-up: in ${n}, ` + (A ? `at the stop: ${A}.` : "at the bus stop. We confirm the exact place on WhatsApp."), "We tell you the arrival time on WhatsApp."] },
         { h: `${n} to Moscow`, li: [`Drop-off: ` + (A ? A : `in ${n}, at the bus stop (we confirm the place on WhatsApp)`) + `, when the bus departs — ${dG}, ${t}.`, "Pick-up: in Moscow, at Annino metro.", `Price: ${KG} GEL per kg.`] }],
