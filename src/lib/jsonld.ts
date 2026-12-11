@@ -21,8 +21,8 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
       priceRange: `${PR} GEL / ${RUB} RUB`, /* ფასები schedule-config.js-დან */ currenciesAccepted: "GEL, RUB",
       knowsAbout: ["Bus Moscow — Georgia", "Автобус Москва — Грузия", "Автобус Москва — Тбилиси", "Автобус Москва — Кутаиси", "Автобус Москва — Батуми", "Посылки в Грузию из Москвы", "Upper Lars border crossing"],
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Imereti Tour", itemListElement: [
-        { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: PR, priceCurrency: "GEL", url: SITE },
-        { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: RUB, priceCurrency: "RUB", url: SITE + "ru/" },
+        { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: PR, priceCurrency: "GEL", url: SITE, image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
+        { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: RUB, priceCurrency: "RUB", url: SITE + "ru/", image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
         { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow, per kg", price: KG, priceCurrency: "GEL", url: SITE + "parcels/" },
         { "@type": "Offer", name: "Bus charter in Georgia and to Europe", url: SITE + "charter/" }] }
     },
@@ -77,6 +77,6 @@ export function routeJsonld(city: City, l: Lang, p: PageMeta, K: Dict, U: string
   g.push({ "@type": "FAQPage", mainEntity: faqOf(city, l, t).map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
   const MSK = { "@type": "BusStop", name: city.rev ? t.start : t.end, address: "МКАД 33 км, владение 6, стр. 5, Москва", geo: { "@type": "GeoCoordinates", latitude: 55.578679, longitude: 37.588061 } }, GEO = { "@type": "BusStop", name: city.n[l] };
   const pr = city.rev ? CFG.price.ru : CFG.price.ge;
-  g.push({ "@type": "BusTrip", name: t.h1, provider: { "@id": SITE + "#org" }, departureBusStop: city.rev ? MSK : GEO, arrivalBusStop: city.rev ? GEO : MSK, ...(pr > 0 ? { offers: { "@type": "Offer", price: pr, priceCurrency: "GEL", url: U } } : {}) });
+  g.push({ "@type": "BusTrip", name: t.h1, image: [SITE + "images/real/bus-verhoeven-hotel.jpg", SITE + "images/real/interior-blue.jpg"], provider: { "@id": SITE + "#org" }, departureBusStop: city.rev ? MSK : GEO, arrivalBusStop: city.rev ? GEO : MSK, ...(pr > 0 ? { offers: { "@type": "Offer", price: pr, priceCurrency: "GEL", url: U } } : {}) });
   return script({ "@context": "https://schema.org", "@graph": g });
 }

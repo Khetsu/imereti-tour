@@ -3,7 +3,7 @@
 import type { PageCtx } from "../lib/page";
 import type { Photo } from "../data/photos";
 import { photoAttrs, type PhotoCtx } from "../lib/img";
-interface Props { c: PageCtx; photo: Photo; ctx: PhotoCtx }
-const { c, photo: [file, kind], ctx } = Astro.props;
+interface Props { c: PageCtx; photo: Photo; ctx: PhotoCtx; alt?: string }
+const { c, photo: [file, kind], ctx, alt } = Astro.props;
 ---
-<figure class={ctx === "big" ? "big" : undefined}><img {...photoAttrs(c.B, file, ctx)} alt={c.alt[kind]} loading="lazy"></figure>
+<figure class={ctx === "big" ? "big" : undefined}><img {...photoAttrs(c.B, file, ctx)} alt={alt || c.alt[kind]} loading="lazy"></figure>

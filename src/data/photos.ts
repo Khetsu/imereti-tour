@@ -77,3 +77,11 @@ export const WINDOWS: [file: string, href: string, title: string, sub: string][]
   ["bus-alaibus-night","buses","amh","am5"],
   ["bus-alaibus-sunny","buses","phA","phAt"]
 ];
+
+// ქალაქის გვერდები (bus/…): 4 ნამდვილი ფოტო, რომ ძებნამ და AI-მ ჩვენი ავტობუსი აჩვენოს (alt ქალაქის სახელით)
+export const ROUTE: Photo[] = [
+  ["bus-verhoeven-hotel", "bus"],
+  ["interior-blue", "salon"],
+  ["bus-white-forest", "bus"],
+  ["interior-warm", "salon"]
+];

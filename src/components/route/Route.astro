@@ -4,6 +4,8 @@
 import RouteIntro from "./RouteIntro.astro";
 import StopMaps from "../StopMaps.astro";
 import Guides from "../Guides.astro";
+import Photo from "../Photo.astro";
+import { ROUTE } from "../../data/photos";
 import { WA_URL } from "../../lib/site";
 import { STOPS } from "../../lib/i18n";
 import { CFG, days, price, priceR } from "../../lib/schedule";
@@ -38,6 +40,7 @@ const other: [string, string][] = [
     <div class="box"><h2>{t.wH}</h2><ul class="rt-list">{t.li.map(x => <li>{x}</li>)}</ul>
       <p class="ctas"><a class="btn coral mag" href={book}>{t.cta}</a><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href={LB + "schedule/"}>{t.sch}</a></p></div>
   </div>
+  <div class="pgal rt-gal">{ROUTE.map(p => <Photo c={c} photo={p} ctx="pgal" alt={p[1] === "bus" ? t.kick + " " + t.h1 + " · " + K.brand : undefined} />)}</div>
   <RouteIntro c={c} />
   <StopMaps c={c} only={fwd.n.en} />
   <h2 class="h2">{t.qH}</h2>
