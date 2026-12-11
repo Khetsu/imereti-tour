@@ -52,7 +52,7 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
     { "@type": "FAQPage", mainEntity: [1, 2, 3].map(i => ({ "@type": "Question", name: K["hgq" + i], acceptedAnswer: { "@type": "Answer", text: K["hga" + i] } })) });
   if (id === "lars") g.push({ "@type": "Article", headline: K.laH, description: K.laS, inLanguage: l, url: urlOf(id, l),
     image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-18", dateModified: "2026-12-11" },
-    { "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map(i => ({ "@type": "Question", name: K["laq" + i], acceptedAnswer: { "@type": "Answer", text: K["laa" + i] } })) });
+    { "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5].map(i => ({ "@type": "Question", name: K["laq" + i], acceptedAnswer: { "@type": "Answer", text: K["laa" + i] } })) });
   if (id === "parcels") g.push({ "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5].map(i => ({ "@type": "Question", name: K["pkq" + i], acceptedAnswer: { "@type": "Answer", text: K["pka" + i] } })) });
   if (id === "home") g.push({ "@type": "FAQPage", mainEntity: HOMESEO[l].q.map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
   if (id === "faq") g.push({
