@@ -419,7 +419,7 @@ body{--a1:255,126,95;--a2:98,132,255;--a3:54,201,170;--a4:255,186,66;--h1:34,48,
 body[data-page="buses"]{--a1:0,176,196;--a2:86,140,255;--a3:118,218,160;--a4:255,198,90;--h1:8,104,122;--h2:16,36,64;--ph:url(../images/real/interior-warm.webp)}
 body[data-page="charter"]{--a1:236,84,150;--a2:124,104,255;--a3:80,200,224;--a4:255,180,80;--h1:128,38,112;--h2:32,26,74;--ph:url(../images/real/bus-white-side.webp)}
 body[data-page="schedule"]{--a1:70,130,255;--a2:40,200,232;--a3:166,122,255;--a4:255,160,122;--h1:32,76,176;--h2:16,26,62;--ph:url(../images/real/interior-orange.webp)}
-body[data-page="parcels"]{--a1:255,150,50;--a2:255,95,100;--a3:255,206,70;--a4:76,192,162;--h1:172,84,22;--h2:64,28,44;--ph:url(../images/real/bus-gold-side.webp)}
+body[data-page="parcels"],body[data-page^="parcels/"]{--a1:255,150,50;--a2:255,95,100;--a3:255,206,70;--a4:76,192,162;--h1:172,84,22;--h2:64,28,44;--ph:url(../images/real/bus-gold-side.webp)}
 body[data-page="parcel-guide"]{--a1:255,170,60;--a2:255,110,90;--a3:110,200,120;--a4:96,160,255;--h1:150,96,18;--h2:56,36,30;--ph:url(../images/real/interior-blue-night.webp)}
 body[data-page="info"]{--a1:34,190,142;--a2:70,160,240;--a3:190,220,90;--a4:255,170,90;--h1:12,110,86;--h2:14,40,56;--ph:url(../images/real/interior-red.webp)}
 body[data-page="faq"]{--a1:164,110,255;--a2:255,110,170;--a3:80,160,255;--a4:255,196,90;--h1:94,50,156;--h2:28,24,70;--ph:url(../images/real/interior-night-lights.webp)}

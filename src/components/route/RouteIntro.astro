@@ -3,14 +3,15 @@
 // და ტექსტი „როგორ ჩავიდეთ …“ + ამანათები ამ მიმართულებით
 import { nextDates, dayLabel } from "../../lib/schedule";
 import { routeIntro, nextHead, NEXT_T, SHARE_T, type City } from "../../lib/routes";
+import { PLINK } from "../../lib/parcels";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
-const { l } = Astro.props.c;
+const { l, LB } = Astro.props.c;
 const r = Astro.props.c.city as City;
 const list = nextDates(!!r.rev, r.i);
 const x = routeIntro(r, l);
 ---
 <article class="prose art rt-intro">
   {list.length > 0 && <div class="rt-next"><p><b>{nextHead(r, l)}</b></p><p>{NEXT_T[l]}</p><ul class="rt-dates" data-off={r.rev ? 3 : 4}>{list.map(d => <li data-until={d.until} data-day={d.d.toISOString().slice(0, 10)}>{dayLabel(d.d, l)}</li>)}</ul><button type="button" class="rt-share">{SHARE_T[l]}</button></div>}
-  <h2>{x[0]}</h2><p>{x[1]}</p><h2>{x[2]}</h2><p>{x[3]}</p>
+  <h2>{x[0]}</h2><p>{x[1]}</p><h2>{x[2]}</h2><p>{x[3]}</p><p>📦 <a href={LB + "parcels/" + r.n.en.toLowerCase() + "/"}>{PLINK[l].more(r.n[l])}</a></p>
 </article>

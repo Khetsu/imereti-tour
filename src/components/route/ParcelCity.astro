@@ -1,0 +1,37 @@
+---
+// ამანათების ქალაქის გვერდი: parcels/batumi/ … ორივე მიმართულება (მოსკოვიდან ქალაქში და პირიქით) ერთ გვერდზე.
+// ტექსტები: src/lib/parcels.ts (PT), დღეები/დრო/ფასი: public/js/schedule-config.js
+import StopMaps from "../StopMaps.astro";
+import Guides from "../Guides.astro";
+import Photo from "../Photo.astro";
+import { ROUTE } from "../../data/photos";
+import { WA_URL, TEL_URL } from "../../lib/site";
+import { CITY, CITYR, RT, RTR, type City } from "../../lib/routes";
+import { PT, PCITY } from "../../lib/parcels";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { l, K, LB, link } = c;
+const r = c.city as City;
+const t = PT[l](r);
+const fwd = CITY.find(o => o.i === r.i)!, back = CITYR.find(o => o.i === r.i)!;
+// ბმულები: სხვა ქალაქების ამანათები, ამ ქალაქის ავტობუსი ორივე მიმართულებით, ამანათის გზამკვლევი
+const other: [string, string][] = PCITY.filter(o => o.i !== r.i).map(o => [LB + "parcels/" + o.slug + "/", t.other(o)] as [string, string]);
+const bus: [string, string][] = [[LB + "bus/" + fwd.slug + "/", t.busH + " " + RT[l](fwd).h1], [LB + "bus/" + back.slug + "/", t.busH + " " + RTR[l](back).h1], [link("parcel-guide"), K.pgN]];
+---
+<div class="phd phd3" data-scene="boxes"><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><span class="kicker">{t.kick}</span><h1>{t.h1}</h1><p class="sub">{t.sub}</p></div></div>
+<div class="w">
+  <div class="rt-facts">{t.facts.map(([k, v]) => <div><small>{k}</small><b>{v}</b></div>)}</div>
+  <div class="two">{t.dirs.map(d => <div class="box"><h2>{d.h}</h2><ul class="rt-list">{d.li.map(x => <li>{x}</li>)}</ul></div>)}</div>
+  <div class="box rbox" id="pcta"><h2>{t.howH}</h2><ol class="steps"><li>{K.s1}</li><li>{K.s2}</li><li>{K.s3}</li></ol>
+    <p class="ctas mt"><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="btn coral" href={LB + "parcels/"}>{t.calc}</a><a class="btn ghost" href={TEL_URL}>+995 598 80 80 22</a></p></div>
+  <div class="pgal rt-gal">{ROUTE.map(p => <Photo c={c} photo={p} ctx="pgal" />)}</div>
+  <article class="prose art"><h2>{t.rulesH}</h2><p>{K.pka5}</p><ul><li>{K.pg5a}</li><li>{K.pg5b}</li></ul></article>
+  <StopMaps c={c} only={fwd.n.en} />
+  <h2 class="h2">{t.qH}</h2>
+  <div class="faq f3d">{t.faq.map(q => <details><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div>
+  <h2 class="h2">{t.oH}</h2>
+  <div class="rt-other">{other.map(([h, txt]) => <a href={h}>{txt}</a>)}</div>
+  <div class="rt-other" style="margin-top:10px">{bus.map(([h, txt]) => <a href={h}>{txt}</a>)}</div>
+</div>
+<div class="w"><Guides c={c} /></div>

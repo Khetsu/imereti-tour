@@ -4,6 +4,7 @@ import { SITE, PHONE, LANGS, NAV, lp, urlOf, meta, type Lang, type PageMeta } fr
 import { CFG, PR, RUB, KG } from "./schedule";
 import { HOMESEO } from "./home";
 import { faqOf, RTX, type City } from "./routes";
+import { PT } from "./parcels";
 
 const script = (g: object) => '<script type="application/ld+json">' + JSON.stringify(g).replace(/</g, "\\u003c") + "</script>";
 
@@ -78,5 +79,20 @@ export function routeJsonld(city: City, l: Lang, p: PageMeta, K: Dict, U: string
   const MSK = { "@type": "BusStop", name: city.rev ? t.start : t.end, address: "МКАД 33 км, владение 6, стр. 5, Москва", geo: { "@type": "GeoCoordinates", latitude: 55.578679, longitude: 37.588061 } }, GEO = { "@type": "BusStop", name: city.n[l] };
   const pr = city.rev ? CFG.price.ru : CFG.price.ge;
   g.push({ "@type": "BusTrip", name: t.h1, image: [SITE + "images/real/bus-verhoeven-hotel.jpg", SITE + "images/real/interior-blue.jpg"], provider: { "@id": SITE + "#org" }, departureBusStop: city.rev ? MSK : GEO, arrivalBusStop: city.rev ? GEO : MSK, ...(pr > 0 ? { offers: { "@type": "Offer", price: pr, priceCurrency: "GEL", url: U } } : {}) });
+  return script({ "@context": "https://schema.org", "@graph": g });
+}
+
+// ამანათების ქალაქის გვერდი: მთავარის მონაცემები + ბილიკი (მთავარი › ამანათები › ქალაქი), კითხვები და სერვისი
+export function parcelJsonld(city: City, l: Lang, p: PageMeta, K: Dict, U: string) {
+  const t = PT[l](city);
+  const g: any[] = graphOf("home", l, p, K)
+    .filter((x: any) => x["@type"] !== "BreadcrumbList" && x["@type"] !== "FAQPage")
+    .map((x: any) => x["@type"] === "WebPage" ? { ...x, "@id": U + "#page", url: U } : x);
+  g.push({ "@type": "BreadcrumbList", itemListElement: [{ "@type": "ListItem", position: 1, name: K.nv0, item: SITE + lp(l) }, { "@type": "ListItem", position: 2, name: K.nv4, item: urlOf("parcels", l) }, { "@type": "ListItem", position: 3, name: t.h1, item: U }] });
+  g.push({ "@type": "FAQPage", mainEntity: t.faq.map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
+  const MOSCOW = { ka: "მოსკოვი", ru: "Москва", en: "Moscow" }[l];
+  g.push({ "@type": "Service", name: t.h1, serviceType: "Parcel delivery by bus", description: p.desc, provider: { "@id": SITE + "#org" }, url: U, inLanguage: l,
+    areaServed: [{ "@type": "City", name: city.n[l] }, { "@type": "City", name: MOSCOW }],
+    offers: { "@type": "Offer", url: U, priceSpecification: { "@type": "UnitPriceSpecification", price: KG, priceCurrency: "GEL", unitCode: "KGM", unitText: "kg" } } });
   return script({ "@context": "https://schema.org", "@graph": g });
 }

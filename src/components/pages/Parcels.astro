@@ -1,10 +1,11 @@
 ---
 // ამანათები (parcels/): კალკულატორი და შეკვეთა WhatsApp-ში
 import PageHero from "../PageHero.astro";
+import { PCITY, PLINK } from "../../lib/parcels";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
-const { K, link } = c;
+const { K, link, l } = c;
 ---
 <PageHero c={c} scene="boxes" kicker="pc" h1="pt" sub="ps" />
 <div class="w">
@@ -35,6 +36,8 @@ const { K, link } = c;
       <a class="btn coral full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
     </form>
   </div>
+  <h2 class="h2">{PLINK[l].h}</h2>
+  <div class="rt-other">{PCITY.map(o => <a href={link("parcels/" + o.slug)}>{({ ka: "მოსკოვი", ru: "Москва", en: "Moscow" })[l] + " ⇄ " + o.n[l]}</a>)}</div>
   <p class="note">📖 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a></p>
   <article class="prose art">
     <h2 data-i="pk1h">{K.pk1h}</h2><p data-i="pk1">{K.pk1}</p>

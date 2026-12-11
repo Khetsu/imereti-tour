@@ -3,6 +3,7 @@ import { ver } from "./files";
 import { TX, type Dict } from "./i18n";
 import { meta, lp, type Lang, type PageMeta } from "./site";
 import { RTX, tbDesc, type City } from "./routes";
+import { PT } from "./parcels";
 import type { PageEntry } from "./paths";
 
 export interface PageCtx {
@@ -30,7 +31,8 @@ const ALT: Record<Lang, { bus: string; salon: string }> = {
 export function ctxOf(e: PageEntry): PageCtx {
   const { l, city, pth, url } = e;
   const id = city ? "route" : e.id;
-  const p: PageMeta = city ? { title: RTX(city)[l](city).title, desc: tbDesc(city, l) || RTX(city)[l](city).desc } : meta(id, l);
+  const p: PageMeta = city?.pc ? { title: PT[l](city).title, desc: PT[l](city).desc }
+    : city ? { title: RTX(city)[l](city).title, desc: tbDesc(city, l) || RTX(city)[l](city).desc } : meta(id, l);
   const B = "../".repeat((l === "ka" ? 0 : 1) + pth.split("/").filter(Boolean).length);
   const LB = B + lp(l);
   return {

@@ -1,7 +1,7 @@
 ---
 // <head>: სათაური, აღწერა, სოციალური ქსელების ბარათი (og), თარგმანები (hreflang), სტილები, JSON-LD
 import { SITE, LANGS, LOCALE, lp } from "../lib/site";
-import { pageJsonld, routeJsonld } from "../lib/jsonld";
+import { pageJsonld, routeJsonld, parcelJsonld } from "../lib/jsonld";
 import { phOf } from "../lib/slim";
 import { phMobile } from "../lib/img";
 import type { PageCtx } from "../lib/page";
@@ -14,10 +14,10 @@ const og = {
   image: SITE + (!city && p.og ? p.og : l === "ka" ? "images/og.jpg?v=4" : "images/og-" + l + ".jpg?v=2")
 };
 // ტელეფონზე შიდა გვერდის ზედა ფოტო CSS-იდან მოდის და ბრაუზერი მას გვიან პოულობს: წინასწარ ვეუბნებით
-const ph0 = home ? null : phOf(city ? "bus/" + city.slug : c.id);
+const ph0 = home ? null : phOf(city ? (city.pc ? "parcels/" : "bus/") + city.slug : c.id);
 // ტელეფონზე პატარა ასლი (images/r/); fx.css-ის --ph-ს ქვემოთ <style> ცვლის, preload კი იმავე ფაილს ტვირთავს
 const ph = ph0 && phMobile(ph0);
-const ld = city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
+const ld = city?.pc ? parcelJsonld(city, l, p, K, url) : city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
 const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap";
 ---
 <head>

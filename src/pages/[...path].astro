@@ -1,5 +1,5 @@
 ---
-// ყველა გვერდი (72): 3 ენა × (14 გვერდი + 10 ქალაქის მიმართულება). სია: src/lib/paths.ts
+// ყველა გვერდი (87): 3 ენა × (14 გვერდი + 10 ქალაქის მიმართულება + 5 ამანათის ქალაქი). სია: src/lib/paths.ts
 // თითო გვერდზე სრულად ჩანს მხოლოდ თავისი ბლოკი (Section), დანარჩენიდან რჩება ნაკვალევი js-ისთვის.
 import Site from "../layouts/Site.astro";
 import Home from "../components/Home.astro";
@@ -19,6 +19,7 @@ import Info from "../components/pages/Info.astro";
 import Faq from "../components/pages/Faq.astro";
 import Admin from "../components/pages/Admin.astro";
 import Route from "../components/route/Route.astro";
+import ParcelCity from "../components/route/ParcelCity.astro";
 import { allPages, type PageEntry } from "../lib/paths";
 import { ctxOf } from "../lib/page";
 
@@ -43,6 +44,6 @@ const c = ctxOf(Astro.props.e);
   <Section c={c} id="parcels"><Parcels c={c} /></Section>
   <Section c={c} id="info"><Info c={c} /></Section>
   <Section c={c} id="faq"><Faq c={c} /></Section>
-  <Section c={c} id="route" cls="pg rt">{c.city && <Route c={c} />}</Section>
+  <Section c={c} id="route" cls="pg rt">{c.city && (c.city.pc ? <ParcelCity c={c} /> : <Route c={c} />)}</Section>
   <Section c={c} id="admin" nosnippet><Admin /></Section>
 </Site>

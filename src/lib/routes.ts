@@ -4,7 +4,7 @@ import { STOPS } from "./i18n";
 import type { Lang } from "./site";
 import { CFG, RUB, price, priceR, PR, KG, days, nextDates, dateList, wdays } from "./schedule";
 
-export interface City { i: number; slug: string; n: Record<Lang, string>; time?: string; rev?: boolean }
+export interface City { i: number; slug: string; n: Record<Lang, string>; time?: string; rev?: boolean; pc?: boolean } // pc: ამანათების გვერდი (parcels/…)
 export type Faq = [string, string];
 export interface RouteText {
   title: string; desc: string; kick: string; h1: string; sub: string;

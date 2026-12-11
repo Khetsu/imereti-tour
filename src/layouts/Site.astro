@@ -9,7 +9,7 @@ import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
 const { l, K, B, asset } = c;
-const dataPage = c.city ? "bus/" + c.city.slug : c.home ? "" : c.id;
+const dataPage = c.city ? (c.city.pc ? "parcels/" : "bus/") + c.city.slug : c.home ? "" : c.id;
 ---
 <html lang={l}>
   <Head c={c} />
