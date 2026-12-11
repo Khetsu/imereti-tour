@@ -2,7 +2,7 @@
 // გაჩერებები public/js/script.js-დან (S), დრო/დღეები/ფასი public/js/schedule-config.js-დან.
 import { STOPS } from "./i18n";
 import type { Lang } from "./site";
-import { CFG, RUB, price, priceR, PR, KG, days, nextDates, dateList, wdays } from "./schedule";
+import { CFG, RUB, price, priceR, PR, days, nextDates, dateList, wdays } from "./schedule";
 
 export interface City { i: number; slug: string; n: Record<Lang, string>; time?: string; rev?: boolean; pc?: boolean } // pc: ამანათების გვერდი (parcels/…)
 export type Faq = [string, string];
@@ -70,12 +70,12 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     kick: "ავტობუსი", h1: `მოსკოვი — ${c.n.ka}`, sub: `რეგულარული რეისი მოსკოვიდან ${kaLoc(c.n.ka)}, ზემო ლარსის გავლით. დაჯავშნე ადგილი 1 წუთში.`,
     fS: "გასვლა", start: "მოსკოვი, მეტრო „ანინო“", fD: "დღეები", fP: "ფასი", fE: "ჩამოსვლა", end: c.n.ka,
     rH: "მარშრუტი", wH: "რატომ ჩვენთან",
-    li: ["კომფორტული ავტობუსები: კონდიციონერი, Wi-Fi, USB დამტენი", "30 კგ ბარგი უფასოა", "დაჯავშნა 1 წუთში, რეგისტრაციის გარეშე", "ამანათები მოსკოვიდან საქართველოში — 10 ₾/კგ"],
+    li: ["კომფორტული ავტობუსები: კონდიციონერი, Wi-Fi, USB დამტენი", "30 კგ ბარგი უფასოა", "დაჯავშნა 1 წუთში, რეგისტრაციის გარეშე", "ამანათები მოსკოვიდან საქართველოში — ფასი შეთანხმებით"],
     cta: "დაჯავშნა", sch: "სრული განრიგი", qH: "ხშირი კითხვები", oH: "სხვა მიმართულებები",
     faq: [[`როდის გადის ავტობუსი მოსკოვიდან ${kaLoc(c.n.ka)}?`, `${days("ru", "ka")}. გასვლა მეტრო „ანინოსთან“ (МКАД 33 км). ზუსტი თარიღები იხილეთ განრიგში.`],
       priceR && [`რა ღირს ბილეთი მოსკოვიდან ${kaLoc(c.n.ka)}?`, `${priceR} ერთ ადგილზე. დაჯავშნისას საკმარისია 25% წინასწარ.`],
       ["რამდენ ხანს გრძელდება მგზავრობა?", "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
-      [`შემიძლია ამანათის გაგზავნა მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დიახ, 10 ლარი 1 კგ. ამანათს იღებთ ავტობუსის გაჩერებაზე. მოგვწერეთ WhatsApp-ში."],
+      [`შემიძლია ამანათის გაგზავნა მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დიახ. ფასი ამანათზეა დამოკიდებული — მოგვწერეთ WhatsApp-ში, რას აგზავნით. ამანათს იღებთ ავტობუსის გაჩერებაზე."],
       ["როგორ დავჯავშნო?", "აირჩიეთ თარიღი და გაჩერება საიტზე და გაგზავნეთ ჯავშანი WhatsApp-ში, ან დაგვირეკეთ: +995 598 80 80 22."]],
     msg: `გამარჯობა! მინდა ადგილის დაჯავშნა: მოსკოვი → ${c.n.ka}.`, other: o => `მოსკოვი — ${o.n.ka}`, back: `უკან: ${c.n.ka} — მოსკოვი`
   }),
@@ -85,12 +85,12 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     kick: "Автобус", h1: `Москва — ${c.n.ru}`, sub: `Регулярный рейс из Москвы в ${c.n.ru} через Верхний Ларс. Бронирование за 1 минуту.`,
     fS: "Отправление", start: "Москва, метро «Аннино»", fD: "Дни", fP: "Цена", fE: "Прибытие", end: c.n.ru,
     rH: "Маршрут", wH: "Почему мы",
-    li: ["Комфортные автобусы: кондиционер, Wi-Fi, USB-зарядка", "30 кг багажа бесплатно", "Бронирование за 1 минуту, без регистрации", "Посылки из Москвы в Грузию — 10 ₾/кг"],
+    li: ["Комфортные автобусы: кондиционер, Wi-Fi, USB-зарядка", "30 кг багажа бесплатно", "Бронирование за 1 минуту, без регистрации", "Посылки из Москвы в Грузию — цена по договорённости"],
     cta: "Забронировать", sch: "Всё расписание", qH: "Частые вопросы", oH: "Другие направления",
     faq: [[`Когда отправляется автобус из Москвы в ${c.n.ru}?`, `${days("ru", "ru")}. Посадка у метро «Аннино» (МКАД 33 км). Точные даты смотрите в расписании.`],
       priceR && [`Сколько стоит билет из Москвы в ${c.n.ru}?`, `${priceR} за место. Для бронирования достаточно 25% предоплаты.`],
       ["Сколько ехать?", "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
-      [`Можно отправить посылку из Москвы в ${c.n.ru}?`, "Да, 10 лари за 1 кг. Получатель забирает посылку на остановке автобуса. Напишите нам в WhatsApp."],
+      [`Можно отправить посылку из Москвы в ${c.n.ru}?`, "Да. Цена зависит от посылки — напишите нам в WhatsApp, что отправляете. Получатель забирает посылку на остановке автобуса."],
       ["Как забронировать?", "Выберите дату и остановку на сайте и отправьте заявку в WhatsApp или позвоните: +995 598 80 80 22."]],
     msg: `Здравствуйте! Хочу забронировать место: Москва → ${c.n.ru}.`, other: o => `Москва — ${o.n.ru}`, back: `Обратно: ${c.n.ru} — Москва`
   }),
@@ -100,12 +100,12 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     kick: "Bus", h1: `Moscow — ${c.n.en}`, sub: `Regular bus from Moscow to ${c.n.en} via Upper Lars. Book a seat in 1 minute.`,
     fS: "Departure", start: "Moscow, Annino metro", fD: "Days", fP: "Price", fE: "Arrival", end: c.n.en,
     rH: "Route", wH: "Why us",
-    li: ["Comfortable coaches: air conditioning, Wi-Fi, USB charging", "30 kg of luggage free", "Book in 1 minute, no sign-up", "Parcels from Moscow to Georgia — 10 ₾/kg"],
+    li: ["Comfortable coaches: air conditioning, Wi-Fi, USB charging", "30 kg of luggage free", "Book in 1 minute, no sign-up", "Parcels from Moscow to Georgia — price on request"],
     cta: "Book a seat", sch: "Full schedule", qH: "FAQ", oH: "Other routes",
     faq: [[`When does the bus from Moscow to ${c.n.en} leave?`, `${days("ru", "en")}, from Annino metro (MKAD 33 km). See the schedule for exact dates.`],
       priceR && [`How much is a ticket from Moscow to ${c.n.en}?`, `${priceR} per seat. Only 25% prepayment to book.`],
       ["How long is the trip?", "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
-      [`Can I send a parcel from Moscow to ${c.n.en}?`, "Yes, 10 GEL per 1 kg. The recipient collects it at the bus stop. Message us on WhatsApp."],
+      [`Can I send a parcel from Moscow to ${c.n.en}?`, "Yes. The price depends on the parcel — tell us on WhatsApp what you are sending. The recipient collects it at the bus stop."],
       ["How do I book?", "Pick a date and stop on the website and send the request on WhatsApp, or call +995 598 80 80 22."]],
     msg: `Hello! I would like to book a seat: Moscow → ${c.n.en}.`, other: o => `Moscow — ${o.n.en}`, back: `Back: ${c.n.en} — Moscow`
   })
@@ -115,20 +115,20 @@ export const RTX = (c: City) => (c.rev ? RTR : RT);
 export function routeIntro(c: City, l: Lang): string[] {
   const n = c.n[l], rev = !!c.rev, t = (rev ? CFG.stops : CFG.stops)[c.i] || "";
   if (l === "ka") return rev
-    ? [`როგორ ჩავიდეთ მოსკოვიდან ${kaLoc(n)} ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი მოსკოვი — ${n} გადის მოსკოვიდან, მეტრო „ანინოსთან“ (МКАД 33 კმ): ${days("ru", "ka")}. მარშრუტი ზემო ლარსის გავლით მიდის, გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${CFG.price.ru || PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — ${KG} ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
-      `ამანათი მოსკოვიდან ${kaLoc(n)}`, `ამანათი იმავე ავტობუსით მიდის — ${KG} ლარი 1 კგ. გადმოგვეცით მოსკოვში, მეტრო „ანინოსთან“, ადრესატი კი ${kaLoc(n)} იღებს.`]
-    : [`როგორ ჩავიდეთ ${kaAbl(n)} მოსკოვში ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი ${n} — მოსკოვი გადის ${kaAbl(n)}: ${days("ge", "ka", t)}, ${t}-ზე. მარშრუტი ზემო ლარსის გავლით მიდის და ჩადის მოსკოვში, მეტრო „ანინოსთან“ (МКАД 33 კმ). გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — ${KG} ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
-      `ამანათი ${kaAbl(n)} მოსკოვში`, `ამანათი იმავე ავტობუსით მიდის — ${KG} ლარი 1 კგ. გადმოგვეცით გაჩერებაზე, ადრესატი კი მოსკოვში, მეტრო „ანინოსთან“ იღებს.`];
+    ? [`როგორ ჩავიდეთ მოსკოვიდან ${kaLoc(n)} ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი მოსკოვი — ${n} გადის მოსკოვიდან, მეტრო „ანინოსთან“ (МКАД 33 კმ): ${days("ru", "ka")}. მარშრუტი ზემო ლარსის გავლით მიდის, გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${CFG.price.ru || PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
+      `ამანათი მოსკოვიდან ${kaLoc(n)}`, `ამანათი იმავე ავტობუსით მიდის; ფასს WhatsApp-ში შეგითანხმებთ. გადმოგვეცით მოსკოვში, მეტრო „ანინოსთან“, ადრესატი კი ${kaLoc(n)} იღებს.`]
+    : [`როგორ ჩავიდეთ ${kaAbl(n)} მოსკოვში ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი ${n} — მოსკოვი გადის ${kaAbl(n)}: ${days("ge", "ka", t)}, ${t}-ზე. მარშრუტი ზემო ლარსის გავლით მიდის და ჩადის მოსკოვში, მეტრო „ანინოსთან“ (МКАД 33 კმ). გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
+      `ამანათი ${kaAbl(n)} მოსკოვში`, `ამანათი იმავე ავტობუსით მიდის; ფასს WhatsApp-ში შეგითანხმებთ. გადმოგვეცით გაჩერებაზე, ადრესატი კი მოსკოვში, მეტრო „ანინოსთან“ იღებს.`];
   if (l === "ru") return rev
-    ? [`Как доехать из Москвы в ${n} на автобусе`, `Автобус Москва — ${n} компании «Имерети Тур» отправляется от метро «Аннино» (МКАД 33 км): ${days("ru", "ru")}. Маршрут идёт через КПП Верхний Ларс, в пути около полутора суток. Билет — ${CFG.price.ru || PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — ${KG} лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
-      `Посылки из Москвы в ${n}`, `Посылка едет этим же автобусом — ${KG} лари за кг. Передайте её на остановке у метро «Аннино» в Москве, получатель забирает её в ${n}.`]
-    : [`Как доехать из ${n} в Москву на автобусе`, `Автобус ${n} — Москва компании «Имерети Тур» отправляется из ${n}: ${days("ge", "ru", t)}, в ${t}. Маршрут идёт через КПП Верхний Ларс до метро «Аннино» в Москве (МКАД 33 км), в пути около полутора суток. Билет — ${PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — ${KG} лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
-      `Посылки из ${n} в Москву`, `Посылка едет этим же автобусом — ${KG} лари за кг. Передайте её на остановке в ${n}, получатель забирает её в Москве у метро «Аннино».`];
+    ? [`Как доехать из Москвы в ${n} на автобусе`, `Автобус Москва — ${n} компании «Имерети Тур» отправляется от метро «Аннино» (МКАД 33 км): ${days("ru", "ru")}. Маршрут идёт через КПП Верхний Ларс, в пути около полутора суток. Билет — ${CFG.price.ru || PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — 10 лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
+      `Посылки из Москвы в ${n}`, `Посылка едет этим же автобусом; цену согласуем в WhatsApp. Передайте её на остановке у метро «Аннино» в Москве, получатель забирает её в ${n}.`]
+    : [`Как доехать из ${n} в Москву на автобусе`, `Автобус ${n} — Москва компании «Имерети Тур» отправляется из ${n}: ${days("ge", "ru", t)}, в ${t}. Маршрут идёт через КПП Верхний Ларс до метро «Аннино» в Москве (МКАД 33 км), в пути около полутора суток. Билет — ${PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — 10 лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
+      `Посылки из ${n} в Москву`, `Посылка едет этим же автобусом; цену согласуем в WhatsApp. Передайте её на остановке в ${n}, получатель забирает её в Москве у метро «Аннино».`];
   return rev
-    ? [`How to get from Moscow to ${n} by bus`, `The Imereti Tour bus from Moscow to ${n} leaves from Annino metro (MKAD 33 km): ${days("ru", "en")}. It crosses the border at Upper Lars and takes about a day and a half. A ticket is ${CFG.price.ru || PR} GEL (${RUB} RUB), 30 kg of luggage free, extra ${KG} GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
-      `Parcels from Moscow to ${n}`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at Annino metro in Moscow; the recipient collects it in ${n}.`]
-    : [`How to get from ${n} to Moscow by bus`, `The Imereti Tour bus from ${n} to Moscow leaves ${days("ge", "en", t)} at ${t}. It crosses the border at Upper Lars and arrives at Annino metro in Moscow (MKAD 33 km) in about a day and a half. A ticket is ${PR} GEL (${RUB} RUB), 30 kg of luggage free, extra ${KG} GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
-      `Parcels from ${n} to Moscow`, `Parcels travel on the same bus — ${KG} GEL per kg. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
+    ? [`How to get from Moscow to ${n} by bus`, `The Imereti Tour bus from Moscow to ${n} leaves from Annino metro (MKAD 33 km): ${days("ru", "en")}. It crosses the border at Upper Lars and takes about a day and a half. A ticket is ${CFG.price.ru || PR} GEL (${RUB} RUB), 30 kg of luggage free, extra 10 GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
+      `Parcels from Moscow to ${n}`, `Parcels travel on the same bus; the price is agreed on WhatsApp. Hand it over at Annino metro in Moscow; the recipient collects it in ${n}.`]
+    : [`How to get from ${n} to Moscow by bus`, `The Imereti Tour bus from ${n} to Moscow leaves ${days("ge", "en", t)} at ${t}. It crosses the border at Upper Lars and arrives at Annino metro in Moscow (MKAD 33 km) in about a day and a half. A ticket is ${PR} GEL (${RUB} RUB), 30 kg of luggage free, extra 10 GEL per kg. Book online in 1 minute, no sign-up, only 25% prepayment.`,
+      `Parcels from ${n} to Moscow`, `Parcels travel on the same bus; the price is agreed on WhatsApp. Hand it over at the stop in ${n}; the recipient collects it in Moscow at Annino metro.`];
 }
 // წინადადება: რომელ დღეებში, რომელ საათზე და საიდან გადის
 export function nextHead(c: City, l: Lang): string {
@@ -163,12 +163,12 @@ const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stop
   ka: [["საიდან გადის ავტობუსი თბილისიდან მოსკოვში?", `დავით აღმაშენებლის ხეივანი 29, მარი მარკეტთან. გასვლა: ${d("ka")}, ${t}-ზე.`], ["სად ვიყიდო ავტობუსის ბილეთები თბილისი — მოსკოვი?", "ონლაინ, ამ საიტზე: აირჩიეთ თარიღი და გამოგვიგზავნეთ ჯავშანი WhatsApp-ში (+995 598 80 80 22). რეგისტრაცია არ სჭირდება, საკმარისია 25% წინასწარ."],
     // Google-ში ხშირად ეძებენ „თბილისი მოსკოვი მინივენი / მარშუტკა“ და „თბილისი მოსკოვი ამანათი“
     ["მინივენით (მარშუტკით) მიდიხართ თბილისიდან მოსკოვში?", "არა, დიდი ტურისტული ავტობუსით: კონდიციონერი, Wi-Fi, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."],
-    ["შეიძლება ამანათის გაგზავნა თბილისიდან მოსკოვში?", "დიახ, იმავე ავტობუსით: 10 ლარი 1 კგ. ამანათს ჩაიბარებთ დავით აღმაშენებლის ხეივანი 29-ში, ავტობუსის გასვლისას, ადრესატი კი მიიღებს მეტრო „ანინოსთან“. წინასწარ მოგვწერეთ WhatsApp-ში."]],
+    ["შეიძლება ამანათის გაგზავნა თბილისიდან მოსკოვში?", "დიახ, იმავე ავტობუსით; ფასი ამანათზეა დამოკიდებული. ამანათს ჩაიბარებთ დავით აღმაშენებლის ხეივანი 29-ში, ავტობუსის გასვლისას, ადრესატი კი მიიღებს მეტრო „ანინოსთან“. წინასწარ მოგვწერეთ WhatsApp-ში."]],
   ru: [["Откуда отправляется автобус из Тбилиси в Москву?", `Аллея Давида Агмашенебели 29, у «Мари маркет». Отправление: ${d("ru")}, в ${t}.`], ["Где купить билет на автобус Тбилиси — Москва?", "Онлайн на этом сайте: выберите дату и отправьте заявку в WhatsApp (+995 598 80 80 22). Регистрация не нужна, достаточно предоплаты 25%."],
     ["Это маршрутка (микроавтобус) или большой автобус?", "Большой туристический автобус: кондиционер, Wi-Fi, USB-зарядка, 30 кг багажа на человека бесплатно. Настоящие фото — на странице «Автобусы»."],
-    ["Можно отправить посылку из Тбилиси в Москву?", "Да, этим же автобусом: 10 лари за кг. Посылку сдают на Аллее Агмашенебели 29 при отправлении автобуса, получатель забирает её у метро «Аннино». Напишите заранее в WhatsApp."]],
+    ["Можно отправить посылку из Тбилиси в Москву?", "Да, этим же автобусом; цена зависит от посылки. Посылку сдают на Аллее Агмашенебели 29 при отправлении автобуса, получатель забирает её у метро «Аннино». Напишите заранее в WhatsApp."]],
   en: [["Where does the Tbilisi — Moscow bus leave from?", `29 Davit Aghmashenebeli Alley, by Mari Market. Departures: ${d("en")}, ${t}.`], ["Where can I buy a Tbilisi — Moscow bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22). No sign-up, only 25% prepayment."],
     ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."],
-    ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus: 10 GEL per kg. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp first."]]
+    ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus; the price depends on the parcel. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp first."]]
 }; return q[lg]; };
 export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : []);

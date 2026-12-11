@@ -1,9 +1,9 @@
 // ამანათების გვერდები ქალაქების მიხედვით: parcels/batumi/ … (ორივე მიმართულება ერთ გვერდზე, სამ ენაზე).
-// ფაქტები იგივეა, რაც ამანათების გვერდზე (public/js/script.js: pka1, pka2, pka5, pg5a, pg5b, s1–s3),
+// ფასი ფიქსირებული არ არის (ამანათზეა დამოკიდებული, მფლობელი WhatsApp-ში ათანხმებს). ფაქტები იგივეა, რაც ამანათების გვერდზე (public/js/script.js: pka1, pka2, pka5, pg5a, pg5b, s1–s3),
 // მისამართები რუკის ტექსტებიდან (bmA, ktA, tbA, mwA), დღეები და დრო — public/js/schedule-config.js-დან.
 import { STOPS, TX } from "./i18n";
 import type { Lang } from "./site";
-import { CFG, KG, days } from "./schedule";
+import { CFG, days } from "./schedule";
 import type { City, Faq } from "./routes";
 
 export const PCITY: City[] = STOPS.map((s, i) => ({ i, pc: true, slug: s[1].en.toLowerCase(), n: s[1], time: CFG.stops[i] || s[0] }));
@@ -26,18 +26,18 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
   ka: c => {
     const n = c.n.ka, A = addr(c, "ka"), K = TX.ka, t = c.time!, dG = days("ge", "ka", t), dR = days("ru", "ka");
     return {
-      title: `ამანათი მოსკოვიდან ${kaLoc(n)} და ${kaAbl(n)} მოსკოვში — ${KG} ₾/კგ | იმერეთი ტური`,
-      desc: `ამანათის გაგზავნა მოსკოვიდან ${kaLoc(n)} და ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით: ${KG} ლარი 1 კგ, გზაში დაახლოებით დღე-ნახევარი. მოგვწერეთ WhatsApp-ში.`,
+      title: `ამანათი მოსკოვიდან ${kaLoc(n)} და ${kaAbl(n)} მოსკოვში ავტობუსით | იმერეთი ტური`,
+      desc: `ამანათის გაგზავნა მოსკოვიდან ${kaLoc(n)} და ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით: გზაში დაახლოებით დღე-ნახევარი, ფასი ამანათზეა დამოკიდებული. მოგვწერეთ WhatsApp-ში.`,
       kick: K.pc, h1: `ამანათები მოსკოვი ⇄ ${n}`,
-      sub: `გაგზავნეთ ამანათი მოსკოვიდან ${kaLoc(n)} ან ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით — ${KG} ლარი 1 კგ.`,
-      facts: [["ფასი", `${KG} ₾/კგ`], [kaAbl(n), `${dG}, ${t}`], ["მოსკოვიდან", dR], ["გზაში", "~1,5 დღე"]],
+      sub: `გაგზავნეთ ამანათი მოსკოვიდან ${kaLoc(n)} ან ${kaAbl(n)} მოსკოვში ჩვენი რეგულარული ავტობუსით. ფასი ამანათზეა დამოკიდებული — მოგვწერეთ WhatsApp-ში.`,
+      facts: [["ფასი", "შეთანხმებით"], [kaAbl(n), `${dG}, ${t}`], ["მოსკოვიდან", dR], ["გზაში", "~1,5 დღე"]],
       dirs: [
         { h: `მოსკოვიდან ${kaLoc(n)}`, li: [`ჩაბარება: ${K.mwA}, ავტობუსის გასვლისას — ${dR}.`, `მიღება: ${kaLoc(n)}, ` + (A ? `გაჩერებაზე: ${A}.` : "ავტობუსის გაჩერებაზე. ზუსტ ადგილს WhatsApp-ში გეტყვით."), "ჩამოსვლის დროს WhatsApp-ში გეტყვით."] },
-        { h: `${kaAbl(n)} მოსკოვში`, li: [`ჩაბარება: ` + (A ? A : `${kaGen(n)} გაჩერებაზე (ადგილს WhatsApp-ში დაგიზუსტებთ)`) + `, ავტობუსის გასვლისას — ${dG}, ${t}.`, "მიღება: მოსკოვში, მეტრო „ანინოსთან“.", `ფასი: ${KG} ლარი 1 კგ.`] }],
-      howH: K.how, calc: "ფასის გამოთვლა წონით", rulesH: "რა არ მიიღება და როგორ შევფუთოთ",
+        { h: `${kaAbl(n)} მოსკოვში`, li: [`ჩაბარება: ` + (A ? A : `${kaGen(n)} გაჩერებაზე (ადგილს WhatsApp-ში დაგიზუსტებთ)`) + `, ავტობუსის გასვლისას — ${dG}, ${t}.`, "მიღება: მოსკოვში, მეტრო „ანინოსთან“.", "ფასს WhatsApp-ში შეგითანხმებთ."] }],
+      howH: K.how, calc: "მოთხოვნის ფორმა", rulesH: "რა არ მიიღება და როგორ შევფუთოთ",
       msg: `გამარჯობა! ამანათის გაგზავნა მინდა: მოსკოვი ⇄ ${n}.`,
       qH: "ხშირი კითხვები",
-      faq: [[`რა ღირს ამანათის გაგზავნა მოსკოვიდან ${kaLoc(n)}?`, `${KG} ლარი 1 კგ, ამდენივე ${kaAbl(n)} მოსკოვში. დიდ ან არასტანდარტულ ამანათზე ფასს წინასწარ შეგითანხმებთ WhatsApp-ში.`],
+      faq: [[`რა ღირს ამანათის გაგზავნა მოსკოვიდან ${kaLoc(n)}?`, "ფასი ამანათზეა დამოკიდებული: ზომაზე, წონასა და შიგთავსზე. მოგვწერეთ WhatsApp-ში (+995 598 80 80 22), რას აგზავნით, და ფასს წინასწარ გეტყვით."],
         [`სად ჩავაბარო ამანათი ${kaLoc(n)}?`, (A ? A : `${kaGen(n)} გაჩერებაზე`) + `, ავტობუსის გასვლისას: ${dG}, ${t}-ზე. ` + (A ? "წინასწარ მოგვწერეთ WhatsApp-ში: +995 598 80 80 22." : "ზუსტ ადგილს WhatsApp-ში დაგიზუსტებთ: +995 598 80 80 22.")],
         ["სად ჩავაბარო ამანათი მოსკოვში?", `${K.mwA}, ავტობუსის გასვლისას: ${dR}. წინასწარ მოგვწერეთ WhatsApp-ში: +995 598 80 80 22.`],
         ["რამდენ ხანში მიდის ამანათი?", "ამანათი უახლოესი რეისით მიდის. გზაში დაახლოებით დღე-ნახევარია — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე."],
@@ -48,18 +48,18 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
   ru: c => {
     const n = c.n.ru, A = addr(c, "ru"), K = TX.ru, t = c.time!, dG = days("ge", "ru", t), dR = days("ru", "ru");
     return {
-      title: `Посылка из Москвы в ${n} и из ${n} в Москву — ${KG} ₾/кг | Имерети Тур`,
-      desc: `Отправить посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом: ${KG} лари за кг, в пути около полутора суток. Заявка в WhatsApp.`,
+      title: `Посылка из Москвы в ${n} и из ${n} в Москву автобусом | Имерети Тур`,
+      desc: `Отправить посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом: в пути около полутора суток, цена зависит от посылки. Заявка в WhatsApp.`,
       kick: K.pc, h1: `Посылки Москва ⇄ ${n}`,
-      sub: `Отправьте посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом — ${KG} лари за кг.`,
-      facts: [["Цена", `${KG} ₾/кг`], [`Из ${n}`, `${dG}, ${t}`], ["Из Москвы", dR], ["В пути", "~1,5 суток"]],
+      sub: `Отправьте посылку из Москвы в ${n} или из ${n} в Москву нашим регулярным автобусом. Цена зависит от посылки — напишите нам в WhatsApp.`,
+      facts: [["Цена", "по договорённости"], [`Из ${n}`, `${dG}, ${t}`], ["Из Москвы", dR], ["В пути", "~1,5 суток"]],
       dirs: [
         { h: `Из Москвы в ${n}`, li: [`Сдать: ${K.mwA}, к отправлению автобуса — ${dR}.`, `Получить: в ${n}, ` + (A ? `на остановке: ${A}.` : "на остановке автобуса. Точное место подскажем в WhatsApp."), "Время прибытия подскажем в WhatsApp."] },
-        { h: `Из ${n} в Москву`, li: [`Сдать: ` + (A ? A : `в ${n}, на остановке автобуса (место уточним в WhatsApp)`) + `, к отправлению автобуса — ${dG}, ${t}.`, "Получить: в Москве, у метро «Аннино».", `Цена: ${KG} лари за кг.`] }],
-      howH: K.how, calc: "Рассчитать цену по весу", rulesH: "Что нельзя отправить и как упаковать",
+        { h: `Из ${n} в Москву`, li: [`Сдать: ` + (A ? A : `в ${n}, на остановке автобуса (место уточним в WhatsApp)`) + `, к отправлению автобуса — ${dG}, ${t}.`, "Получить: в Москве, у метро «Аннино».", "Цену согласуем в WhatsApp."] }],
+      howH: K.how, calc: "Заявка на посылку", rulesH: "Что нельзя отправить и как упаковать",
       msg: `Здравствуйте! Хочу отправить посылку: Москва ⇄ ${n}.`,
       qH: "Частые вопросы",
-      faq: [[`Сколько стоит отправить посылку из Москвы в ${n}?`, `${KG} лари за 1 кг, столько же из ${n} в Москву. Цену крупной или нестандартной посылки согласуем заранее в WhatsApp.`],
+      faq: [[`Сколько стоит отправить посылку из Москвы в ${n}?`, "Цена зависит от посылки: размера, веса и содержимого. Напишите в WhatsApp (+995 598 80 80 22), что отправляете, — назовём цену заранее."],
         [`Где сдать посылку в ${n}?`, (A ? cap(A) : `На остановке нашего автобуса в ${n}`) + `, к отправлению автобуса: ${dG}, в ${t}. ` + (A ? "Заранее напишите нам в WhatsApp: +995 598 80 80 22." : "Точное место подскажем в WhatsApp: +995 598 80 80 22.")],
         ["Где сдать посылку в Москве?", `${cap(K.mwA)}, к отправлению автобуса: ${dR}. Заранее напишите нам в WhatsApp: +995 598 80 80 22.`],
         ["Сколько идёт посылка?", "Посылка едет ближайшим рейсом, в пути около полутора суток — зависит от очереди на Верхнем Ларсе и погоды."],
@@ -70,18 +70,18 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
   en: c => {
     const n = c.n.en, A = addr(c, "en"), K = TX.en, t = c.time!, dG = days("ge", "en", t), dR = days("ru", "en");
     return {
-      title: `Parcels Moscow — ${n} and ${n} — Moscow by bus — ${KG} GEL/kg | Imereti Tour`,
-      desc: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus: ${KG} GEL per kg, about a day and a half on the road. Message us on WhatsApp.`,
+      title: `Parcels Moscow — ${n} and ${n} — Moscow by bus | Imereti Tour`,
+      desc: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus: about a day and a half on the road, the price depends on the parcel. Message us on WhatsApp.`,
       kick: K.pc, h1: `Parcels Moscow ⇄ ${n}`,
-      sub: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus — ${KG} GEL per kg.`,
-      facts: [["Price", `${KG} GEL/kg`], [`From ${n}`, `${dG}, ${t}`], ["From Moscow", dR], ["On the road", "~1.5 days"]],
+      sub: `Send a parcel from Moscow to ${n} or from ${n} to Moscow on our regular bus. The price depends on the parcel — message us on WhatsApp.`,
+      facts: [["Price", "on request"], [`From ${n}`, `${dG}, ${t}`], ["From Moscow", dR], ["On the road", "~1.5 days"]],
       dirs: [
         { h: `Moscow to ${n}`, li: [`Drop-off: ${K.mwA}, when the bus departs — ${dR}.`, `Pick-up: in ${n}, ` + (A ? `at the stop: ${A}.` : "at the bus stop. We confirm the exact place on WhatsApp."), "We tell you the arrival time on WhatsApp."] },
-        { h: `${n} to Moscow`, li: [`Drop-off: ` + (A ? A : `in ${n}, at the bus stop (we confirm the place on WhatsApp)`) + `, when the bus departs — ${dG}, ${t}.`, "Pick-up: in Moscow, at Annino metro.", `Price: ${KG} GEL per kg.`] }],
-      howH: K.how, calc: "Price by weight", rulesH: "What is not accepted and how to pack",
+        { h: `${n} to Moscow`, li: [`Drop-off: ` + (A ? A : `in ${n}, at the bus stop (we confirm the place on WhatsApp)`) + `, when the bus departs — ${dG}, ${t}.`, "Pick-up: in Moscow, at Annino metro.", "Price agreed on WhatsApp."] }],
+      howH: K.how, calc: "Parcel request form", rulesH: "What is not accepted and how to pack",
       msg: `Hello! I would like to send a parcel: Moscow ⇄ ${n}.`,
       qH: "FAQ",
-      faq: [[`How much does it cost to send a parcel from Moscow to ${n}?`, `${KG} GEL per 1 kg, the same from ${n} to Moscow. For large or unusual parcels we agree the price in advance on WhatsApp.`],
+      faq: [[`How much does it cost to send a parcel from Moscow to ${n}?`, "The price depends on the parcel: its size, weight and contents. Tell us on WhatsApp (+995 598 80 80 22) what you are sending and we will quote you in advance."],
         [`Where do I hand over a parcel in ${n}?`, (A ? cap(A) : `At our bus stop in ${n}`) + `, when the bus departs: ${dG}, at ${t}. ` + (A ? "Message us on WhatsApp first: +995 598 80 80 22." : "We confirm the exact place on WhatsApp: +995 598 80 80 22.")],
         ["Where do I hand over a parcel in Moscow?", `${cap(K.mwA)}, when the bus departs: ${dR}. Message us on WhatsApp first: +995 598 80 80 22.`],
         ["How long does a parcel take?", "It goes on the next trip and takes about a day and a half — depending on the queue at Upper Lars and the weather."],

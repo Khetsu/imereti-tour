@@ -23,7 +23,8 @@ if (!CFG || !CFG.days) throw new Error("schedule-config.js: window.SCHEDULE ვ�
 export const RUB = CFG.rub || 6500; // ბილეთის ფასი რუბლში
 export const price = CFG.price.ge > 0 ? CFG.price.ge + " " + CFG.cur + " (" + RUB + " ₽)" : "";
 export const priceR = CFG.price.ru > 0 ? CFG.price.ru + " " + CFG.cur + " (" + RUB + " ₽)" : "";
-export const PR = CFG.price.ge || 200, KG = CFG.kg.ge || 10;
+// KG: ამანათის ფასი 1 კგ-ზე; 0 = ფასი შეთანხმებით (ამანათზეა დამოკიდებული), საიტზე არ ჩანს
+export const PR = CFG.price.ge || 200, KG = CFG.kg.ge || 0;
 
 // კვირის დღეების სახელები: ორშაბათიდან კვირამდე
 export const dnames = (a: number[], l: Lang) => a.slice().sort((a, b) => (a || 7) - (b || 7))
