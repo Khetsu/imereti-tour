@@ -1,7 +1,7 @@
 // სტრუქტურირებული მონაცემები (JSON-LD): საიტის სახელი, კომპანია, ლოგო, კითხვები, ბილიკი, მარშრუტი
 import type { Dict } from "./i18n";
 import { SITE, PHONE, LANGS, NAV, lp, urlOf, meta, type Lang, type PageMeta } from "./site";
-import { CFG } from "./schedule";
+import { CFG, PR, RUB, KG } from "./schedule";
 import { HOMESEO } from "./home";
 import { faqOf, RTX, type City } from "./routes";
 
@@ -18,12 +18,12 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
       address: { "@type": "PostalAddress", streetAddress: "8 Baku Street", addressLocality: "Batumi", addressCountry: "GE" },
       geo: { "@type": "GeoCoordinates", latitude: 41.6465879, longitude: 41.6465561 },
       contactPoint: { "@type": "ContactPoint", telephone: PHONE, contactType: "customer service", availableLanguage: ["ka", "ru", "en"] },
-      priceRange: "200 GEL / 6500 RUB", currenciesAccepted: "GEL, RUB",
+      priceRange: `${PR} GEL / ${RUB} RUB`, /* ფასები schedule-config.js-დან */ currenciesAccepted: "GEL, RUB",
       knowsAbout: ["Bus Moscow — Georgia", "Автобус Москва — Грузия", "Автобус Москва — Тбилиси", "Автобус Москва — Кутаиси", "Автобус Москва — Батуми", "Посылки в Грузию из Москвы", "Upper Lars border crossing"],
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Imereti Tour", itemListElement: [
-        { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: 200, priceCurrency: "GEL", url: SITE },
-        { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: 6500, priceCurrency: "RUB", url: SITE + "ru/" },
-        { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow, per kg", price: 10, priceCurrency: "GEL", url: SITE + "parcels/" },
+        { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: PR, priceCurrency: "GEL", url: SITE },
+        { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: RUB, priceCurrency: "RUB", url: SITE + "ru/" },
+        { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow, per kg", price: KG, priceCurrency: "GEL", url: SITE + "parcels/" },
         { "@type": "Offer", name: "Bus charter in Georgia and to Europe", url: SITE + "charter/" }] }
     },
     { "@type": "WebPage", "@id": urlOf(id, l) + "#page", url: urlOf(id, l), name: p.title, description: p.desc, isPartOf: { "@id": SITE + "#site" }, about: { "@id": SITE + "#org" }, inLanguage: l }
