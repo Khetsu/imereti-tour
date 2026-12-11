@@ -19,8 +19,9 @@ export const urlOf = (id: string, l: Lang = "ka") => SITE + lp(l) + pathOf(id);
 // HTML-ში ჩასაწერი ტექსტის დაცვა
 export const esc = (s: unknown) => String(s).replace(/&/g, "&amp;").replace(/"/g, "&quot;").replace(/</g, "&lt;");
 
-// მთავარი მენიუ: [მისამართი, ტექსტის გასაღები]
-export const NAV: [string, string][] = [["", "nv0"], ["buses", "nv1"], ["charter", "nv6"], ["schedule", "nv2"], ["parcels", "nv4"], ["info", "nv5"], ["faq", "nv3"]];
+// მთავარი მენიუ: [მისამართი, ტექსტის გასაღები]. „ლარსი ახლა“ მეორეა, რომ ტელეფონზეც ეგრევე ჩანდეს;
+// მის წინ წერტილი გზის სტატუსს აჩვენებს (js/script.js → lpaint)
+export const NAV: [string, string][] = [["", "nv0"], ["lars-status", "nvL"], ["buses", "nv1"], ["charter", "nv6"], ["schedule", "nv2"], ["parcels", "nv4"], ["info", "nv5"], ["faq", "nv3"]];
 
 // Google My Maps ბმული ყველა გაჩერებით
 export const STOPSMAP = text("src/data/stops-map.txt").trim();

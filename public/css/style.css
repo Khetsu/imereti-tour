@@ -440,3 +440,16 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 .nycf a{color:var(--coral);font-weight:700}
 #ncv{width:100%;height:auto;border-radius:18px;box-shadow:0 20px 40px -20px rgba(20,33,61,.6)}
 @media (max-width:760px){.nycw{grid-template-columns:1fr}#ncv{max-width:360px;margin:0 auto;display:block;order:-1}.nyc{padding:18px}}
+
+/* „ლარსი ახლა“: მენიუში წერტილი გზის სტატუსით, მთავარ გვერდზე ღილაკი (js/script.js → lpaint) */
+.mn a[data-p="lars-status"]{position:relative}
+.mn a[data-st]::before{content:"";display:inline-block;width:8px;height:8px;margin-right:7px;border-radius:50%;vertical-align:1px;background:#f5b942;box-shadow:0 0 0 3px rgba(245,185,66,.22)}
+.mn a[data-st="closed"]::before{background:#ff5a4e;box-shadow:0 0 0 3px rgba(255,90,78,.25)}
+.mn a[data-st="open"]::before{background:#2fd27a;box-shadow:0 0 0 3px rgba(47,210,122,.25)}
+.hfacts a.lch{background:rgba(255,255,255,.12);box-shadow:inset 0 0 0 1px rgba(255,255,255,.35)}
+.hfacts a.lch::before{content:"";display:inline-block;width:8px;height:8px;margin-right:6px;border-radius:50%;vertical-align:1px;background:#cfd6e4}
+.hfacts a.lch[data-st="closed"]::before{background:#ff5a4e}
+.hfacts a.lch[data-st="open"]::before{background:#2fd27a}
+.hfacts a.lch[data-st="limited"]::before{background:#f5b942}
+/* კომპიუტერზე მენიუ ერთ ხაზზე ეტევა: „მთავარი“ იმალება (ლოგოც მთავარზე გადადის), ღილაკები ოდნავ ვიწროა */
+@media (min-width:1180px){.mn a{white-space:nowrap;padding:9px 11px}.mn a[data-p=""]{display:none}}
