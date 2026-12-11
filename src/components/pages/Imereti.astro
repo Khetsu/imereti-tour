@@ -1,0 +1,20 @@
+---
+// სტატია: ავტობუსი მოსკოვი — იმერეთი (imereti/)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="bus" kicker="brand" h1="imH" sub="imS" />
+<div class="w narrow">
+  <article class="prose art">
+    <h2 data-i="im1h">{K.im1h}</h2><p data-i="im1">{K.im1}</p>
+    <h2 data-i="im2h">{K.im2h}</h2><p data-i="im2">{K.im2}</p>
+    <h2 data-i="im3h">{K.im3h}</h2><p data-i="im3">{K.im3}</p>
+    <h2 data-i="la7h">{K.la7h}</h2><h3 data-i="imq1">{K.imq1}</h3><p data-i="ima1">{K.ima1}</p><h3 data-i="imq2">{K.imq2}</h3><p data-i="ima2">{K.ima2}</p><h3 data-i="imq3">{K.imq3}</h3><p data-i="ima3">{K.ima3}</p>
+    <p>🚌 <a href={link("bus/kutaisi-moscow")} data-href="bus/kutaisi-moscow" data-i="imK">{K.imK}</a> · 📅 <a href={link("schedule")} data-href="schedule" data-i="nv2">{K.nv2}</a> · 📦 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a> · 🛂 <a href={link("lars-status")} data-href="lars-status" data-i="lsN">{K.lsN}</a></p>
+  </article>
+  <CtaRow c={c} wa />
+</div>

@@ -1,0 +1,15 @@
+---
+// ავტობუსის დაქირავება: საქართველოს მასშტაბით და საზღვარგარეთ (ტექსტები: js/script.js T3 ch*)
+import WaButton from "./WaButton.astro";
+import { TEL_URL } from "../lib/site";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx; rv?: boolean }
+const { c, rv } = Astro.props;
+const { K } = c;
+const items = ["ch1", "ch2", "ch3", "ch4", "ch5", "ch6"];
+---
+<div class={"box chb" + (rv ? " rv" : "")}>
+  <p class="chp" data-i="chT">{K.chT}</p>
+  <ul class="chl">{items.map(k => <li data-i={k}>{K[k]}</li>)}</ul>
+  <div class="ctas"><WaButton cls="chwa" /><a class="btn ghost" href={TEL_URL} data-i="chC">{K.chC}</a></div>
+</div>

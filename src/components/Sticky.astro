@@ -1,0 +1,9 @@
+---
+// ტელეფონზე ქვემოთ: დაჯავშნა, ზარი და WhatsApp
+import { WA_URL, TEL_URL } from "../lib/site";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<div class="sticky" id="sticky"><a class="btn coral" href="#book" data-i="cta">{K.cta}</a><a class="btn call" href={TEL_URL} aria-label="+995 598 80 80 22"><svg><use href="#i-call"/></svg></a><a class="btn wa" href={WA_URL} target="_blank" rel="noopener" aria-label="WhatsApp"><svg><use href="#i-wa"/></svg></a></div>

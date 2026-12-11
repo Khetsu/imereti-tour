@@ -1,0 +1,16 @@
+---
+// ამანათები: 3D ყუთი
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<section class="band m-violet">
+  <div class="w">
+    <div class="promo rv" data-tilt>
+      <div class="cube sm" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div>
+      <div><h2 data-i="pc">{K.pc}</h2><p data-i="pct">{K.pct}</p></div>
+      <a class="btn coral mag" href={link("parcels")} data-href="parcels"><span data-i="more">{K.more}</span><svg><use href="#i-arrow"/></svg></a>
+    </div>
+  </div>
+</section>

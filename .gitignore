@@ -2,3 +2,8 @@
 .DS_Store
 Thumbs.db
 desktop.ini
+
+# პაკეტები და დროებითი ფაილები (dist/ ინახება: მას Cloudflare ტვირთავს)
+node_modules/
+.astro/
+.wrangler/

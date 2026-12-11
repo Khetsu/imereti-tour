@@ -1,0 +1,7 @@
+---
+// სხვა გვერდის ბლოკი ამ გვერდზე: ტექსტი არ ჩანს (Google-ისთვის თითო გვერდს თავისი შიგთავსი აქვს),
+// რჩება მხოლოდ ცარიელი ელემენტები იმ id-ებით, რომლებსაც js/script.js, fx.js, scene.js ეძებენ.
+import { stubs } from "../lib/slim";
+const html = Astro.slots.has("default") ? await Astro.slots.render("default") : "";
+---
+<div hidden><Fragment set:html={stubs(html)} /></div>

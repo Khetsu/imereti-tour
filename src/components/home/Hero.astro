@@ -1,0 +1,22 @@
+---
+// პირველი ეკრანი: ჩვენი ავტობუსის ნამდვილი ფოტო (ნელი გადიდება) და მარშრუტის ხაზი, რომელზეც პატარა ავტობუსი მიდის (js/fx.js)
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, B, link } = c;
+---
+<section class="hero2" id="hero">
+  <div class="stage">
+    <div class="hph" aria-hidden="true"><img src={B + "images/real/bus-verhoeven-hotel.webp"} alt="" width="900" height="1200" fetchpriority="high" decoding="async"></div>
+    <div class="shade" aria-hidden="true"></div>
+    <div class="w hero-t" id="heroT">
+      <span class="chip live"><i class="dot"></i><span><span data-i="nx1">{K.nx1}</span>:</span> <b id="d1"></b></span>
+      <h1><span class="h1k" data-i="h1k">{K.h1k}</span><span class="ln"><span data-i="cGe">{K.cGe}</span> <em>⇄</em></span><span class="ln"><span data-i="cMo">{K.cMo}</span></span></h1>
+      <p class="sub" data-i="hsub">{K.hsub}</p>
+      <p class="hfacts" id="hfacts"></p>
+      <div class="cd" id="cd" aria-live="off"></div>
+      <div class="ctas"><a class="btn coral mag" href="#book"><span data-i="cta">{K.cta}</span><svg><use href="#i-arrow"/></svg></a><a class="btn ghost" href={link("schedule")} data-href="schedule" data-i="nv2">{K.nv2}</a></div>
+    </div>
+    <div class="w rmap" aria-hidden="true"><div class="rline" id="rline"><i class="rfill"></i><i class="rbus"><svg width="34" height="20" viewBox="0 0 32 18"><rect x="1" y="1" width="30" height="13" rx="3.5" fill="#fff"/><path d="M4 4h18v5H4z" fill="#14213D" opacity=".85"/><path d="M24 4h4.5v6H24z" fill="#14213D" opacity=".85"/><path d="M1 11h30" stroke="#FF6B5B" stroke-width="2"/><circle cx="8" cy="15" r="2.6" fill="#0D1730"/><circle cx="24" cy="15" r="2.6" fill="#0D1730"/></svg></i></div></div>
+  </div>
+</section>

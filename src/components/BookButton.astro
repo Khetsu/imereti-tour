@@ -1,0 +1,7 @@
+---
+// „დაჯავშნა“: ყველა გვერდზე ქვემოთ არის დაჯავშნის ფორმა (#book)
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { K } = Astro.props.c;
+---
+<a class="btn coral" href="#book"><span data-i="cta">{K.cta}</span><svg><use href="#i-arrow"/></svg></a>

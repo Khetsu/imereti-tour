@@ -1,0 +1,12 @@
+---
+// პირობები (info/): ტექსტი ადმინ-გვერდიდან მოდის (schedule-config.js → info)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import Guides from "../Guides.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+---
+<PageHero c={c} scene="planes" kicker="brand" h1="nv5" />
+<div class="w narrow"><div class="prose stack" id="inf"></div><Guides c={c} />
+  <CtaRow c={c} book={false} wa /></div>

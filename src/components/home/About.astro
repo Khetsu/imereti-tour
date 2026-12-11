@@ -1,0 +1,21 @@
+---
+// ტექსტი Google-ისთვის და AI-სთვის: ბილეთი, ფასი, განრიგი, მიმართულებები, კითხვები (ტექსტი: src/lib/home.ts)
+import { HOMESEO } from "../../lib/home";
+import { CITY, CITYR, RT, RTR } from "../../lib/routes";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { l, LB } = Astro.props.c;
+const t = HOMESEO[l];
+const BUS = { ka: "ავტობუსი ", ru: "Автобус ", en: "Bus " }[l];
+const links = CITYR.map(r => [r.slug, RTR[l](r).h1]).concat(CITY.map(r => [r.slug, RT[l](r).h1]));
+---
+<section class="band" id="about">
+  <div class="w narrow">
+    <div class="head"><span class="kicker">{t.k}</span><h2>{t.h}</h2></div>
+    <article class="prose art">{t.p.map(x => <p>{x}</p>)}</article>
+    <h3 class="h2">{t.rH}</h3>
+    <div class="rt-other">{links.map(([slug, h1]) => <a href={LB + "bus/" + slug + "/"}>{BUS + h1}</a>)}</div>
+    <h3 class="h2">{t.qH}</h3>
+    <div class="faq f3d">{t.q.map(q => <details><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div>
+  </div>
+</section>

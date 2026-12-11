@@ -1,0 +1,22 @@
+---
+// სტატია: როგორ ჩავიდეთ მოსკოვიდან (how-to-get/)
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="bus" kicker="brand" h1="hgH" sub="hgS" />
+<div class="w narrow">
+  <article class="prose art">
+    <h2 data-i="hg1h">{K.hg1h}</h2><p data-i="hg1">{K.hg1}</p>
+    <h2 data-i="hg2h">{K.hg2h}</h2><p data-i="hg2">{K.hg2}</p>
+    <h2 data-i="hg3h">{K.hg3h}</h2><p data-i="hg3">{K.hg3}</p>
+    <h2 data-i="hg4h">{K.hg4h}</h2><ul><li data-i="hg4a">{K.hg4a}</li><li data-i="hg4b">{K.hg4b}</li><li data-i="hg4c">{K.hg4c}</li><li data-i="hg4d">{K.hg4d}</li><li data-i="hg4e">{K.hg4e}</li></ul>
+    <h2 data-i="hg5h">{K.hg5h}</h2><p data-i="hg5">{K.hg5}</p>
+    <h2 data-i="hgFq">{K.hgFq}</h2><h3 data-i="hgq1">{K.hgq1}</h3><p data-i="hga1">{K.hga1}</p><h3 data-i="hgq2">{K.hgq2}</h3><p data-i="hga2">{K.hga2}</p><h3 data-i="hgq3">{K.hgq3}</h3><p data-i="hga3">{K.hga3}</p>
+    <p>🛂 <a href={link("lars")} data-href="lars" data-i="laN">{K.laN}</a> · 📦 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a> · 🎄 <a href={link("new-year")} data-href="new-year" data-i="nyN">{K.nyN}</a></p>
+  </article>
+  <CtaRow c={c} wa />
+</div>

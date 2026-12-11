@@ -1,8 +1,9 @@
-/* IndexNow: Bing-ს, Yandex-ს და სხვა საძიებოებს ატყობინებს საიტის ყველა გვერდს (sitemap.xml-დან).
-   გაშვება: node tools/indexnow.mjs   (საიტის ატვირთვის შემდეგ) */
-import { readFileSync } from "node:fs";
+/* IndexNow: Bing-ს, Yandex-ს და სხვა საძიებოებს ატყობინებს საიტის ყველა გვერდს (ცოცხალი sitemap.xml-დან).
+   გაშვება: node tools/indexnow.mjs   (საიტის განახლების შემდეგ) */
 const KEY = "3f4a74eef743b77cc50170aff5d4ce9b";
-const urls = [...readFileSync(new URL("../sitemap.xml", import.meta.url), "utf8").matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+const map = await (await fetch("https://www.imeretitour.com/sitemap.xml")).text();
+const urls = [...map.matchAll(/<loc>([^<]+)<\/loc>/g)].map(m => m[1]);
+if (!urls.length) throw new Error("sitemap.xml ცარიელია");
 urls.push("https://www.imeretitour.com/llms.txt");
 for (const host of ["https://api.indexnow.org/indexnow", "https://yandex.com/indexnow", "https://www.bing.com/indexnow"]) {
   const r = await fetch(host, { method: "POST", headers: { "Content-Type": "application/json; charset=utf-8" },

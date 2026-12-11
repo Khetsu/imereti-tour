@@ -1,0 +1,9 @@
+---
+// გვერდის ბლოკი <div class="pg" id="p-…">: მიმდინარე გვერდზე სრულად, სხვაგან — მხოლოდ ნაკვალევი (Stub)
+import Stub from "./Stub.astro";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx; id: string; cls?: string; nosnippet?: boolean }
+const { c, id, cls = "pg", nosnippet } = Astro.props;
+const open = c.id === id || (id === "admin" && c.home); // ადმინი მთავარ გვერდზე ცხოვრობს (/#/admin)
+---
+<div class={cls} id={"p-" + id} data-nosnippet={nosnippet ? "" : undefined} hidden>{open ? <slot /> : <Stub><slot /></Stub>}</div>

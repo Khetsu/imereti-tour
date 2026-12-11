@@ -1,0 +1,42 @@
+---
+// ავტობუსები (buses/): ფოტოები, კომფორტი, დაქირავება
+import PageHero from "../PageHero.astro";
+import CtaRow from "../CtaRow.astro";
+import CharterBox from "../CharterBox.astro";
+import Guides from "../Guides.astro";
+import Photo from "../Photo.astro";
+import { RING, EXTERIOR, INTERIOR } from "../../data/photos";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<PageHero c={c} scene="bus" kicker="brand" h1="bh" sub="bsub" />
+<div class="w">
+  <div class="ringw" id="ringw">
+    <div class="ring" id="ring">
+      {RING.map(p => <Photo c={c} photo={p} />)}
+    </div>
+    <p class="ring-h"><span>⟲</span> <span data-i="spin">{K.spin}</span></p>
+  </div>
+  <section class="pgw" id="photos">
+    <h2 class="h2" data-i="phH">{K.phH}</h2>
+    <h3 class="pgh"><span data-i="phE">{K.phE}</span> <small>{EXTERIOR.length}</small></h3>
+    <div class="pgal">{EXTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
+    <h3 class="pgh"><span data-i="phI">{K.phI}</span> <small>{INTERIOR.length}</small></h3>
+    <div class="pgal">{INTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
+  </section>
+  <h2 class="h2" data-i="amh">{K.amh}</h2>
+  <div class="am flip">
+    <div><svg><use href="#i-seat"/></svg><span data-i="am1">{K.am1}</span></div>
+    <div><svg><use href="#i-shield"/></svg><span data-i="am2">{K.am2}</span></div>
+    <div><svg><use href="#i-snow"/></svg><span data-i="am3">{K.am3}</span></div>
+    <div><svg><use href="#i-wifi"/></svg><span>Wi-Fi</span></div>
+    <div><svg><use href="#i-plug"/></svg><span data-i="am5">{K.am5}</span></div>
+  </div>
+  <Guides c={c} />
+  <CtaRow c={c} />
+  {/* ავტობუსის დაქირავება: საქართველოს მასშტაბით და საზღვარგარეთ (ტექსტები: js/script.js T3 ch*) */}
+  <h2 class="h2" data-i="chH">{K.chH}</h2>
+  <CharterBox c={c} />
+</div>

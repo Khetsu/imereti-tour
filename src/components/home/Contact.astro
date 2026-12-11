@@ -1,0 +1,16 @@
+---
+// კონტაქტი
+import WaButton from "../WaButton.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<section class="band m-warm" id="contact">
+  <div class="w">
+    <div class="contact rv" data-tilt>
+      <div><span class="kicker" data-i="ct">{K.ct}</span><b class="tel">+995 598 80 80 22</b></div>
+      <div class="ctas"><WaButton /><a class="btn tg" href="https://t.me/imeretitour" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a><a class="btn ghost" href="tel:+995598808022" data-i="chC">{K.chC}</a></div>
+    </div>
+  </div>
+</section>

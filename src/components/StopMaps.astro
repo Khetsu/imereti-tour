@@ -1,0 +1,19 @@
+---
+// გაჩერებები რუკაზე: ბათუმი (ოფისი, ბაქოს 8), ქუთაისი (ასათიანის 98, ლუკოილი), თბილისი (აღმაშენებლის ხეივანი 29,
+// მარი მარკეტთან), მოსკოვი (მეტრო ანინო). რუკა იტვირთება მხოლოდ ეკრანზე გამოჩენისას (data-src → js/script.js).
+// ქალაქის გვერდზე (only): მხოლოდ ამ ქალაქის რუკა (თუ გვაქვს) და მოსკოვი.
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx; only?: string }
+const { c, only } = Astro.props;
+const { K } = c;
+const MAPS = [
+  { title: "Batumi", n: "bmN", a: "bmA", embed: "https://maps.google.com/maps?q=41.6465879,41.6465561&z=17&output=embed", open: "https://www.google.com/maps/search/?api=1&query=41.6465879,41.6465561" },
+  { title: "Kutaisi", n: "ktN", a: "ktA", embed: "https://maps.google.com/maps?q=Lukoil%2C%2098%20Lado%20Asatiani%20Street%2C%20Kutaisi&z=16&output=embed", open: "https://www.google.com/maps/search/?api=1&query=Lukoil%2C%2098%20Lado%20Asatiani%20Street%2C%20Kutaisi" },
+  { title: "Tbilisi", n: "tbN", a: "tbA", embed: "https://maps.google.com/maps?q=41.766547,44.769317&z=16&output=embed", open: "https://maps.app.goo.gl/J37dcSpmk4H28QCp6" },
+  { title: "Moscow", n: "mwN", a: "mwA", embed: "https://maps.google.com/maps?q=55.578679,37.588061&z=15&output=embed", open: "https://www.google.com/maps/search/?api=1&query=55.578679,37.588061" }
+].filter(m => !only || m.title === "Moscow" || m.title === only);
+---
+<h2 class="h2" data-i="mapH">{K.mapH}</h2>
+<div class="maps">
+  {MAPS.map(m => <figure class="mapc"><iframe loading="lazy" referrerpolicy="no-referrer-when-downgrade" title={m.title} data-src={m.embed}></iframe><figcaption><b data-i={m.n}>{K[m.n]}</b><span data-i={m.a}>{K[m.a]}</span><a href={m.open} target="_blank" rel="noopener" data-i="mpo">{K.mpo}</a></figcaption></figure>)}
+</div>

@@ -1,0 +1,7 @@
+---
+// WhatsApp ღილაკი (ოფისის ნომერი)
+import { WA_URL } from "../lib/site";
+interface Props { cls?: string }
+const { cls } = Astro.props;
+---
+<a class={"btn wa" + (cls ? " " + cls : "")} href={WA_URL} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>

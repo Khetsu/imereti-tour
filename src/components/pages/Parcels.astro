@@ -1,0 +1,44 @@
+---
+// ამანათები (parcels/): კალკულატორი და შეკვეთა WhatsApp-ში
+import PageHero from "../PageHero.astro";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, link } = c;
+---
+<PageHero c={c} scene="boxes" kicker="pc" h1="pt" sub="ps" />
+<div class="w">
+  <div class="unbox" id="unbox"><div class="cube" aria-hidden="true"><i class="f1"></i><i class="f2"></i><i class="f3"></i><i class="f4"></i><i class="f5"></i><i class="f6"></i></div></div>
+  <div class="feat">
+    <div><svg><use href="#i-bolt"/></svg><b data-i="f1">{K.f1}</b><p data-i="f1t">{K.f1t}</p></div>
+    <div><svg><use href="#i-lock"/></svg><b data-i="f2">{K.f2}</b><p data-i="f2t">{K.f2t}</p></div>
+    <div><svg><use href="#i-swap"/></svg><b data-i="f3">{K.f3}</b><p data-i="f3t">{K.f3t}</p></div>
+    <div><svg><use href="#i-pin"/></svg><b data-i="f4">{K.f4}</b><p data-i="f4t">{K.f4t}</p></div>
+  </div>
+  <div class="two">
+    <div class="box">
+      <h2 data-i="how">{K.how}</h2>
+      <ol class="steps"><li data-i="s1">{K.s1}</li><li data-i="s2">{K.s2}</li><li data-i="s3">{K.s3}</li></ol>
+      <h2 class="mt" data-i="pts">{K.pts}</h2>
+      <div class="chips" id="pp"></div>
+    </div>
+    <form class="ticket" id="pform" onsubmit="return false">
+      <h2 data-i="pform">{K.pform}</h2>
+      <div class="tk-f">
+        <label class="fld wide"><span data-i="dir">{K.dir}</span><select id="pdir"><option value="ge" data-i="d1o">{K.d1o}</option><option value="ru" data-i="d2o">{K.d2o}</option></select></label>
+        <label class="fld wide"><span data-i="pwhat">{K.pwhat}</span><input id="pwh"></label>
+        <label class="fld"><span data-i="kgl">{K.kgl}</span><input id="pkg" type="number" min="0" step="0.5" inputmode="decimal"></label>
+        <p class="price" id="ppr" hidden></p>
+        <label class="fld"><span data-i="nm">{K.nm}</span><input id="pnm" autocomplete="name"></label>
+        <label class="fld wide"><span data-i="ph">{K.ph}</span><input id="pph" type="tel" autocomplete="tel" inputmode="tel"></label>
+      </div>
+      <a class="btn coral full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+    </form>
+  </div>
+  <p class="note">📖 <a href={link("parcel-guide")} data-href="parcel-guide" data-i="pgN">{K.pgN}</a></p>
+  <article class="prose art">
+    <h2 data-i="pk1h">{K.pk1h}</h2><p data-i="pk1">{K.pk1}</p>
+    <h3 data-i="pkq1">{K.pkq1}</h3><p data-i="pka1">{K.pka1}</p><h3 data-i="pkq2">{K.pkq2}</h3><p data-i="pka2">{K.pka2}</p><h3 data-i="pkq3">{K.pkq3}</h3><p data-i="pka3">{K.pka3}</p><h3 data-i="pkq4">{K.pkq4}</h3><p data-i="pka4">{K.pka4}</p><h3 data-i="pkq5">{K.pkq5}</h3><p data-i="pka5">{K.pka5}</p>
+    <p>🚌 <a href={link("bus/tbilisi-moscow")} data-href="bus/tbilisi-moscow" data-i="pkL">{K.pkL}</a> · <a href={link("bus/moscow-tbilisi")} data-href="bus/moscow-tbilisi" data-i="pkL2">{K.pkL2}</a></p>
+  </article>
+</div>

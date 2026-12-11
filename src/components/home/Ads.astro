@@ -1,0 +1,13 @@
+---
+// რეკლამა: პარტნიორები (ემატება ადმინ-გვერდიდან; ცარიელ ადგილზე ჩანს „აქ შეიძლება იყოს თქვენი რეკლამა“)
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K } = c;
+---
+<section class="band ads" id="ads" hidden>
+  <div class="w">
+    <div class="head rv"><span class="kicker" data-i="adk">{K.adk}</span><h2 data-i="adh">{K.adh}</h2></div>
+    <div class="adl" id="adl"></div>
+  </div>
+</section>

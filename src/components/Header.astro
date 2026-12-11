@@ -1,0 +1,21 @@
+---
+// ზედა ზოლი: ლოგო, მენიუ, ძებნა, ენა
+import { NAV, LANGS } from "../lib/site";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, B, LB } = c;
+---
+<header class="hd" id="hd">
+  <div class="w hd-in">
+    <a class="logo" href={B + "./"}><img src={B + "images/logo.svg"} alt="" width="40" height="40"><span><b data-i="brand">{K.brand}</b><small data-i="tag">{K.tag}</small></span></a>
+    <nav class="mn" id="mn" aria-label="Pages">{NAV.map(([h, k]) => <a href={LB + (h ? h + "/" : "") || "./"} data-p={h} aria-current={!c.city && (h || "home") === c.id ? "page" : undefined}>{K[k] || h}</a>)}</nav>
+    <div class="hd-r">
+      <button type="button" class="ic-btn" id="qbtn" aria-label="Search"><svg><use href="#i-search"/></svg></button>
+      <div class="lang" role="group" aria-label="Language">{LANGS.map(x => <button data-l={x} aria-pressed={x === c.l ? "true" : undefined}>{x.toUpperCase()}</button>)}</div>
+    </div>
+  </div>
+  <div class="w sr" id="sr" role="search" hidden>
+    <svg><use href="#i-search"/></svg><input id="q" type="search" autocomplete="off" aria-label="Search"><ul id="qr" hidden></ul>
+  </div>
+</header>

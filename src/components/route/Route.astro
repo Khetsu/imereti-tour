@@ -1,0 +1,48 @@
+---
+// ქალაქის გვერდი: bus/batumi-moscow/ (საქართველოდან) ან bus/moscow-batumi/ (მოსკოვიდან).
+// ტექსტები: src/lib/routes.ts (RT, RTR), დრო/დღეები/ფასი: public/js/schedule-config.js
+import RouteIntro from "./RouteIntro.astro";
+import StopMaps from "../StopMaps.astro";
+import Guides from "../Guides.astro";
+import { WA_URL } from "../../lib/site";
+import { STOPS } from "../../lib/i18n";
+import { CFG, days, price, priceR } from "../../lib/schedule";
+import { CITY, CITYR, RT, RTR, faqOf, type City } from "../../lib/routes";
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { l, K, LB } = c;
+const r = c.city as City, rev = !!r.rev;
+const t = (rev ? RTR : RT)[l](r);
+const fwd = CITY.find(o => o.i === r.i)!;              // იგივე ქალაქი, საქართველოდან
+const facts: [string, string][] = rev
+  ? [[t.fS!, t.start!], [t.fD, days("ru", l)], ...(priceR ? [[t.fP, priceR] as [string, string]] : []), [t.fE, t.end]]
+  : [[t.fT!, r.time!], [t.fD, days("ge", l, r.time)], ...(price ? [[t.fP, price] as [string, string]] : []), [t.fE, t.end]];
+const book = (LB || "./") + "?st=" + r.i + (rev ? "&dir=ru" : "") + "#book";
+// სხვა მიმართულებები: იმერეთის სტატია (ქუთაისზე), უკუმიმართულება, დანარჩენი ქალაქები
+const other: [string, string][] = [
+  ...(r.i === 3 ? [[LB + "imereti/", K.imN] as [string, string]] : []),
+  rev ? [LB + "bus/" + fwd.slug + "/", t.back!] : [LB + "bus/moscow-" + r.n.en.toLowerCase() + "/", RTR[l](r).h1],
+  ...(rev ? CITYR : CITY).filter(o => o.slug !== r.slug).map(o => [LB + "bus/" + o.slug + "/", t.other(o)] as [string, string])
+];
+---
+<div class="phd phd3" data-scene="bus"><canvas class="phgl" aria-hidden="true"></canvas><div class="w"><h1>{t.kick + " " + t.h1}</h1><p class="sub">{t.sub}</p></div></div>
+<div class="w">
+  <div class="rt-facts">{facts.map(([k, v]) => <div><small>{k}</small><b>{v}</b></div>)}</div>
+  <div class="two">
+    <div class="box rbox"><h2>{t.rH}</h2><ol class="route rt-route">
+      {rev
+        ? <><li class="me"><b>{t.start}</b></li>{STOPS.map((s, i) => ({ s, i })).reverse().map(({ s, i }) => <li class={i === r.i ? "me" : undefined}>{s[1][l]}</li>)}</>
+        : <>{STOPS.map((s, i) => <li class={i === r.i ? "me" : undefined}><time>{CFG.stops[i] || s[0]}</time>{s[1][l]}</li>)}<li class="end"><b>{t.end}</b><small>{(K.rtl || "") + ": " + days("ru", l)}</small></li></>}
+    </ol></div>
+    <div class="box"><h2>{t.wH}</h2><ul class="rt-list">{t.li.map(x => <li>{x}</li>)}</ul>
+      <p class="ctas"><a class="btn coral mag" href={book}>{t.cta}</a><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href={LB + "schedule/"}>{t.sch}</a></p></div>
+  </div>
+  <RouteIntro c={c} />
+  <StopMaps c={c} only={fwd.n.en} />
+  <h2 class="h2">{t.qH}</h2>
+  <div class="faq f3d">{faqOf(r, l, t).map(q => <details><summary>{q[0]}</summary><p>{q[1]}</p></details>)}</div>
+  <h2 class="h2">{t.oH}</h2>
+  <div class="rt-other">{other.map(([h, txt]) => <a href={h}>{txt}</a>)}</div>
+</div>
+<div class="w"><Guides c={c} /></div>
