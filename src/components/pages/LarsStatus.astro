@@ -2,6 +2,7 @@
 // სტატია: ზემო ლარსი ახლა (lars-status/)
 import PageHero from "../PageHero.astro";
 import CtaRow from "../CtaRow.astro";
+import WaitList from "../WaitList.astro";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
@@ -12,6 +13,7 @@ const { K, link } = c;
   <a class="lars-cta" href="#book" data-i="laBus">{K.laBus}</a>
   <article class="prose art">
     <div class="lw" data-lw hidden></div>
+    <WaitList c={c} />
     <h2 data-i="ls1h">{K.ls1h}</h2><p data-i="ls1">{K.ls1}</p><ul><li><a href="https://georoad.ge" target="_blank" rel="noopener">georoad.ge</a> — <span data-i="ls1a">{K.ls1a}</span></li><li><a href="https://police.ge" target="_blank" rel="noopener">police.ge</a> — <span data-i="ls1b">{K.ls1b}</span></li><li><a href="https://rosgranstroy.ru" target="_blank" rel="noopener">rosgranstroy.ru</a> — <span data-i="ls1c">{K.ls1c}</span></li><li><a href="https://rescue.mia.gov.am/en" target="_blank" rel="noopener">rescue.mia.gov.am</a> — <span data-i="ls1d">{K.ls1d}</span></li></ul>
     <h2 data-i="ls2h">{K.ls2h}</h2><p data-i="ls2">{K.ls2}</p>
     <h2 data-i="ls3h">{K.ls3h}</h2><p data-i="ls3">{K.ls3}</p>

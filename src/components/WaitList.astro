@@ -1,0 +1,9 @@
+---
+// „ლოდინის სია“: WhatsApp-ის ღილაკი მზა ტექსტით (ლარსის გვერდებზე). პასუხს მფლობელი თავად წერს; ენის შეცვლისას ბმულს js/script.js (render → .wlwa) ანახლებს.
+import { WA_URL } from "../lib/site";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { K } = Astro.props.c;
+const href = WA_URL + "?text=" + encodeURIComponent(String(K.wlM));
+---
+<div class="box wl" id="waitlist"><h2 data-i="wlH">{K.wlH}</h2><p data-i="wlP">{K.wlP}</p><a class="btn wa wlwa" href={href} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="wlB">{K.wlB}</span></a></div>
