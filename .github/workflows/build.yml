@@ -37,8 +37,15 @@ jobs:
         run: |
           git add -A
           if git diff --cached --quiet; then echo "ცვლილება არ არის"; exit 0; fi
+          git diff --cached --name-only -- dist | grep -E "(index\.html|llms\.txt)$" > "$RUNNER_TEMP/changed.txt" || true
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git commit -m "auto: გვერდების განახლება (გასვლის თარიღები, შეფასებები)"
           git pull --rebase origin main
           git push origin HEAD:main
+      - name: IndexNow — შეცვლილი გვერდების შეტყობინება Bing-ისა და Yandex-ისთვის
+        run: |
+          f="$RUNNER_TEMP/changed.txt"
+          if [ ! -s "$f" ]; then echo "შეცვლილი გვერდი არ არის"; exit 0; fi
+          sleep 150   # Cloudflare-ის ატვირთვის ლოდინი
+          node tools/indexnow.mjs $(cat "$f") || echo "IndexNow ვერ გაიგზავნა (საიტს არ აზიანებს)"
