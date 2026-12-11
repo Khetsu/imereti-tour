@@ -433,8 +433,10 @@ function route() {
         location.replace(p == "admin" ? (LB || "./") + "#/admin" : (LB + (p ? p.replace(/\/$/, "") + "/" : "")) || "./");
         return;
     }
-    if (p.indexOf("bus/") == 0)
-        p = "route"; // ქალაქის გვერდი (მაგ. bus/kutaisi-moscow)
+    // ქალაქის გვერდი (მაგ. bus/kutaisi-moscow) და ამანათების ქალაქის გვერდი (parcels/batumi) ერთ ბლოკში ცხოვრობს
+    var pcity = p.indexOf("parcels/") == 0;
+    if (p.indexOf("bus/") == 0 || pcity)
+        p = "route";
     if (["buses", "charter", "lars", "lars-status", "imereti", "how-to-get", "parcel-guide", "new-year", "travel-guide", "schedule", "parcels", "info", "faq", "admin", "route"].indexOf(p) < 0)
         p = "";
     ["home", "buses", "charter", "lars", "lars-status", "imereti", "how-to-get", "parcel-guide", "new-year", "travel-guide", "schedule", "parcels", "info", "faq", "admin", "route"].forEach(function (n) {
@@ -443,7 +445,7 @@ function route() {
             e.hidden = (n != (p || "home"));
     });
     document.querySelectorAll("#mn a").forEach(function (a) {
-        if (a.dataset.p == p)
+        if (a.dataset.p == (pcity ? "parcels" : p))
             a.setAttribute("aria-current", "page");
         else
             a.removeAttribute("aria-current");
@@ -457,13 +459,14 @@ function route() {
     // ამანათების გვერდზე ქვედა დიდი ღილაკი ამანათის ფორმაზე მიდის (და არა ბილეთის ჯავშანზე)
     if (p == "lars" || p == "lars-status")
         larsWx();
-    var sb = document.querySelector("#sticky .coral");
-    if (sb && p == "parcels" && $("pform")) {
+    // ამანათების ქალაქის გვერდზე — „როგორ გავგზავნო“ ბლოკზე (pcta)
+    var sb = document.querySelector("#sticky .coral"), pf = p == "parcels" ? $("pform") : pcity ? $("pcta") : null;
+    if (sb && pf) {
         sb.removeAttribute("data-i");
         sb.textContent = { ka: "ამანათის გაგზავნა", ru: "Отправить посылку", en: "Send a parcel" }[L] || sb.textContent;
         sb.onclick = function (e) {
             e.preventDefault();
-            $("pform").scrollIntoView({ behavior: "smooth", block: "start" });
+            pf.scrollIntoView({ behavior: "smooth", block: "start" });
         };
     }
     if (h == "#book" || h == "#contact") {

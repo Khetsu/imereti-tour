@@ -41,7 +41,7 @@
  },
  "https://www.imeretitour.com/parcels/": {
   "d": "2026-12-11",
-  "h": "552a5894e264"
+  "h": "5ea23e72bb71"
  },
  "https://www.imeretitour.com/parcel-guide/": {
   "d": "2026-12-11",
@@ -57,43 +57,63 @@
  },
  "https://www.imeretitour.com/bus/batumi-moscow/": {
   "d": "2026-12-11",
-  "h": "b450f8df0cc1"
+  "h": "7bd0799045f3"
  },
  "https://www.imeretitour.com/bus/kobuleti-moscow/": {
   "d": "2026-12-11",
-  "h": "3727ca13b862"
+  "h": "5e19e3481914"
  },
  "https://www.imeretitour.com/bus/poti-moscow/": {
   "d": "2026-12-11",
-  "h": "dc4c228c9e3e"
+  "h": "8817bf08c961"
  },
  "https://www.imeretitour.com/bus/kutaisi-moscow/": {
   "d": "2026-12-11",
-  "h": "1a547f12ba0a"
+  "h": "b5ad474b87ca"
  },
  "https://www.imeretitour.com/bus/tbilisi-moscow/": {
   "d": "2026-12-11",
-  "h": "231162a86359"
+  "h": "1d1fd209c7c2"
  },
  "https://www.imeretitour.com/bus/moscow-batumi/": {
   "d": "2026-12-11",
-  "h": "b03b4cb4df8e"
+  "h": "522db29b8a84"
  },
  "https://www.imeretitour.com/bus/moscow-kobuleti/": {
   "d": "2026-12-11",
-  "h": "4757d92fb917"
+  "h": "6d2a478c7c1e"
  },
  "https://www.imeretitour.com/bus/moscow-poti/": {
   "d": "2026-12-11",
-  "h": "85ba1630de76"
+  "h": "43ed968476a6"
  },
  "https://www.imeretitour.com/bus/moscow-kutaisi/": {
   "d": "2026-12-11",
-  "h": "45b58e2f0ad2"
+  "h": "c74c5ceb6be7"
  },
  "https://www.imeretitour.com/bus/moscow-tbilisi/": {
   "d": "2026-12-11",
-  "h": "d50948bff51c"
+  "h": "795ec6f32878"
+ },
+ "https://www.imeretitour.com/parcels/batumi/": {
+  "d": "2026-12-11",
+  "h": "6d79b793f2ef"
+ },
+ "https://www.imeretitour.com/parcels/kobuleti/": {
+  "d": "2026-12-11",
+  "h": "e1932e1a5458"
+ },
+ "https://www.imeretitour.com/parcels/poti/": {
+  "d": "2026-12-11",
+  "h": "0ffdae17fc22"
+ },
+ "https://www.imeretitour.com/parcels/kutaisi/": {
+  "d": "2026-12-11",
+  "h": "c6834f15468b"
+ },
+ "https://www.imeretitour.com/parcels/tbilisi/": {
+  "d": "2026-12-11",
+  "h": "30c204434e9e"
  },
  "https://www.imeretitour.com/ru/": {
   "d": "2026-12-11",
@@ -137,7 +157,7 @@
  },
  "https://www.imeretitour.com/ru/parcels/": {
   "d": "2026-12-11",
-  "h": "4b0947e099e6"
+  "h": "5b147f6e89bf"
  },
  "https://www.imeretitour.com/ru/parcel-guide/": {
   "d": "2026-12-11",
@@ -153,43 +173,63 @@
  },
  "https://www.imeretitour.com/ru/bus/batumi-moscow/": {
   "d": "2026-12-11",
-  "h": "887c351b6fde"
+  "h": "c15e03e84ba5"
  },
  "https://www.imeretitour.com/ru/bus/kobuleti-moscow/": {
   "d": "2026-12-11",
-  "h": "bd5f6d8fc978"
+  "h": "c2f078e700a8"
  },
  "https://www.imeretitour.com/ru/bus/poti-moscow/": {
   "d": "2026-12-11",
-  "h": "830a176e12ee"
+  "h": "9d5f06bf2348"
  },
  "https://www.imeretitour.com/ru/bus/kutaisi-moscow/": {
   "d": "2026-12-11",
-  "h": "43cb8bd10ed2"
+  "h": "a3de3e9d65a3"
  },
  "https://www.imeretitour.com/ru/bus/tbilisi-moscow/": {
   "d": "2026-12-11",
-  "h": "105fbc49044c"
+  "h": "1da512331a66"
  },
  "https://www.imeretitour.com/ru/bus/moscow-batumi/": {
   "d": "2026-12-11",
-  "h": "ee99eca57d1e"
+  "h": "2c444ba287b2"
  },
  "https://www.imeretitour.com/ru/bus/moscow-kobuleti/": {
   "d": "2026-12-11",
-  "h": "ad79cf842789"
+  "h": "494acd9c59a7"
  },
  "https://www.imeretitour.com/ru/bus/moscow-poti/": {
   "d": "2026-12-11",
-  "h": "401db2fdb3b2"
+  "h": "c5cd66eb0bbf"
  },
  "https://www.imeretitour.com/ru/bus/moscow-kutaisi/": {
   "d": "2026-12-11",
-  "h": "81feb0cfde19"
+  "h": "43d7a8aea65a"
  },
  "https://www.imeretitour.com/ru/bus/moscow-tbilisi/": {
   "d": "2026-12-11",
-  "h": "75f80c61c790"
+  "h": "e083966e2679"
+ },
+ "https://www.imeretitour.com/ru/parcels/batumi/": {
+  "d": "2026-12-11",
+  "h": "f2457177891d"
+ },
+ "https://www.imeretitour.com/ru/parcels/kobuleti/": {
+  "d": "2026-12-11",
+  "h": "258d64eff295"
+ },
+ "https://www.imeretitour.com/ru/parcels/poti/": {
+  "d": "2026-12-11",
+  "h": "a20f515bb3ea"
+ },
+ "https://www.imeretitour.com/ru/parcels/kutaisi/": {
+  "d": "2026-12-11",
+  "h": "232d6a10be54"
+ },
+ "https://www.imeretitour.com/ru/parcels/tbilisi/": {
+  "d": "2026-12-11",
+  "h": "87b73d666858"
  },
  "https://www.imeretitour.com/en/": {
   "d": "2026-12-11",
@@ -233,7 +273,7 @@
  },
  "https://www.imeretitour.com/en/parcels/": {
   "d": "2026-12-11",
-  "h": "7091fbec2a94"
+  "h": "630e87e979e8"
  },
  "https://www.imeretitour.com/en/parcel-guide/": {
   "d": "2026-12-11",
@@ -249,42 +289,62 @@
  },
  "https://www.imeretitour.com/en/bus/batumi-moscow/": {
   "d": "2026-12-11",
-  "h": "f21ba73ddb0f"
+  "h": "7a377f13d137"
  },
  "https://www.imeretitour.com/en/bus/kobuleti-moscow/": {
   "d": "2026-12-11",
-  "h": "96bbb665c7d8"
+  "h": "67a4892bdc02"
  },
  "https://www.imeretitour.com/en/bus/poti-moscow/": {
   "d": "2026-12-11",
-  "h": "5d8cd5054c72"
+  "h": "dc15e2469414"
  },
  "https://www.imeretitour.com/en/bus/kutaisi-moscow/": {
   "d": "2026-12-11",
-  "h": "bfe4666325b4"
+  "h": "f639b789cbeb"
  },
  "https://www.imeretitour.com/en/bus/tbilisi-moscow/": {
   "d": "2026-12-11",
-  "h": "82c77e8d5c05"
+  "h": "e53f32ac9463"
  },
  "https://www.imeretitour.com/en/bus/moscow-batumi/": {
   "d": "2026-12-11",
-  "h": "d22194471e3d"
+  "h": "c9699a0f076f"
  },
  "https://www.imeretitour.com/en/bus/moscow-kobuleti/": {
   "d": "2026-12-11",
-  "h": "ca5f72cfe7bf"
+  "h": "826df466cd20"
  },
  "https://www.imeretitour.com/en/bus/moscow-poti/": {
   "d": "2026-12-11",
-  "h": "11975cba39b3"
+  "h": "d11733e2b76b"
  },
  "https://www.imeretitour.com/en/bus/moscow-kutaisi/": {
   "d": "2026-12-11",
-  "h": "111ea09187ec"
+  "h": "43e79c650806"
  },
  "https://www.imeretitour.com/en/bus/moscow-tbilisi/": {
   "d": "2026-12-11",
-  "h": "8dab397e7b50"
+  "h": "8715b1fd406d"
+ },
+ "https://www.imeretitour.com/en/parcels/batumi/": {
+  "d": "2026-12-11",
+  "h": "e5959d9ae4c2"
+ },
+ "https://www.imeretitour.com/en/parcels/kobuleti/": {
+  "d": "2026-12-11",
+  "h": "ce90cbe1a016"
+ },
+ "https://www.imeretitour.com/en/parcels/poti/": {
+  "d": "2026-12-11",
+  "h": "02e5edd5cca5"
+ },
+ "https://www.imeretitour.com/en/parcels/kutaisi/": {
+  "d": "2026-12-11",
+  "h": "d597a605fee8"
+ },
+ "https://www.imeretitour.com/en/parcels/tbilisi/": {
+  "d": "2026-12-11",
+  "h": "c902a64e17ad"
  }
 }
