@@ -58,7 +58,7 @@ imereti-tour/
 | პირობები (გაუქმება, ბარგი) | `/#/admin` → პირობები და ინფორმაცია |
 | საიტის ტექსტი სამ ენაზე | `public/js/script.js`, სექცია 1 (`T`, `T2`, `T3`: `ka`, `ru`, `en`) |
 | გვერდის სტრუქტურა | `src/components/…` (მაგ. `pages/Buses.astro`) |
-| ფოტოები გალერეებში | `src/data/photos.ts` (ფაილი: `public/images/real/`) |
+| ფოტოები გალერეებში | `src/data/photos.ts` (ფაილი: `public/images/real/`, შემდეგ `npm run images`) |
 | გვერდის სათაური Google-ში | `src/data/pages.json` |
 | ქალაქის გვერდის ტექსტი | `src/lib/routes.ts` |
 | ფერები, დიზაინი | `public/css/style.css`, `public/css/fx.css` |
@@ -73,6 +73,7 @@ npm install          (პირველად)
 npm run dev          → http://localhost:4321 (ცვლილება მაშინვე ჩანს)
 npm run build:site   → dist/ (ზუსტად ის, რაც საიტზე აიტვირთება)
 npm run preview      → dist/-ის ნახვა
+npm run images       → ახალი ფოტოს დამატების შემდეგ: პატარა ასლები ტელეფონისთვის (public/images/r/)
 ```
 
 Node.js 24 (`.node-version`). Cloudflare-ის ფუნქციებით (ლარსი, /review) სრული შემოწმება:

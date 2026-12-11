@@ -1,8 +1,12 @@
 ---
-// ახალი წლის ბანერი (სეზონური)
+// ახალი წლის ბანერი (სეზონური): ჩანს 1 ნოემბრიდან 14 იანვრამდე (თბილისის თარიღით).
+// GitHub-ის რობოტი საიტს ყოველდღე თავიდან აწყობს, ამიტომ ბანერი თავად ქრება და შემდეგ წელს ბრუნდება.
+// ახალი წლის გვერდი (new-year) მთელი წელი რჩება.
 import type { PageCtx } from "../../lib/page";
+import { TODAY } from "../../lib/files";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
 const { K, link } = c;
+const md = TODAY.slice(5), season = md >= "11-01" || md <= "01-14";
 ---
-<div class="w nybw"><a class="nyb" href={link("new-year")} data-href="new-year"><span class="nyt" aria-hidden="true">🎄</span><b data-i="nyBn">{K.nyBn}</b><svg><use href="#i-arrow"/></svg></a></div>
+{season && <div class="w nybw"><a class="nyb" href={link("new-year")} data-href="new-year"><span class="nyt" aria-hidden="true">🎄</span><b data-i="nyBn">{K.nyBn}</b><svg><use href="#i-arrow"/></svg></a></div>}

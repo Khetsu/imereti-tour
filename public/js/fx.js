@@ -83,12 +83,29 @@
     // ==================================================================
     // 3. ქალაქების ზოლი და „ფანჯრები“ (ჰორიზონტალური სქროლი)
     // ==================================================================
-    var marq = $("marq"), mx = 0, lastY = scrollY, vel = 0;
+    var marq = $("marq"), lastY = scrollY, vel = 0, marqOn = true, marqA = null, marqSk = 0;
+    // მოძრაობას ბრაუზერის ანიმაცია (Web Animations) აკეთებს ვიდეობარათზე; JS მხოლოდ სქროლისას ცვლის
+    // სიჩქარეს და დახრას (სექცია 7). ეკრანს გარეთ ზოლი ჩერდება, რომ ტელეფონს ტყუილად არ ტვირთავდეს.
+    function marqStart() {
+        if (marqA) { marqA.cancel(); marqA = null; }
+        if (!marq || RM || !marq.animate || !marq.firstChild || $("p-home").hidden) return;
+        var w = marq.firstChild.offsetWidth / 2; // ერთი ჩამონათვალის სიგანე (ტექსტი ორჯერაა, ამიტომ წრე უწყვეტია)
+        if (!w) return;
+        marqA = marq.animate([{ transform: "translate3d(0,0,0)" }, { transform: "translate3d(" + -w + "px,0,0)" }], { duration: w / 40 * 1000, iterations: Infinity });
+        if (!marqOn) marqA.pause();
+    }
+    if (marq && "IntersectionObserver" in window) new IntersectionObserver(function (e) {
+        marqOn = e[e.length - 1].isIntersecting;
+        if (marqA) { if (marqOn) marqA.play(); else marqA.pause(); }
+    }, { rootMargin: "60px 0px" }).observe(marq);
+    // სიგანე იცვლება შრიფტის ჩატვირთვისას და ენის შეცვლისას: ანიმაცია თავიდან ითვლება
+    if (marq && "ResizeObserver" in window) new ResizeObserver(function () { marqStart(); }).observe(marq);
     function marqRender() {
         if (!marq) return;
         var k = T[L], n = S.map(function (s) { return s[1][L]; }).concat([k.jL, k.cMo]);
         var one = n.map(function (c) { return "<span>" + esc(c) + "</span><i>✦</i>"; }).join("");
         marq.innerHTML = "<div>" + one + one + "</div><div>" + one + one + "</div>";
+        marqStart();
     }
     var hs = $("hs"), hstr = $("hstr"), hsExtra = 0;
     function hsSize() {
@@ -372,7 +389,7 @@
     var prog = $("prog").firstChild, t0 = performance.now();
     // სქროლზე დამოკიდებული ეფექტები ითვლება მხოლოდ მაშინ, როცა გვერდი გადაიხვია (და ყოველ ~20 კადრში ერთხელ, თუ შიგთავსი შეიცვალა):
     // ასე ტელეფონი ყოველ კადრში აღარ ზომავს მთელ გვერდს (ნაკლები დატვირთვა, ბატარეა)
-    var tickY = -1, tickN = 0, marqW = 1;
+    var tickY = -1, tickN = 0;
     function loop(t) {
         var dt = Math.min(0.05, (t - t0) / 1000);
         t0 = t;
@@ -382,7 +399,6 @@
         if (y !== tickY || ++tickN >= 20) {
             tickY = y;
             tickN = 0;
-            if (marq && marq.firstChild) marqW = marq.firstChild.offsetWidth / 2 || 1;
             var max = document.documentElement.scrollHeight - VH;
             prog.style.transform = "scaleX(" + (max > 0 ? clamp(y / max, 0, 1) : 0).toFixed(4) + ")";
             tripTick();
@@ -393,14 +409,44 @@
             stackTick();
         }
         ringTick(dt);
-        if (marq && marq.firstChild && !RM && !$("p-home").hidden) {
-            mx -= (40 + Math.abs(vel) * 18) * dt;
-            var w = marqW;
-            if (-mx > w) mx += w;
-            marq.style.setProperty("--x", mx.toFixed(1) + "px");
-            marq.style.setProperty("--sk", clamp(vel * -0.25, -8, 8).toFixed(2) + "deg");
+        if (marqA && marqOn) {
+            // სქროლისას ზოლი აჩქარდება და დაიხრება (როგორც ადრე: 40 + |სიჩქარე|×18 პიქსელი წამში)
+            var sk = clamp(vel * -0.25, -8, 8), rt = Math.abs(vel) < 0.05 ? 1 : 1 + Math.abs(vel) * 0.45;
+            if (Math.abs(sk) < 0.04) sk = 0;
+            if (Math.abs(sk - marqSk) > 0.04 || (sk === 0 && marqSk !== 0)) {
+                marqSk = sk;
+                for (var c = marq.firstChild; c; c = c.nextSibling) c.style.transform = sk ? "skewX(" + sk.toFixed(2) + "deg)" : "";
+            }
+            if (rt !== marqA.playbackRate && (rt === 1 || Math.abs(rt - marqA.playbackRate) > 0.03)) marqA.playbackRate = rt;
         }
         requestAnimationFrame(loop);
     }
     requestAnimationFrame(loop);
+
+    // ==================================================================
+    // 8. ეკრანს გარეთ მყოფი უსასრულო CSS ანიმაციები ჩერდება (.fx-off, css/fx.css-ის ბოლოს)
+    // ტელეფონი უხილავ მოძრაობას აღარ ხატავს: ნაკლებად თბება და ბატარეას ზოგავს.
+    // ეკრანზე დაბრუნებისას ანიმაცია იქიდან გრძელდება, სადაც გაჩერდა.
+    // ==================================================================
+    (function () {
+        if (RM || !("IntersectionObserver" in window) || !document.getAnimations || typeof WeakSet != "function") return;
+        var io = new IntersectionObserver(function (es) {
+            es.forEach(function (e) { e.target.classList.toggle("fx-off", !e.isIntersecting); });
+        }, { rootMargin: "120px 0px" });
+        var seen = new WeakSet();
+        function scan() {
+            document.getAnimations().forEach(function (a) {
+                var ef = a.effect, t = ef && ef.target;
+                if (!t || seen.has(t) || !ef.getTiming || ef.getTiming().iterations !== Infinity) return;
+                if (t === html || t === document.body || t.closest(".curtain, .pre")) return;
+                seen.add(t);
+                io.observe(t);
+            });
+        }
+        var r2 = window.render;
+        window.render = function () { r2.apply(this, arguments); scan(); };
+        scan();
+        addEventListener("load", function () { setTimeout(scan, 1500); });
+        setInterval(scan, 5000); // გვიან დამატებული ბლოკები (შეფასებები, რეკლამა)
+    })();
 })();

@@ -1268,7 +1268,7 @@ document.addEventListener("click", function (e) {
 // ფოტოგალერეა: ფოტოზე დაჭერით დიდ ზომაში იხსნება (← → ისრები, Esc, თითით გადაფურცვლა)
 (function () {
     var box, im, list = [], i = 0, x0 = null;
-    function show(n) { i = (n + list.length) % list.length; im.src = list[i].currentSrc || list[i].src; box.querySelector(".lbn").textContent = (i + 1) + " / " + list.length; }
+    function show(n) { i = (n + list.length) % list.length; im.src = list[i].src; /* ორიგინალი, srcset-ის პატარა ასლი არა */ box.querySelector(".lbn").textContent = (i + 1) + " / " + list.length; }
     function close() { box.hidden = true; document.documentElement.classList.remove("lbo"); }
     function make() {
         box = document.createElement("div"); box.className = "lbx"; box.hidden = true;

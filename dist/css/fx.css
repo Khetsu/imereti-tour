@@ -504,3 +504,25 @@ body[data-page="new-year"]::after{top:-240px;background:radial-gradient(circle a
 :root{--coral-t:#C0392B}
 .kicker,.rt-facts small,.mapc a,.map,.rvl cite{color:var(--coral-t)}
 .phd .kicker,.m-night .kicker,.rt-facts div:first-child small{color:var(--coral)}
+
+/* ==================================================================
+   სიჩქარე: უსასრულო ანიმაციები ტელეფონს არ უნდა ტვირთავდეს (2026-12)
+   - box-shadow-იანი პულსი ყოველ კადრზე თავიდან იხატებოდა. იგივე ტალღა ახლა ცალკე წრეა
+     (transform + opacity), რომელსაც ვიდეობარათი ამოძრავებს და არა პროცესორი. იერი იგივეა.
+   - ეკრანს გარეთ მყოფ ელემენტებზე ანიმაცია ჩერდება (.fx-off-ს fx.js სვამს, სექცია 8)
+   - დამალულ ფარდაზე და ჩატვირთვის ეკრანზე ავტობუსი აღარ ხტება
+   ================================================================== */
+.dot{position:relative;animation:none}
+.dot::after{content:"";position:absolute;inset:0;border-radius:50%;background:rgba(255,107,91,.6);opacity:0;pointer-events:none;animation:pulse-c 1.8s infinite}
+@keyframes pulse-c{0%{transform:scale(1);opacity:1}70%{transform:scale(3.5);opacity:0}100%{transform:scale(1);opacity:0}}
+.rst i{animation:none}
+.rst::before{content:"";position:absolute;left:-5px;top:-5px;width:10px;height:10px;border-radius:50%;background:rgba(255,107,91,.9);opacity:0;pointer-events:none;animation:rdot-c 10s ease-out infinite;animation-delay:calc(var(--i) * 1.333s)}
+.rst.end::before{left:-7px;top:-7px;width:14px;height:14px;animation-name:rdot-ce}
+@keyframes rdot-c{0%{transform:scale(1);opacity:1}25%,100%{transform:scale(3.4);opacity:0}}
+@keyframes rdot-ce{0%{transform:scale(1);opacity:1}25%,100%{transform:scale(2.72);opacity:0}}
+.rm .dot::after,.rm .rst::before{animation:none}
+.curtain:not(.go) img,.pre.out .pre-in img,.pre.out .pre-road i{animation-play-state:paused}
+.fx-off,.fx-off::before,.fx-off::after,.fx-off *,.fx-off *::before,.fx-off *::after{animation-play-state:paused!important}
+/* სტატიების ბმულები ღია ფონზე: მუქი მარჯნისფერი (წაკითხვადობა, --coral-t). მუქ ბლოკებში ფერი იგივე რჩება */
+.art p a,.art li a{color:var(--coral-t)}
+.m-night .art p a,.m-night .art li a,.phd .art p a{color:var(--coral)}

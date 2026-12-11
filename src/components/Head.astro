@@ -3,6 +3,7 @@
 import { SITE, LANGS, LOCALE, lp } from "../lib/site";
 import { pageJsonld, routeJsonld } from "../lib/jsonld";
 import { phOf } from "../lib/slim";
+import { phMobile } from "../lib/img";
 import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
@@ -13,7 +14,9 @@ const og = {
   image: SITE + (!city && p.og ? p.og : l === "ka" ? "images/og.jpg?v=4" : "images/og-" + l + ".jpg?v=2")
 };
 // ტელეფონზე შიდა გვერდის ზედა ფოტო CSS-იდან მოდის და ბრაუზერი მას გვიან პოულობს: წინასწარ ვეუბნებით
-const ph = home ? null : phOf(city ? "bus/" + city.slug : c.id);
+const ph0 = home ? null : phOf(city ? "bus/" + city.slug : c.id);
+// ტელეფონზე პატარა ასლი (images/r/); fx.css-ის --ph-ს ქვემოთ <style> ცვლის, preload კი იმავე ფაილს ტვირთავს
+const ph = ph0 && phMobile(ph0);
 const ld = city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
 const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap";
 ---
@@ -55,5 +58,6 @@ const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700
   {ph && <link rel="preload" as="image" href={B + ph} media="(max-width:759px)" fetchpriority="high">}
   <link rel="stylesheet" href={asset("css/style.css")}>
   <link rel="stylesheet" href={asset("css/fx.css")}>
+  {ph && ph !== ph0 && <style is:inline set:html={`@media (max-width:759px){body[data-page]{--ph:url(${B + ph})}}`}></style>}
   <Fragment set:html={ld} />
 </head>

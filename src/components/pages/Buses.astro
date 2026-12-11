@@ -15,16 +15,16 @@ const { K } = c;
 <div class="w">
   <div class="ringw" id="ringw">
     <div class="ring" id="ring">
-      {RING.map(p => <Photo c={c} photo={p} />)}
+      {RING.map(p => <Photo c={c} photo={p} ctx="ring" />)}
     </div>
     <p class="ring-h"><span>⟲</span> <span data-i="spin">{K.spin}</span></p>
   </div>
   <section class="pgw" id="photos">
     <h2 class="h2" data-i="phH">{K.phH}</h2>
     <h3 class="pgh"><span data-i="phE">{K.phE}</span> <small>{EXTERIOR.length}</small></h3>
-    <div class="pgal">{EXTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
+    <div class="pgal">{EXTERIOR.map(p => <Photo c={c} photo={p} ctx="pgal" />)}</div>
     <h3 class="pgh"><span data-i="phI">{K.phI}</span> <small>{INTERIOR.length}</small></h3>
-    <div class="pgal">{INTERIOR.map(p => <Photo c={c} photo={p} />)}</div>
+    <div class="pgal">{INTERIOR.map(p => <Photo c={c} photo={p} ctx="pgal" />)}</div>
   </section>
   <h2 class="h2" data-i="amh">{K.amh}</h2>
   <div class="am flip">

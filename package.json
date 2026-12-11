@@ -7,12 +7,14 @@
     "dev": "astro dev",
     "build:site": "astro build",
     "preview": "astro preview",
-    "build": "echo \"dist/ is built by the GitHub Action (npm run build:site); Cloudflare only uploads it\""
+    "build": "echo \"dist/ is built by the GitHub Action (npm run build:site); Cloudflare only uploads it\"",
+    "images": "node tools/images.mjs"
   },
   "dependencies": {
     "astro": "^7.5.0"
   },
   "devDependencies": {
-    "@types/node": "^24.19.5"
+    "@types/node": "^24.19.5",
+    "sharp": "^0.35.6"
   }
 }

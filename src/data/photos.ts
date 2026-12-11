@@ -2,6 +2,9 @@
 // "bus" = ავტობუსი, "salon" = სალონი (ამით ირჩევა ფოტოს აღწერა, alt). ძველი ფოტოები არ წაშალო.
 export type Photo = [file: string, kind: "bus" | "salon"];
 
+// მთავარი გვერდის დიდი ფოტო (Hero). „ფანჯრებში“ იგივე ფაილი იტვირთება (უკვე ჩამოტვირთულია, ასლი არ სჭირდება)
+export const HERO = "bus-verhoeven-hotel";
+
 // ავტობუსების გვერდი: მბრუნავი წრე (ტელეფონზე თითით ტრიალებს)
 export const RING: Photo[] = [
   ["bus-alaibus-sunny", "bus"],

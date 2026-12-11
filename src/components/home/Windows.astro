@@ -1,7 +1,8 @@
 ---
 // „ფანჯრები“: ჰორიზონტალური გალერეა ავტობუსის ფანჯრის ჩარჩოებში (სქროლით გვერდზე მოძრაობს)
-import { WINDOWS } from "../../data/photos";
+import { WINDOWS, HERO } from "../../data/photos";
 import type { PageCtx } from "../../lib/page";
+import { photoAttrs } from "../../lib/img";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
 const { K, B, link, alt } = c;
@@ -10,7 +11,7 @@ const { K, B, link, alt } = c;
   <div class="hs-st">
     <div class="w head"><span class="kicker" data-i="bh">{K.bh}</span><h2 data-i="whyt">{K.whyt}</h2></div>
     <div class="hs-tr" id="hstr">
-      {WINDOWS.map(([file, h, title, sub]) => <a class="win" href={link(h)} data-href={h}><span class="win-f"><img src={B + "images/real/" + file + ".webp"} alt={alt.bus} loading="lazy"></span><b data-i={title}>{K[title]}</b><small data-i={sub}>{K[sub]}</small></a>)}
+      {WINDOWS.map(([file, h, title, sub]) => <a class="win" href={link(h)} data-href={h}><span class="win-f"><img {...photoAttrs(B, file, "win", file === HERO)} alt={alt.bus} loading="lazy"></span><b data-i={title}>{K[title]}</b><small data-i={sub}>{K[sub]}</small></a>)}
     </div>
   </div>
 </section>

@@ -13,7 +13,7 @@ const { K } = c;
 <div class="w">
   <CharterBox c={c} />
   <div class="gal chgal">
-    {CHARTER.map((p, i) => <Photo c={c} photo={p} big={i === 0} />)}
+    {CHARTER.map((p, i) => <Photo c={c} photo={p} ctx={i === 0 ? "big" : "gal"} />)}
   </div>
   <h2 class="h2" data-i="cpHow">{K.cpHow}</h2>
   <ol class="steps"><li><b data-i="cs1">{K.cs1}</b><span data-i="cs1t">{K.cs1t}</span></li><li><b data-i="cs2">{K.cs2}</b><span data-i="cs2t">{K.cs2t}</span></li><li><b data-i="cs3">{K.cs3}</b><span data-i="cs3t">{K.cs3t}</span></li></ol>

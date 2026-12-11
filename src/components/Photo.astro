@@ -1,8 +1,9 @@
 ---
-// ერთი ფოტო გალერეაში (public/images/real/…webp)
+// ერთი ფოტო გალერეაში (public/images/real/…webp; ტელეფონზე პატარა ასლი იტვირთება, იხ. lib/img.ts)
 import type { PageCtx } from "../lib/page";
 import type { Photo } from "../data/photos";
-interface Props { c: PageCtx; photo: Photo; big?: boolean }
-const { c, photo: [file, kind], big } = Astro.props;
+import { photoAttrs, type PhotoCtx } from "../lib/img";
+interface Props { c: PageCtx; photo: Photo; ctx: PhotoCtx }
+const { c, photo: [file, kind], ctx } = Astro.props;
 ---
-<figure class={big ? "big" : undefined}><img src={c.B + "images/real/" + file + ".webp"} alt={c.alt[kind]} loading="lazy"></figure>
+<figure class={ctx === "big" ? "big" : undefined}><img {...photoAttrs(c.B, file, ctx)} alt={c.alt[kind]} loading="lazy"></figure>
