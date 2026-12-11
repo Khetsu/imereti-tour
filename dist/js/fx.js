@@ -443,10 +443,17 @@
                 io.observe(t);
             });
         }
+        // შემოწმება ხდება მოცლილ დროს (requestIdleCallback), გვერდის გახსნას რომ არ აყოვნებდეს
+        var pend = false;
+        function later() {
+            if (pend) return;
+            pend = true;
+            var go = function () { pend = false; scan(); };
+            if (window.requestIdleCallback) requestIdleCallback(go, { timeout: 2000 }); else setTimeout(go, 300);
+        }
         var r2 = window.render;
-        window.render = function () { r2.apply(this, arguments); scan(); };
-        scan();
-        addEventListener("load", function () { setTimeout(scan, 1500); });
-        setInterval(scan, 5000); // გვიან დამატებული ბლოკები (შეფასებები, რეკლამა)
+        window.render = function () { r2.apply(this, arguments); later(); };
+        if (document.readyState == "complete") later(); else addEventListener("load", later);
+        setInterval(later, 5000); // გვიან დამატებული ბლოკები (შეფასებები, რეკლამა)
     })();
 })();
