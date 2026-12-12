@@ -79,6 +79,7 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
       priceR && [`რა ღირს ბილეთი მოსკოვიდან ${kaLoc(c.n.ka)}?`, `${priceR} ერთ ადგილზე. დაჯავშნისას საკმარისია 25% წინასწარ.`],
       ["რამდენ ხანს გრძელდება მგზავრობა?", "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
       [`შემიძლია ამანათის გაგზავნა მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დიახ. ფასი ამანათზეა დამოკიდებული — მოგვწერეთ WhatsApp-ში, რას აგზავნით. ამანათს იღებთ ავტობუსის გაჩერებაზე."],
+      ["სჭირდება თუ არა დაზღვევა საქართველოში შესასვლელად?", "უცხო ქვეყნის მოქალაქეებს, მათ შორის რუსეთის მოქალაქეებს, 2026 წლის 1 იანვრიდან სამედიცინო დაზღვევა სჭირდებათ მთელი ვიზიტის ვადით (დაფარვა მინიმუმ 30 000 ლარი). საქართველოს მოქალაქეებს — არა."],
       ["როგორ დავჯავშნო?", "აირჩიეთ თარიღი და გაჩერება საიტზე და გაგზავნეთ ჯავშანი WhatsApp-ში, ან დაგვირეკეთ: +995 598 80 80 22."]],
     msg: `გამარჯობა! მინდა ადგილის დაჯავშნა: მოსკოვი → ${c.n.ka}.`, other: o => `მოსკოვი — ${o.n.ka}`, back: `უკან: ${c.n.ka} — მოსკოვი`
   }),
@@ -94,6 +95,7 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
       priceR && [`Сколько стоит билет из Москвы в ${c.n.ru}?`, `${priceR} за место. Для бронирования достаточно 25% предоплаты.`],
       ["Сколько ехать?", "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
       [`Можно отправить посылку из Москвы в ${c.n.ru}?`, "Да. Цена зависит от посылки — напишите нам в WhatsApp, что отправляете. Получатель забирает посылку на остановке автобуса."],
+      ["Нужна ли страховка для въезда в Грузию?", "Иностранным гражданам, в том числе гражданам России, с 1 января 2026 года нужна медицинская страховка на весь срок поездки (покрытие не менее 30 000 лари). Гражданам Грузии она не нужна."],
       ["Как забронировать?", "Выберите дату и остановку на сайте и отправьте заявку в WhatsApp или позвоните: +995 598 80 80 22."]],
     msg: `Здравствуйте! Хочу забронировать место: Москва → ${c.n.ru}.`, other: o => `Москва — ${o.n.ru}`, back: `Обратно: ${c.n.ru} — Москва`
   }),
@@ -109,6 +111,7 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
       priceR && [`How much is a ticket from Moscow to ${c.n.en}?`, `${priceR} per seat. Only 25% prepayment to book.`],
       ["How long is the trip?", "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
       [`Can I send a parcel from Moscow to ${c.n.en}?`, "Yes. The price depends on the parcel — tell us on WhatsApp what you are sending. The recipient collects it at the bus stop."],
+      ["Do I need insurance to enter Georgia?", "Since 1 January 2026, foreign citizens, including Russian citizens, need health insurance covering their whole stay (minimum cover 30,000 GEL). Georgian citizens don’t."],
       ["How do I book?", "Pick a date and stop on the website and send the request on WhatsApp, or call +995 598 80 80 22."]],
     msg: `Hello! I would like to book a seat: Moscow → ${c.n.en}.`, other: o => `Moscow — ${o.n.en}`, back: `Back: ${c.n.en} — Moscow`
   })
