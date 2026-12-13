@@ -1,6 +1,6 @@
 ---
 // დაჯავშნა: ბილეთის ფორმა → WhatsApp (ადგილებს ოფისი ანაწილებს). ფორმას js/script.js მართავს
-import { STOPSMAP } from "../../lib/site";
+import { STOPSMAP, TG_URL } from "../../lib/site";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
@@ -38,6 +38,7 @@ const { K } = c;
       </div>
       <p class="price" id="pr" hidden></p>
       <a class="btn coral full" id="wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+      <a class="btn tg full" id="tgs" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
       <p class="note" data-i="note">{K.note}</p>
     </form>
   </div>

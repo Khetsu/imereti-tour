@@ -4,6 +4,7 @@ import { text } from "./files";
 export const SITE = "https://www.imeretitour.com/";
 export const PHONE = "+995598808022";
 export const WA_URL = "https://wa.me/995598808022";
+export const TG_URL = "https://t.me/imeretitour_ge";
 export const TEL_URL = "tel:+995598808022";
 export const LANGS = ["ka", "ru", "en"] as const;
 export type Lang = (typeof LANGS)[number];

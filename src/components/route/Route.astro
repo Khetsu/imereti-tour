@@ -6,7 +6,7 @@ import StopMaps from "../StopMaps.astro";
 import Guides from "../Guides.astro";
 import Photo from "../Photo.astro";
 import { ROUTE } from "../../data/photos";
-import { WA_URL } from "../../lib/site";
+import { WA_URL, TG_URL } from "../../lib/site";
 import { STOPS } from "../../lib/i18n";
 import { CFG, days, price, priceR } from "../../lib/schedule";
 import { CITY, CITYR, RT, RTR, faqOf, type City } from "../../lib/routes";
@@ -38,7 +38,7 @@ const other: [string, string][] = [
         : <>{STOPS.map((s, i) => <li class={i === r.i ? "me" : undefined}><time>{CFG.stops[i] || s[0]}</time>{s[1][l]}</li>)}<li class="end"><b>{t.end}</b><small>{(K.rtl || "") + ": " + days("ru", l)}</small></li></>}
     </ol></div>
     <div class="box"><h2>{t.wH}</h2><ul class="rt-list">{t.li.map(x => <li>{x}</li>)}</ul>
-      <p class="ctas"><a class="btn coral mag" href={book}>{t.cta}</a><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener">WhatsApp</a><a class="btn ghost" href={LB + "schedule/"}>{t.sch}</a></p></div>
+      <p class="ctas"><a class="btn coral mag" href={book}>{t.cta}</a><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener">WhatsApp</a><a class="btn tg" href={TG_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener">Telegram</a><a class="btn ghost" href={LB + "schedule/"}>{t.sch}</a></p></div>
   </div>
   <div class="pgal rt-gal">{ROUTE.map(p => <Photo c={c} photo={p} ctx="pgal" alt={p[1] === "bus" ? t.kick + " " + t.h1 + " · " + K.brand : undefined} />)}</div>
   <RouteIntro c={c} />

@@ -1,6 +1,7 @@
 ---
 // ამანათები (parcels/): კალკულატორი და შეკვეთა WhatsApp-ში
 import PageHero from "../PageHero.astro";
+import { TG_URL } from "../../lib/site";
 import { PCITY, PLINK } from "../../lib/parcels";
 import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
@@ -34,6 +35,7 @@ const { K, link, l } = c;
         <label class="fld wide"><span data-i="ph">{K.ph}</span><input id="pph" type="tel" autocomplete="tel" inputmode="tel"></label>
       </div>
       <a class="btn coral full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+      <a class="btn tg full" id="ptg" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
     </form>
   </div>
   <h2 class="h2">{PLINK[l].h}</h2>

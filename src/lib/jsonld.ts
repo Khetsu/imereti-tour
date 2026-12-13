@@ -24,7 +24,7 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Imereti Tour", itemListElement: [
         { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: PR, priceCurrency: "GEL", url: SITE, image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
         { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: RUB, priceCurrency: "RUB", url: SITE + "ru/", image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
-        { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow", description: "Price depends on the parcel (size, weight, contents); agreed on WhatsApp", url: SITE + "parcels/" },
+        { "@type": "Offer", name: "Parcel delivery Georgia ⇄ Moscow", description: "Price depends on the parcel (size, weight, contents); agreed on WhatsApp or Telegram", url: SITE + "parcels/" },
         { "@type": "Offer", name: "Bus charter in Georgia and to Europe", url: SITE + "charter/" }] }
     },
     { "@type": "WebPage", "@id": urlOf(id, l) + "#page", url: urlOf(id, l), name: p.title, description: p.desc, isPartOf: { "@id": SITE + "#site" }, about: { "@id": SITE + "#org" }, inLanguage: l }

@@ -1,7 +1,7 @@
 ---
-// WhatsApp ღილაკი (ოფისის ნომერი)
-import { WA_URL } from "../lib/site";
+// საკონტაქტო ღილაკები: WhatsApp და პირადი Telegram. cls="chwa" → Telegram-ის ღილაკს ენიჭება "chtg"
+import { WA_URL, TG_URL } from "../lib/site";
 interface Props { cls?: string }
 const { cls } = Astro.props;
 ---
-<a class={"btn wa" + (cls ? " " + cls : "")} href={WA_URL} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a>
+<a class={"btn wa" + (cls ? " " + cls : "")} href={WA_URL} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a> <a class={"btn tg" + (cls ? " " + cls.replace(/wa$/, "tg") : "")} href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
