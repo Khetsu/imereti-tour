@@ -536,7 +536,9 @@ function lrHtml() {
     var when = g.getUTCDate() + " " + t.mo[g.getUTCMonth()] + ", " + hm(u + 4 * 36e5) + " " + t.tz + (L == "ru" ? " (" + hm(u + 3 * 36e5) + " " + t.msk + ")" : "");
     var esc = function (s) { return String(s).replace(/[&<>"]/g, function (c) { return { "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" }[c]; }); };
     var st = t.st[r.st] ? r.st : "limited";
-    return '<div class="lr lr-' + st + '"><h2>' + t.h + '</h2><p class="lr-st"><b>' + t.st[st] + "</b></p><blockquote>«" + esc(b.t) + '»</blockquote><p class="note">' + t.by + ", " + t.upd + ": " + when + '. <a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + t.src + ' →</a></p><p class="note">' + t.note + "</p></div>";
+    // შუქნიშანი: სამივე ფერი, მოქმედი განათებულია
+    const tl = [["open", "g"], ["limited", "y"], ["closed", "r"]].map(([k, c], i) => '<i class="' + c + (k == st ? " on" : "") + '">' + ({ ka: ["ღიაა", "შეზღუდვები", "დაკეტილია"], ru: ["Открыт", "Ограничения", "Закрыт"], en: ["Open", "Restrictions", "Closed"] })[L][i] + "</i>").join("");
+    return '<div class="lr lr-' + st + '"><div class="lr-tl">' + tl + '</div><h2>' + t.h + '</h2><p class="lr-st"><b>' + t.st[st] + "</b></p><blockquote>«" + esc(b.t) + '»</blockquote><p class="note">' + t.by + ", " + t.upd + ": " + when + '. <a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + t.src + ' →</a></p><p class="note">' + t.note + "</p></div>";
 }
 function lwDraw() {
     var boxes = document.querySelectorAll("[data-lw]");

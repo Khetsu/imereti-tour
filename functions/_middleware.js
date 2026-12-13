@@ -73,5 +73,7 @@ export function larsBlock(r, L, now = Date.now()) {
   const esc = s => String(s).replace(/[&<>"]/g, c => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;" })[c]);
   const link = /^https:\/\/rescue\.mia\.gov\.am\//.test(b.url || "") ? ' <a href="' + esc(b.url) + '" target="_blank" rel="noopener">' + t.src + " →</a>" : "";
   const st = t.st[r.st] ? r.st : "limited";
-  return '<div class="lr lr-' + st + '"><h2>' + t.h + '</h2><p class="lr-st"><b>' + t.st[st] + "</b></p><blockquote>«" + esc(b.t) + '»</blockquote><p class="note">' + t.by + ", " + t.upd + ": " + when + "." + link + '</p><p class="note">' + t.note + "</p></div>";
+  // შუქნიშანი: სამივე ფერი, მოქმედი განათებულია
+  const tl = [["open", "g"], ["limited", "y"], ["closed", "r"]].map(([k, c], i) => '<i class="' + c + (k == st ? " on" : "") + '">' + ({ ka: ["ღიაა", "შეზღუდვები", "დაკეტილია"], ru: ["Открыт", "Ограничения", "Закрыт"], en: ["Open", "Restrictions", "Closed"] })[L][i] + "</i>").join("");
+  return '<div class="lr lr-' + st + '"><div class="lr-tl">' + tl + '</div><h2>' + t.h + '</h2><p class="lr-st"><b>' + t.st[st] + "</b></p><blockquote>«" + esc(b.t) + '»</blockquote><p class="note">' + t.by + ", " + t.upd + ": " + when + "." + link + '</p><p class="note">' + t.note + "</p></div>";
 }
