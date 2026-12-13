@@ -47,7 +47,8 @@ h1,h2,h3{letter-spacing:-.01em}
 .btn.wa{background:var(--wa);color:#fff}
 .btn.full{width:100%}
 .ctas{display:flex;flex-wrap:wrap;gap:10px}
-.cta-row{margin:30px 0 0}
+.cta-row{margin:30px 0 0;display:flex;flex-wrap:wrap;gap:10px}
+.btn.full+.btn.full{margin-top:10px}
 
 /* 4. ზედა ზოლი */
 .nb{position:relative;z-index:60;display:flex;justify-content:center;align-items:center;gap:12px;padding:10px 44px 10px 16px;background:var(--coral);color:#fff;font-weight:700;font-size:14px;text-align:center}
@@ -261,11 +262,12 @@ h1,h2,h3{letter-spacing:-.01em}
 @media (min-width:960px){.ft{padding-bottom:28px}}
 .sticky{position:fixed;left:12px;right:12px;bottom:max(12px,env(safe-area-inset-bottom));z-index:40;display:flex;gap:8px;padding:8px;border-radius:18px;background:rgba(20,33,61,.94);-webkit-backdrop-filter:blur(10px);backdrop-filter:blur(10px);box-shadow:0 18px 40px -10px rgba(0,0,0,.55);transition:transform .4s var(--ease),opacity .4s}
 .sticky .coral{flex:1;padding:14px}
-.sticky .wa,.sticky .call{flex:none;width:52px;padding:0}
+.sticky .wa,.sticky .tg,.sticky .call{flex:none;width:48px;padding:0}
 .sticky .call{background:#fff;color:#14213D}
 .sticky .call svg{width:24px;height:24px}
 #pform{scroll-margin-top:120px}
-.sticky .wa svg{width:24px;height:24px}
+.sticky .wa svg,.sticky .tg svg{width:24px;height:24px}
+@media (max-width:359px){.sticky{left:8px;right:8px;gap:5px;padding:6px}.sticky .wa,.sticky .tg,.sticky .call{width:44px}.sticky .coral{min-width:0;padding:12px 4px;font-size:13px}}
 .sticky.off{transform:translateY(140%);opacity:0;pointer-events:none}
 @media (min-width:960px){.sticky{display:none}}
 
