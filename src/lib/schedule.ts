@@ -31,9 +31,11 @@ export const dnames = (a: number[], l: Lang) => a.slice().sort((a, b) => (a || 7
   .map(d => new Intl.DateTimeFormat(l, { weekday: "long", timeZone: "UTC" }).format(new Date(Date.UTC(2024, 0, 7 + d)))).join(", ");
 // შუაღამის (00:00) გასვლა საქართველოდან იწერება წინა დღით
 export const nightDays = (l: Lang) => dnames(CFG.days.ge.map(d => (d + 6) % 7), l);
+// მოსკოვიდან გასვლის დრო (CFG.ruTime) ემატება მოსკოვის დღეებს: "სამშაბათი, შაბათი 06:00-ზე"
+export const atRu = (l: Lang) => CFG.ruTime ? ({ ka: " " + CFG.ruTime + "-ზე", ru: " в " + CFG.ruTime, en: " at " + CFG.ruTime })[l] : "";
 export const days = (kind: "ge" | "ru", l: Lang, time?: string) => kind === "ge" && time === "00:00"
   ? nightDays(l) + { ka: " (ღამით)", ru: " (ночью)", en: " (at night)" }[l]
-  : dnames(CFG.days[kind], l);
+  : dnames(CFG.days[kind], l) + (kind === "ru" ? atRu(l) : "");
 export const geAll = (l: Lang) => ({
   ka: `${nightDays(l)} ღამის 00:00-ზე ბათუმიდან (თბილისიდან — ${dnames(CFG.days.ge, l)}, 06:00)`,
   ru: `из Батуми — ${nightDays(l)} ночью в 00:00 (из Тбилиси — ${dnames(CFG.days.ge, l)} в 06:00)`,

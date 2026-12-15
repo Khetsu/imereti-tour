@@ -2,7 +2,7 @@
 // გაჩერებები public/js/script.js-დან (S), დრო/დღეები/ფასი public/js/schedule-config.js-დან.
 import { STOPS } from "./i18n";
 import type { Lang } from "./site";
-import { CFG, RUB, price, priceR, PR, days, nextDates, dateList, wdays } from "./schedule";
+import { CFG, RUB, price, priceR, PR, days, nextDates, dateList, wdays, atRu } from "./schedule";
 
 export interface City { i: number; slug: string; n: Record<Lang, string>; time?: string; rev?: boolean; pc?: boolean } // pc: ამანათების გვერდი (parcels/…)
 export type Faq = [string, string];
@@ -141,9 +141,9 @@ export function nextHead(c: City, l: Lang): string {
   const n = c.n[l], t = CFG.stops[c.i], night = !c.rev && t === "00:00", tb = c.i === 4;
   const w = wdays(c.rev ? CFG.days.ru : night ? CFG.days.ge.map(d => (d + 6) % 7) : CFG.days.ge, l);
   if (c.rev) return ({
-    ka: (tb ? "მოსკოვი თბილისი ავტობუსი" : "ავტობუსი მოსკოვიდან " + kaLoc(n)) + " გადის " + w + ", მეტრო „ანინოდან“.",
-    ru: "Автобус Москва — " + n + ": отправление " + w + " от метро «Аннино».",
-    en: "Moscow to " + n + " bus: departures " + w + " from Annino metro."
+    ka: (tb ? "მოსკოვი თბილისი ავტობუსი" : "ავტობუსი მოსკოვიდან " + kaLoc(n)) + " გადის " + w + atRu("ka") + ", მეტრო „ანინოდან“.",
+    ru: "Автобус Москва — " + n + ": отправление " + w + atRu("ru") + " от метро «Аннино».",
+    en: "Moscow to " + n + " bus: departures " + w + atRu("en") + " from Annino metro."
   })[l];
   return ({
     ka: (tb ? "თბილისი მოსკოვი ავტობუსი" : "ავტობუსი " + kaAbl(n) + " მოსკოვამდე") + " გადის " + w + ", " + (night ? "ღამის " : "") + t + "-ზე" + (tb ? ", დავით აღმაშენებლის ხეივანი 29-დან (მარი მარკეტთან)" : "") + ".",
@@ -160,8 +160,8 @@ export const tbDesc = (c: City, l: Lang) => {
   if (!list.length) return "";
   const price = (c.rev ? CFG.price.ru : CFG.price.ge) + " " + CFG.cur + " (" + RUB + " ₽)";
   const w = wdays(c.rev ? CFG.days.ru : CFG.days.ge, l);
-  if (l === "ka") return (c.rev ? "მოსკოვი თბილისი" : "თბილისი მოსკოვი") + " ავტობუსი გადის " + w + (c.rev ? "" : ", " + CFG.stops[4] + "-ზე") + ". უახლოესი: " + dateList(list, l) + ". ბილეთი " + price + ", 30 კგ ბარგი უფასოა.";
-  return "Автобус " + (c.rev ? "Москва — Тбилиси" : "Тбилиси — Москва") + ": отправление " + w + (c.rev ? "" : " в " + CFG.stops[4]) + ". Ближайшие рейсы: " + dateList(list, l) + ". Билет " + price + ", 30 кг багажа бесплатно.";
+  if (l === "ka") return (c.rev ? "მოსკოვი თბილისი" : "თბილისი მოსკოვი") + " ავტობუსი გადის " + w + (c.rev ? atRu("ka") : ", " + CFG.stops[4] + "-ზე") + ". უახლოესი: " + dateList(list, l) + ". ბილეთი " + price + ", 30 კგ ბარგი უფასოა.";
+  return "Автобус " + (c.rev ? "Москва — Тбилиси" : "Тбилиси — Москва") + ": отправление " + w + (c.rev ? atRu("ru") : " в " + CFG.stops[4]) + ". Ближайшие рейсы: " + dateList(list, l) + ". Билет " + price + ", 30 кг багажа бесплатно.";
 };
 const IMQ: Record<Lang, Faq> = {"ka":["ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან ან იმერეთის სხვა ქალაქიდან როგორ ვიმგზავრო?","იმერეთიდან ყველაზე ახლოს ქუთაისის გაჩერებაა: Lukoil, ლადო ასათიანის 98. ზესტაფონიდან, სამტრედიიდან, წყალტუბოდან, ტყიბულიდან, ჭიათურიდან, თერჯოლიდან, ვანიდან, ბაღდათიდან და ხონიდან მგზავრები აქ სხდებიან და აქვე ჩამოდიან."],"ru":["Я из Зестафони, Самтредиа, Цхалтубо или другого города Имерети — где сесть?","Ближайшая остановка для всей Имерети — Кутаиси: Lukoil, ул. Ладо Асатиани, 98. Пассажиры из Зестафони, Самтредиа, Цхалтубо, Ткибули, Чиатуры, Терджолы, Вани, Багдати и Хони садятся и выходят здесь."],"en":["I live in Zestaponi, Samtredia, Tskaltubo or elsewhere in Imereti — where do I board?","The nearest stop for all of Imereti is Kutaisi: Lukoil, 98 Lado Asatiani St. Passengers from Zestaponi, Samtredia, Tskaltubo, Tkibuli, Chiatura, Terjola, Vani, Baghdati and Khoni board and get off here."]};
 // თბილისის გვერდი (ყველაზე ხშირად ეძებენ): საიდან გადის და სად ვიყიდო ბილეთი
