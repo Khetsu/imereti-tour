@@ -1,0 +1,15 @@
+---
+// „რატომ ჩვენ“: გამოცდილება, პროფესიონალი მძღოლები, რეგულარული რეისები, სწრაფი პასუხი (ტექსტი: public/js/script.js, გასაღებები wu*)
+import type { PageCtx } from "../../lib/page";
+interface Props { c: PageCtx }
+const { K } = Astro.props.c;
+const ITEMS = ["wu1", "wu2", "wu3", "wu4"];
+---
+<section class="band">
+  <div class="w">
+    <div class="head"><span class="kicker" data-i="wuk">{K.wuk}</span><h2 data-i="wuh">{K.wuh}</h2></div>
+    <div class="trust rv">
+      {ITEMS.map(k => <div><i aria-hidden="true"><svg viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7.5"/></svg></i><h3 data-i={k + "t"}>{K[k + "t"]}</h3><p data-i={k + "d"}>{K[k + "d"]}</p></div>)}
+    </div>
+  </div>
+</section>
