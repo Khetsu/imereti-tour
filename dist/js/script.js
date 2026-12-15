@@ -249,7 +249,7 @@ function dn(kind) {
         }).map(wname).join(", ");
     };
     if (kind != "ge" || S[0][0] != "00:00")
-        return names(SC.days[kind]);
+        return names(SC.days[kind]) + (kind == "ru" && SC.ruTime ? { ka: " " + SC.ruTime + "-ზე", ru: " в " + SC.ruTime, en: " at " + SC.ruTime }[L] : "");
     var n = names(SC.days.ge.map(function (d) { return (d + 6) % 7; })), m = names(SC.days.ge);
     return { ka: n + " ღამის 00:00 (ბათუმი); " + m + " 06:00 (თბილისი)", ru: n + " ночью в 00:00 (Батуми); " + m + " в 06:00 (Тбилиси)", en: n + " at night, 00:00 (Batumi); " + m + " 06:00 (Tbilisi)" }[L];
 }
@@ -346,7 +346,7 @@ function render() {
     $("route2").innerHTML = r;
     $("sg").innerHTML = g.map(geLi).join("");
     $("sm").innerHTML = m.map(function (t) {
-        return "<li>" + ft(t, 0) + "</li>";
+        return "<li>" + ft(t, 0) + (SC.ruTime ? ", " + SC.ruTime : "") + "</li>";
     }).join("");
     if ($("tgPr")) $("tgPr").textContent = SC.price.ge ? SC.price.ge + " " + SC.cur : "—";
     // ახალი წელი: მოსკოვიდან 31 დეკემბრამდე და უკან იანვარში
