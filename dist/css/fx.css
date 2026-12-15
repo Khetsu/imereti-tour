@@ -526,3 +526,11 @@ body[data-page="new-year"]::after{top:-240px;background:radial-gradient(circle a
 /* სტატიების ბმულები ღია ფონზე: მუქი მარჯნისფერი (წაკითხვადობა, --coral-t). მუქ ბლოკებში ფერი იგივე რჩება */
 .art p a,.art li a{color:var(--coral-t)}
 .m-night .art p a,.m-night .art li a,.phd .art p a{color:var(--coral)}
+
+/* 15. „რატომ ჩვენ“ (მთავარი გვერდი): გამოცდილება, მძღოლები, რეისები, პასუხი */
+.trust{display:grid;grid-template-columns:repeat(auto-fit,minmax(230px,1fr));gap:14px}
+.trust div{padding:22px;border-radius:22px;background:#fff;box-shadow:0 0 0 1px var(--line)}
+.trust i{display:grid;place-items:center;width:40px;height:40px;margin-bottom:14px;border-radius:12px;background:rgba(255,107,91,.14)}
+.trust svg{width:22px;height:22px;fill:none;stroke:var(--coral);stroke-width:2.6;stroke-linecap:round;stroke-linejoin:round}
+.trust h3{margin:0;font:800 19px/1.25 var(--display)}
+.trust p{margin:8px 0 0;color:var(--muted)}
