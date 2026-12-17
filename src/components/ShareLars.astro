@@ -1,0 +1,7 @@
+---
+// „გაუზიარე“: ლარსის გვერდების ბმულის გაზიარება მგზავრების ჩატებში (Telegram / WhatsApp / VK). href-ებს აყენებს js/script.js (render → .shl), utm: share/social/lars_share
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { K } = Astro.props.c;
+---
+<div class="box wl shbox" id="share"><h2 data-i="shH">{K.shH}</h2><p data-i="shP">{K.shP}</p><a class="btn tg shl" data-sh="tg" href="https://t.me/share/url" target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span>Telegram</span></a> <a class="btn wa shl" data-sh="wa" href="https://wa.me/" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span>WhatsApp</span></a> <a class="btn ghost shl" data-sh="vk" href="https://vk.com/share.php" target="_blank" rel="noopener"><span>VK</span></a></div>
