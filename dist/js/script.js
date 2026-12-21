@@ -1024,6 +1024,15 @@ try {
     UTM = sessionStorage.getItem("utm") || "";
 }
 catch (e) { }
+// პირველი გარე საიტი (მხოლოდ დომენი), საიდანაც ეს ვიზიტი დაიწყო. თუ UTM არ არის, ცხრილის Page სვეტში ესე იწერება: ბილეთის და ამანათის ჩანაწერებშიც ჩანს საიდან მოვიდა.
+var RF = "";
+try {
+    var rfh = document.referrer ? new URL(document.referrer).hostname.replace(/^www\./, "") : "";
+    if (rfh && rfh.indexOf("imeretitour.com") < 0 && !sessionStorage.getItem("rf"))
+        sessionStorage.setItem("rf", rfh.replace(/[^\w.\-]/g, "").slice(0, 40));
+    RF = sessionStorage.getItem("rf") || "";
+}
+catch (e) { }
 function sheetLog(d) {
     if (!SC.sheet)
         return;
@@ -1031,7 +1040,8 @@ function sheetLog(d) {
     if (UTM)
         d.src = (d.src ? d.src + " " : "") + "[" + UTM + "]";
     d.lang = L;
-    d.page = location.pathname;
+    var from1 = UTM || (RF ? "ref:" + RF : "");
+    d.page = location.pathname + (from1 ? " [" + from1 + "]" : "");
     var body = JSON.stringify(d);
     try {
         if (!(navigator.sendBeacon && navigator.sendBeacon(SC.sheet, new Blob([body], { type: "text/plain" }))))
