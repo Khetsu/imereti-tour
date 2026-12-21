@@ -1,0 +1,17 @@
+---
+// ბლოკი ლარსის გვერდებზე: ვინც ზემო ლარსს ეძებს, ერთ დაწკაპუნებით მოხვდეს მარშრუტის გვერდებზე (ავტობუსი მოსკოვი ⇄ საქართველო)
+import { CITY, CITYR, RT, RTR } from "../lib/routes";
+import type { PageCtx } from "../lib/page";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { K, l, LB } = c;
+const ORDER = [4, 3, 0, 1, 2]; // თბილისი, ქუთაისი, ბათუმი, ქობულეთი, ფოთი: ყველაზე მოთხოვნადი პირველად
+const fromMoscow = ORDER.map(i => CITYR[i]), toMoscow = ORDER.map(i => CITY[i]);
+const rows = [
+  { lab: K.lbF, key: "lbF", list: fromMoscow.map(o => [LB + "bus/" + o.slug + "/", RTR[l](o).h1]) },
+  { lab: K.lbT, key: "lbT", list: toMoscow.map(o => [LB + "bus/" + o.slug + "/", RT[l](o).h1]) }
+];
+if (l === "ka") rows.reverse();
+---
+<h2 data-i="lbH">{K.lbH}</h2><p data-i="lbP">{K.lbP}</p>
+{rows.map(r => <><p class="note" data-i={r.key}>{r.lab}</p><div class="rt-other">{r.list.map(([h, t]) => <a href={h}>{t}</a>)}</div></>)}

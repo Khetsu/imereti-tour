@@ -177,4 +177,13 @@ const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stop
     ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."],
     ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus; the price depends on the parcel. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp or Telegram first."]]
 }; return q[lg]; };
-export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : []);
+// მოსკოვი → თბილისი (Google-ში: „მოსკოვი თბილისი ავტობუსი“, „москва тбилиси автобус“): საიდან გადის და სად ვიყიდო ბილეთი
+const TBQR = (lg: Lang): Faq[] => { const w = (l: Lang) => days("ru", l) + atRu(l); const q: Record<Lang, Faq[]> = {
+  ka: [["საიდან გადის ავტობუსი მოსკოვიდან თბილისში?", `მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გასვლა: ${w("ka")}.`], ["სად ვიყიდო ავტობუსის ბილეთი მოსკოვი — თბილისი?", "ონლაინ, ამ საიტზე: აირჩიეთ თარიღი და გამოგვიგზავნეთ ჯავშანი WhatsApp-ში (+995 598 80 80 22) ან Telegram-ში (@imeretitour_ge). რეგისტრაცია არ სჭირდება, საკმარისია 25% წინასწარ."],
+    ["მინივენით (მარშუტკით) მიდიხართ მოსკოვიდან თბილისში?", "არა, დიდი ტურისტული ავტობუსით: კონდიციონერი, Wi-Fi, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."]],
+  ru: [["Откуда отправляется автобус из Москвы в Тбилиси?", `У метро «Аннино» (МКАД 33 км, владение 6, стр. 5). Отправление: ${w("ru")}.`], ["Где купить билет на автобус Москва — Тбилиси?", "Онлайн на этом сайте: выберите дату и отправьте заявку в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge). Регистрация не нужна, достаточно предоплаты 25%."],
+    ["Это маршрутка (микроавтобус) или большой автобус?", "Большой туристический автобус: кондиционер, Wi-Fi, USB-зарядка, 30 кг багажа на человека бесплатно. Настоящие фото — на странице «Автобусы»."]],
+  en: [["Where does the Moscow — Tbilisi bus leave from?", `Annino metro (MKAD 33 km, building 6, structure 5). Departures: ${w("en")}.`], ["Where can I buy a Moscow — Tbilisi bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22) or Telegram (@imeretitour_ge). No sign-up, only 25% prepayment."],
+    ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."]]
+}; return q[lg]; };
+export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : [], c.i === 4 && c.rev ? TBQR(l) : []);
