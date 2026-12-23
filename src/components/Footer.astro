@@ -8,6 +8,14 @@ const { c } = Astro.props;
 const { K, B, LB, l, pth, link } = c;
 // სტატიები და სასარგებლო გვერდები ძირის მენიუში
 const ARTICLES = [["travel-guide", "tgN"], ["new-year", "nyN"], ["charter", "cpH"], ["lars", "laN"], ["how-to-get", "hgN"], ["lars-status", "lsN"], ["imereti", "imN"], ["parcel-guide", "pgN"]];
+// „ხშირად ეძებენ“: ბმულები ნამდვილ საძიებო ფრაზებზე (Google/Yandex მოთხოვნები); b = მარშრუტის გვერდი, p = სხვა გვერდი, a = ამანათის ქალაქი
+const POP_H: Record<string, string> = { ka: "ხშირად ეძებენ:", ru: "Часто ищут:", en: "Popular searches:" };
+const POP: Record<string, [string, string, string][]> = {
+  ka: [["ავტობუსი თბილისი მოსკოვი", "b", "tbilisi-moscow"], ["ქუთაისი მოსკოვი ავტობუსი", "b", "kutaisi-moscow"], ["ბათუმი მოსკოვი ავტობუსი", "b", "batumi-moscow"], ["ქობულეთი მოსკოვი ავტობუსი", "b", "kobuleti-moscow"], ["ფოთი მოსკოვი ავტობუსი", "b", "poti-moscow"], ["მოსკოვი თბილისი ავტობუსი", "b", "moscow-tbilisi"], ["ავტობუსის ბილეთები თბილისი მოსკოვი", "p", "schedule"], ["ავტობუსების განრიგი", "p", "schedule"], ["რამდენ ხანს მივდივართ მოსკოვამდე ავტობუსით", "p", "travel-guide"], ["ამანათი თბილისი მოსკოვი", "a", "tbilisi"], ["ზემო ლარსი დღეს", "p", "lars-status"], ["რა არის ზემო ლარსი", "p", "lars"], ["ახალი ავტობუსები", "p", "buses"]],
+  ru: [["Автобус Москва — Тбилиси", "b", "moscow-tbilisi"], ["Автобус Москва — Кутаиси", "b", "moscow-kutaisi"], ["Автобус Москва — Батуми", "b", "moscow-batumi"], ["Автобус Москва — Кобулети", "b", "moscow-kobuleti"], ["Автобус Москва — Поти", "b", "moscow-poti"], ["Автобус Тбилиси — Москва", "b", "tbilisi-moscow"], ["Автобус Батуми — Москва", "b", "batumi-moscow"], ["Билеты на автобус в Грузию", "p", "schedule"], ["Расписание автобусов Москва — Грузия", "p", "schedule"], ["Сколько ехать до Грузии на автобусе", "p", "travel-guide"], ["Как добраться из Москвы в Грузию", "p", "how-to-get"], ["Отправить вещи и посылки в Грузию", "a", "tbilisi"], ["Верхний Ларс сегодня: открыт или закрыт", "p", "lars-status"], ["Что такое Верхний Ларс", "p", "lars"], ["Автобус на Новый год в Грузию", "p", "new-year"]],
+  en: [["Tbilisi — Moscow bus", "b", "tbilisi-moscow"], ["Kutaisi — Moscow bus", "b", "kutaisi-moscow"], ["Batumi — Moscow bus", "b", "batumi-moscow"], ["Moscow — Tbilisi bus", "b", "moscow-tbilisi"], ["Moscow — Batumi bus", "b", "moscow-batumi"], ["Georgia — Moscow bus tickets", "p", "schedule"], ["Georgia — Moscow bus schedule", "p", "schedule"], ["How long is the bus from Georgia to Moscow", "p", "travel-guide"], ["Send a parcel from Georgia to Moscow", "a", "tbilisi"], ["Upper Lars open or closed today", "p", "lars-status"], ["What is Upper Lars", "p", "lars"]]
+};
+const pop = (POP[l] || POP.en).map(([t, k, v]) => [t, k === "b" ? LB + "bus/" + v + "/" : k === "a" ? LB + "parcels/" + v + "/" : link(v)]);
 ---
 <footer class="ft">
   <div class="w ft-in">
@@ -15,5 +23,6 @@ const ARTICLES = [["travel-guide", "tgN"], ["new-year", "nyN"], ["charter", "cpH
     <p>© 2026 Imereti Tour · <a href={WA_URL} target="_blank" rel="noopener">+995 598 80 80 22</a> · <a href="https://t.me/imeretitour" target="_blank" rel="noopener">Telegram</a> · <a href="https://www.facebook.com/profile.php?id=61596622898121" target="_blank" rel="noopener">Facebook</a> · <a href="https://www.facebook.com/groups/1194301199608997" target="_blank" rel="noopener">{l === "ka" ? "ჯგუფი „ქართველები რუსეთში“" : l === "ru" ? "Группа «Грузины в России»" : "Georgians in Russia group"}</a> · <a href="https://vk.com/imeretitour" target="_blank" rel="noopener">VK</a> · <a href="https://ok.ru/group/70000060538721" target="_blank" rel="noopener">OK</a> · <a href="#" id="ckset">ქუქები</a></p>
   </div>
   <nav class="w ft-routes" aria-label="Routes">{CITY.map(r => <a href={LB + "bus/" + r.slug + "/"}>{RT[l](r).h1}</a>)}{CITYR.map(r => <a href={LB + "bus/" + r.slug + "/"}>{RTR[l](r).h1}</a>)}{ARTICLES.map(([h, k]) => <a href={link(h)}>{K[k]}</a>)}<a href={STOPSMAP} target="_blank" rel="noopener">{K.smN}</a></nav>
+  <nav class="w ft-routes ft-pop" aria-label={POP_H[l]}><span>{POP_H[l]}</span>{pop.map(([t, h]) => <a href={h}>{t}</a>)}</nav>
   <nav class="w ft-lang" aria-label="Language">{LANGS.map(x => <a href={B + lp(x) + pth || "./"} hreflang={x} lang={x} aria-current={x === l ? "true" : undefined}>{LANG_NAME[x]}</a>)}</nav>
 </footer>
