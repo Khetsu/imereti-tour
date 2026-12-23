@@ -284,6 +284,9 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
 .ft-routes{display:flex;flex-wrap:wrap;gap:6px 16px;margin-top:22px;padding-top:16px;border-top:1px solid rgba(246,241,231,.1)}
 .ft-routes a{font-size:13px;font-weight:700;color:rgba(246,241,231,.75)}
 .ft-routes a:hover{color:#fff}
+.ft-pop{margin-top:6px;padding-top:12px}
+.ft-pop span{font-size:13px;font-weight:800;color:rgba(246,241,231,.5)}
+.ft-pop a{font-weight:600;color:rgba(246,241,231,.6)}
 
 /* 15. შეფასებები: ვარსკვლავები, საშუალო ქულა, შეფასების ფორმა */
 .rstars{display:block;margin-bottom:8px;color:#F5A623;letter-spacing:2px;font-size:18px;line-height:1}
