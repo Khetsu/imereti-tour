@@ -27,7 +27,8 @@ export const RT: Record<Lang, (c: City) => RouteText> = {
     faq: [[`როდის გადის ავტობუსი ${kaAbl(c.n.ka)} მოსკოვში?`, `${days("ge", "ka", c.time)}, ${c.time}-ზე (საქართველოს დროით). ზუსტი თარიღები იხილეთ განრიგში.`],
       price && [`რა ღირს ბილეთი ${kaAbl(c.n.ka)} მოსკოვამდე?`, `${price} ერთ ადგილზე. დაჯავშნისას საკმარისია 25% წინასწარ.`],
       [`არის რეისი უკან, მოსკოვიდან ${kaLoc(c.n.ka)}?`, `დიახ. მოსკოვიდან გასვლა: ${days("ru", "ka")}.`],
-      ["რამდენ ხანს გრძელდება მგზავრობა?", "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
+      [`რამდენ ხანს გრძელდება მგზავრობა ავტობუსით ${kaAbl(c.n.ka)} მოსკოვამდე?`, "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
+      c.i === 4 ? "" : [`შეიძლება ამანათის ან ნივთების გაგზავნა ${kaAbl(c.n.ka)} მოსკოვში?`, "დიახ, იმავე ავტობუსით; ფასი ამანათზეა დამოკიდებული. ამანათს გადმოგვცემთ გაჩერებაზე, ავტობუსის გასვლისას, ადრესატი კი მოსკოვში, მეტრო „ანინოსთან“ იღებს. წინასწარ მოგვწერეთ WhatsApp-ში ან Telegram-ში."],
       ["რა საბუთები მჭირდება რუსეთში შესასვლელად?", "საქართველოს მოქალაქეს ვიზა არ სჭირდება: საჭიროა მოქმედი პასპორტი და «Госуслуги RuID» აპლიკაციაში შესვლამდე მინიმუმ 72 საათით ადრე შევსებული განაცხადი (6 წლიდან)."],
       ["როგორ დავჯავშნო?", "აირჩიეთ თარიღი და გაჩერება საიტზე და გაგზავნეთ ჯავშანი WhatsApp-ში ან Telegram-ში, ან დაგვირეკეთ: +995 598 80 80 22."]],
     msg: `გამარჯობა! მინდა ადგილის დაჯავშნა: ${c.n.ka} → მოსკოვი.`, other: o => `${o.n.ka} — მოსკოვი`
@@ -43,7 +44,8 @@ export const RT: Record<Lang, (c: City) => RouteText> = {
     faq: [[`Когда отправляется автобус из ${c.n.ru} в Москву?`, `${days("ge", "ru", c.time)}, в ${c.time} (по грузинскому времени). Точные даты смотрите в расписании.`],
       price && [`Сколько стоит билет из ${c.n.ru} до Москвы?`, `${price} за место. Для бронирования достаточно 25% предоплаты.`],
       [`Есть ли обратный рейс из Москвы в ${c.n.ru}?`, `Да. Отправление из Москвы: ${days("ru", "ru")}.`],
-      ["Сколько ехать до Москвы?", "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
+      [`Сколько ехать на автобусе из ${c.n.ru} в Москву?`, "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
+      c.i === 4 ? "" : [`Можно ли отправить посылку или вещи из ${c.n.ru} в Москву?`, "Да, этим же автобусом; цена зависит от посылки. Посылку сдают на остановке к отправлению автобуса, получатель забирает её в Москве у метро «Аннино». Напишите заранее в WhatsApp или Telegram."],
       ["Какие документы нужны для въезда в Россию?", "Гражданам Грузии виза не нужна: нужны действующий паспорт и заявление в приложении «Госуслуги RuID», поданное не позднее чем за 72 часа до въезда (с 6 лет)."],
       ["Как забронировать?", "Выберите дату и остановку на сайте и отправьте заявку в WhatsApp или Telegram, или позвоните: +995 598 80 80 22."]],
     msg: `Здравствуйте! Хочу забронировать место: ${c.n.ru} → Москва.`, other: o => `${o.n.ru} — Москва`
@@ -59,7 +61,8 @@ export const RT: Record<Lang, (c: City) => RouteText> = {
     faq: [[`When does the bus from ${c.n.en} to Moscow leave?`, `${days("ge", "en", c.time)} at ${c.time} (Georgia time). See the schedule for exact dates.`],
       price && [`How much is a ticket from ${c.n.en} to Moscow?`, `${price} per seat. Only 25% prepayment to book.`],
       [`Is there a return trip from Moscow to ${c.n.en}?`, `Yes. Departures from Moscow: ${days("ru", "en")}.`],
-      ["How long is the trip to Moscow?", "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
+      [`How long is the bus trip from ${c.n.en} to Moscow?`, "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
+      c.i === 4 ? "" : [`Can I send a parcel or belongings from ${c.n.en} to Moscow?`, "Yes, on the same bus; the price depends on the parcel. Hand it over at the stop when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp or Telegram first."],
       ["What documents do I need to enter Russia?", "Georgian citizens need no visa: a valid passport and a “Gosuslugi RuID” application filed at least 72 hours before entry (age 6 and over)."],
       ["How do I book?", "Pick a date and stop on the website and send the request on WhatsApp or Telegram, or call +995 598 80 80 22."]],
     msg: `Hello! I would like to book a seat: ${c.n.en} → Moscow.`, other: o => `${o.n.en} — Moscow`
@@ -77,8 +80,8 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     cta: "დაჯავშნა", sch: "სრული განრიგი", qH: "ხშირი კითხვები", oH: "სხვა მიმართულებები",
     faq: [[`როდის გადის ავტობუსი მოსკოვიდან ${kaLoc(c.n.ka)}?`, `${days("ru", "ka")}. გასვლა მეტრო „ანინოსთან“ (МКАД 33 км). ზუსტი თარიღები იხილეთ განრიგში.`],
       priceR && [`რა ღირს ბილეთი მოსკოვიდან ${kaLoc(c.n.ka)}?`, `${priceR} ერთ ადგილზე. დაჯავშნისას საკმარისია 25% წინასწარ.`],
-      ["რამდენ ხანს გრძელდება მგზავრობა?", "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
-      [`შემიძლია ამანათის გაგზავნა მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დიახ. ფასი ამანათზეა დამოკიდებული — მოგვწერეთ WhatsApp-ში ან Telegram-ში, რას აგზავნით. ამანათს იღებთ ავტობუსის გაჩერებაზე."],
+      [`რამდენ ხანს გრძელდება მგზავრობა ავტობუსით მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დაახლოებით დღე-ნახევარი — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე. 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ."],
+      [`შემიძლია ამანათის ან ნივთების გაგზავნა მოსკოვიდან ${kaLoc(c.n.ka)}?`, "დიახ. ფასი ამანათზეა დამოკიდებული — მოგვწერეთ WhatsApp-ში ან Telegram-ში, რას აგზავნით. ამანათს იღებთ ავტობუსის გაჩერებაზე."],
       ["სჭირდება თუ არა დაზღვევა საქართველოში შესასვლელად?", "უცხო ქვეყნის მოქალაქეებს, მათ შორის რუსეთის მოქალაქეებს, 2026 წლის 1 იანვრიდან სამედიცინო დაზღვევა სჭირდებათ მთელი ვიზიტის ვადით (დაფარვა მინიმუმ 30 000 ლარი). საქართველოს მოქალაქეებს — არა."],
       ["როგორ დავჯავშნო?", "აირჩიეთ თარიღი და გაჩერება საიტზე და გაგზავნეთ ჯავშანი WhatsApp-ში ან Telegram-ში, ან დაგვირეკეთ: +995 598 80 80 22."]],
     msg: `გამარჯობა! მინდა ადგილის დაჯავშნა: მოსკოვი → ${c.n.ka}.`, other: o => `მოსკოვი — ${o.n.ka}`, back: `უკან: ${c.n.ka} — მოსკოვი`
@@ -93,8 +96,8 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     cta: "Забронировать", sch: "Всё расписание", qH: "Частые вопросы", oH: "Другие направления",
     faq: [[`Когда отправляется автобус из Москвы в ${c.n.ru}?`, `${days("ru", "ru")}. Посадка у метро «Аннино» (МКАД 33 км). Точные даты смотрите в расписании.`],
       priceR && [`Сколько стоит билет из Москвы в ${c.n.ru}?`, `${priceR} за место. Для бронирования достаточно 25% предоплаты.`],
-      ["Сколько ехать?", "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
-      [`Можно отправить посылку из Москвы в ${c.n.ru}?`, "Да. Цена зависит от посылки — напишите нам в WhatsApp или Telegram, что отправляете. Получатель забирает посылку на остановке автобуса."],
+      [`Сколько ехать на автобусе из Москвы в ${c.n.ru}?`, "Около полутора суток — зависит от очереди на Верхнем Ларсе и погоды. 30 кг багажа — бесплатно, сверх нормы — 10 лари/кг."],
+      [`Можно ли отправить посылку или вещи из Москвы в ${c.n.ru}?`, "Да. Цена зависит от посылки — напишите нам в WhatsApp или Telegram, что отправляете. Получатель забирает посылку на остановке автобуса."],
       ["Нужна ли страховка для въезда в Грузию?", "Иностранным гражданам, в том числе гражданам России, с 1 января 2026 года нужна медицинская страховка на весь срок поездки (покрытие не менее 30 000 лари). Гражданам Грузии она не нужна."],
       ["Как забронировать?", "Выберите дату и остановку на сайте и отправьте заявку в WhatsApp или Telegram, или позвоните: +995 598 80 80 22."]],
     msg: `Здравствуйте! Хочу забронировать место: Москва → ${c.n.ru}.`, other: o => `Москва — ${o.n.ru}`, back: `Обратно: ${c.n.ru} — Москва`
@@ -109,8 +112,8 @@ export const RTR: Record<Lang, (c: City) => RouteText> = {
     cta: "Book a seat", sch: "Full schedule", qH: "FAQ", oH: "Other routes",
     faq: [[`When does the bus from Moscow to ${c.n.en} leave?`, `${days("ru", "en")}, from Annino metro (MKAD 33 km). See the schedule for exact dates.`],
       priceR && [`How much is a ticket from Moscow to ${c.n.en}?`, `${priceR} per seat. Only 25% prepayment to book.`],
-      ["How long is the trip?", "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
-      [`Can I send a parcel from Moscow to ${c.n.en}?`, "Yes. The price depends on the parcel — tell us on WhatsApp or Telegram what you are sending. The recipient collects it at the bus stop."],
+      [`How long is the bus trip from Moscow to ${c.n.en}?`, "About a day and a half — depends on the queue at Upper Lars and the weather. 30 kg of luggage free, extra — 10 GEL/kg."],
+      [`Can I send a parcel or belongings from Moscow to ${c.n.en}?`, "Yes. The price depends on the parcel — tell us on WhatsApp or Telegram what you are sending. The recipient collects it at the bus stop."],
       ["Do I need insurance to enter Georgia?", "Since 1 January 2026, foreign citizens, including Russian citizens, need health insurance covering their whole stay (minimum cover 30,000 GEL). Georgian citizens don’t."],
       ["How do I book?", "Pick a date and stop on the website and send the request on WhatsApp or Telegram, or call +995 598 80 80 22."]],
     msg: `Hello! I would like to book a seat: Moscow → ${c.n.en}.`, other: o => `Moscow — ${o.n.en}`, back: `Back: ${c.n.en} — Moscow`

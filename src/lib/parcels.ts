@@ -41,6 +41,8 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
         [`სად ჩავაბარო ამანათი ${kaLoc(n)}?`, (A ? A : `${kaGen(n)} გაჩერებაზე`) + `, ავტობუსის გასვლისას: ${dG}, ${t}-ზე. ` + (A ? "წინასწარ მოგვწერეთ WhatsApp-ში (+995 598 80 80 22) ან Telegram-ში (@imeretitour_ge)." : "ზუსტ ადგილს WhatsApp-ში ან Telegram-ში დაგიზუსტებთ: +995 598 80 80 22.")],
         ["სად ჩავაბარო ამანათი მოსკოვში?", `${K.mwA}, ავტობუსის გასვლისას: ${dR}. წინასწარ მოგვწერეთ WhatsApp-ში (+995 598 80 80 22) ან Telegram-ში (@imeretitour_ge).`],
         ["რამდენ ხანში მიდის ამანათი?", "ამანათი უახლოესი რეისით მიდის. გზაში დაახლოებით დღე-ნახევარია — დამოკიდებულია ზემო ლარსზე რიგსა და ამინდზე."],
+        [`როგორ გავაგზავნო ნივთები რუსეთიდან საქართველოში და საქართველოდან რუსეთში?`, `ნივთებს, ისევე როგორც ამანათს, ჩვენი ავტობუსი ატარებს ორივე მიმართულებით: შეფუთეთ და ჩაგვაბარეთ გაჩერებაზე ავტობუსის გასვლისას, ადრესატი იღებს დანიშნულების ადგილას. ფასს ამანათის მიხედვით წინასწარ შეგითანხმებთ WhatsApp-ში ან Telegram-ში (@imeretitour_ge).`],
+        ["მიგაქვთ ამანათი სახლამდე (კურიერით)?", "არა, ეს კურიერული მიტანა არ არის: ამანათი ავტობუსით მიდის გაჩერებიდან გაჩერებამდე და ადრესატი თავად იღებს ავტობუსის გაჩერებაზე."],
         [K.pkq5, K.pka5]],
       oH: "ამანათები სხვა ქალაქებში", other: o => `მოსკოვი ⇄ ${o.n.ka}`, busH: "ავტობუსი"
     };
@@ -63,6 +65,8 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
         [`Где сдать посылку в ${n}?`, (A ? cap(A) : `На остановке нашего автобуса в ${n}`) + `, к отправлению автобуса: ${dG}, в ${t}. ` + (A ? "Заранее напишите нам в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge)." : "Точное место подскажем в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge).")],
         ["Где сдать посылку в Москве?", `${cap(K.mwA)}, к отправлению автобуса: ${dR}. Заранее напишите нам в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge).`],
         ["Сколько идёт посылка?", "Посылка едет ближайшим рейсом, в пути около полутора суток — зависит от очереди на Верхнем Ларсе и погоды."],
+        ["Как отправить вещи в Грузию из России (и из Грузии в Россию)?", "Вещи, как и посылку, везёт наш автобус в обе стороны: упакуйте и сдайте на остановке к отправлению автобуса, получатель заберёт в пункте назначения. Цену согласуем заранее в WhatsApp или Telegram (@imeretitour_ge) — она зависит от посылки."],
+        ["Это доставка до двери, курьером?", "Нет, это не курьерская доставка: посылка едет автобусом от остановки до остановки, а получатель сам забирает её на остановке автобуса."],
         [K.pkq5, K.pka5]],
       oH: "Посылки в другие города", other: o => `Москва ⇄ ${o.n.ru}`, busH: "Автобус"
     };
@@ -85,6 +89,8 @@ export const PT: Record<Lang, (c: City) => ParcelText> = {
         [`Where do I hand over a parcel in ${n}?`, (A ? cap(A) : `At our bus stop in ${n}`) + `, when the bus departs: ${dG}, at ${t}. ` + (A ? "Message us on WhatsApp or Telegram first: +995 598 80 80 22." : "We confirm the exact place on WhatsApp (+995 598 80 80 22) or Telegram (@imeretitour_ge).")],
         ["Where do I hand over a parcel in Moscow?", `${cap(K.mwA)}, when the bus departs: ${dR}. Message us on WhatsApp or Telegram first: +995 598 80 80 22.`],
         ["How long does a parcel take?", "It goes on the next trip and takes about a day and a half — depending on the queue at Upper Lars and the weather."],
+        ["How do I send belongings from Russia to Georgia (or from Georgia to Russia)?", "Our bus carries belongings, like parcels, both ways: pack them and hand them over at the stop when the bus leaves; the recipient collects them at the destination. We agree the price in advance on WhatsApp or Telegram (@imeretitour_ge) — it depends on the parcel."],
+        ["Is it door-to-door courier delivery?", "No: the parcel travels by bus from stop to stop and the recipient collects it at the bus stop."],
         [K.pkq5, K.pka5]],
       oH: "Parcels to other cities", other: o => `Moscow ⇄ ${o.n.en}`, busH: "Bus"
     };
