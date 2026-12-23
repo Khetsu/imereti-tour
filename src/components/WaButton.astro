@@ -1,7 +1,12 @@
 ---
-// საკონტაქტო ღილაკები: WhatsApp და პირადი Telegram. cls="chwa" → Telegram-ის ღილაკს ენიჭება "chtg"
-import { WA_URL, TG_URL } from "../lib/site";
-interface Props { cls?: string }
-const { cls } = Astro.props;
+// საკონტაქტო ღილაკები: WhatsApp და პირადი Telegram (რუსულ გვერდებზე ჯერ Telegram).
+// cls="chwa" → Telegram-ის ღილაკს ენიჭება "chtg". text = მზა ტექსტი; icon={false} = ხატულის გარეშე
+import { WA_URL, TG_URL, tgFirst } from "../lib/site";
+interface Props { cls?: string; text?: string; icon?: boolean }
+const { cls, text, icon = true } = Astro.props;
+const q = text ? "?text=" + encodeURIComponent(text) : "";
+const wa = { c: "btn wa" + (cls ? " " + cls : ""), h: WA_URL + q, i: "#i-wa", t: "WhatsApp" };
+const tg = { c: "btn tg" + (cls ? " " + cls.replace(/wa$/, "tg") : ""), h: TG_URL + q, i: "#i-tg", t: "Telegram" };
+const [a, b] = tgFirst(Astro.url) ? [tg, wa] : [wa, tg];
 ---
-<a class={"btn wa" + (cls ? " " + cls : "")} href={WA_URL} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a> <a class={"btn tg" + (cls ? " " + cls.replace(/wa$/, "tg") : "")} href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a>
+<a class={a.c} href={a.h} target="_blank" rel="noopener">{icon && <svg><use href={a.i}/></svg>}{a.t}</a> <a class={b.c} href={b.h} target="_blank" rel="noopener">{icon && <svg><use href={b.i}/></svg>}{b.t}</a>

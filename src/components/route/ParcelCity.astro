@@ -5,7 +5,8 @@ import StopMaps from "../StopMaps.astro";
 import Guides from "../Guides.astro";
 import Photo from "../Photo.astro";
 import { ROUTE } from "../../data/photos";
-import { WA_URL, TG_URL, TEL_URL } from "../../lib/site";
+import WaButton from "../WaButton.astro";
+import { TEL_URL } from "../../lib/site";
 import { CITY, CITYR, RT, RTR, type City } from "../../lib/routes";
 import { PT, PCITY } from "../../lib/parcels";
 import type { PageCtx } from "../../lib/page";
@@ -24,7 +25,7 @@ const bus: [string, string][] = [[LB + "bus/" + fwd.slug + "/", t.busH + " " + R
   <div class="rt-facts">{t.facts.map(([k, v]) => <div><small>{k}</small><b>{v}</b></div>)}</div>
   <div class="two">{t.dirs.map(d => <div class="box"><h2>{d.h}</h2><ul class="rt-list">{d.li.map(x => <li>{x}</li>)}</ul></div>)}</div>
   <div class="box rbox" id="pcta"><h2>{t.howH}</h2><ol class="steps"><li>{K.s1}</li><li>{K.s2}</li><li>{K.s3}</li></ol>
-    <p class="ctas mt"><a class="btn wa" href={WA_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg>WhatsApp</a><a class="btn tg" href={TG_URL + "?text=" + encodeURIComponent(t.msg)} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg>Telegram</a><a class="btn coral" href={LB + "parcels/"}>{t.calc}</a><a class="btn ghost" href={TEL_URL}>+995 598 80 80 22</a></p></div>
+    <p class="ctas mt"><WaButton text={t.msg} /><a class="btn coral" href={LB + "parcels/"}>{t.calc}</a><a class="btn ghost" href={TEL_URL}>+995 598 80 80 22</a></p></div>
   <div class="pgal rt-gal">{ROUTE.map(p => <Photo c={c} photo={p} ctx="pgal" />)}</div>
   <article class="prose art"><h2>{t.rulesH}</h2><p>{K.pka5}</p><ul><li>{K.pg5a}</li><li>{K.pg5b}</li></ul></article>
   <StopMaps c={c} only={fwd.n.en} />

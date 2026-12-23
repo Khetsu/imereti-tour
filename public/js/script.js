@@ -228,6 +228,13 @@ function tb(t) {
     var u = t + (tmn(S[S.length - 1][0]) - tmn(S[0][0])) * 6e4;
     return { ka: "თბილისიდან: ", ru: "из Тбилиси: ", en: "from Tbilisi: " }[L] + fmt(u, "Asia/Tbilisi") + " · " + hm(u, "Asia/Tbilisi");
 }
+// მოკლე თარიღი არჩევანისთვის, რომ ტელეფონზე საათი არ მოიჭრას: "пятница, 25 декабря" → "пт, 25 декабря" (შეტყობინებაში სრული იწერება)
+function shD(x) {
+    var w = { ka: { "ორშაბათი": "ორშ", "სამშაბათი": "სამ", "ოთხშაბათი": "ოთხ", "ხუთშაბათი": "ხუთ", "პარასკევი": "პარ", "შაბათი": "შაბ", "კვირა": "კვი" }, ru: { "понедельник": "пн", "вторник": "вт", "среда": "ср", "четверг": "чт", "пятница": "пт", "суббота": "сб", "воскресенье": "вс" } }[L], i = x.indexOf(",");
+    if (L == "en") return x.replace(/^([A-Z][a-z]{2})[a-z]+/, "$1");
+    if (L == "ka") x = x.replace(/(\d+ [ა-ჰ]{3})[ა-ჰ]+/, "$1"); // "25 დეკემბერი" → "25 დეკ"
+    return i > 0 && w[x.slice(0, i)] ? w[x.slice(0, i)] + x.slice(i) : x;
+}
 function geLi(t) {
     return "<li>" + ft(t, 1) + "<br><small>" + tb(t) + "</small></li>";
 }
@@ -302,7 +309,7 @@ function fmt(t, tz) {
 }
 // უკუთვლა უახლოეს გასვლამდე (დღე / საათი / წუთი / წამი), ყოველ წამში ახლდება.
 function cd() {
-    var g = trips("ge", 1)[0], box = $("cd");
+    var g = trips(L == "ru" ? "ru" : "ge", 1)[0], box = $("cd");
     if (!g || !box)
         return;
     var m = Math.max(0, g - Date.now()), k = T[L], p = function (n) { return String(n).padStart(2, "0"); };
@@ -342,6 +349,8 @@ function render() {
     var g = trips("ge", 4), m = trips("ru", 4);
     $("d1").textContent = g[0] ? ft(g[0], 1) : "—";
     $("d2").textContent = m[0] ? ft(m[0], 0) : "—";
+    if ($("d3")) $("d3").textContent = m[0] ? ft(m[0], 0) : "—";
+    if ($("cdl")) $("cdl").textContent = { ka: "საქართველოდან გასვლამდე დარჩა", ru: "До выезда из Москвы осталось", en: "Time left until departure from Georgia" }[L];
     var r = "";
     S.forEach(function (s, i) {
         r += "<li><time>" + s[0] + "</time>" + s[1][L] + mp(s[1].en, SC.maps[i]) + "</li>";
@@ -351,7 +360,7 @@ function render() {
     $("route2").innerHTML = r;
     $("sg").innerHTML = g.map(geLi).join("");
     $("sm").innerHTML = m.map(function (t) {
-        return "<li>" + ft(t, 0) + (SC.ruTime ? ", " + SC.ruTime : "") + "</li>";
+        return "<li>" + ft(t, 0) + "</li>";
     }).join("");
     if ($("tgPr")) $("tgPr").textContent = SC.price.ge ? SC.price.ge + " " + SC.cur : "—";
     // ახალი წელი: მოსკოვიდან 31 დეკემბრამდე და უკან იანვარში
@@ -373,7 +382,7 @@ function render() {
     route();
     var ge = $("dir").value == "ge", ds = trips(ge ? "ge" : "ru", BOOK_N), sel = $("dt").value;
     $("dt").innerHTML = ds.map(function (t, i) {
-        return '<option value="' + i + '" data-m="' + ft(t, ge) + '">' + ft(t, ge) + "</option>";
+        return '<option value="' + i + '" data-m="' + ft(t, ge) + '">' + shD(ft(t, ge)) + "</option>";
     }).join("");
     $("dt").value = sel || 0;
     fillSt();
@@ -506,10 +515,12 @@ function quick() {
         var pr = SC.price.ge;
         h.innerHTML = (pr ? "<span>" + pr + " " + SC.cur + (SC.rub ? " (" + SC.rub + " ₽)" : "") + "</span>" : "") + "<span>" + q.bag + "</span><span class=\"wf\">Wi-Fi</span><a href=\"" + (SPA ? "#/parcels" : LB + "parcels/") + "\">📦 " + q.par + " →</a><a class=\"lch\" id=\"lch\" href=\"" + (SPA ? "#/lars-status" : LB + "lars-status/") + "\">" + q.lars + " →</a>";
     }
+    // რუსულზე ღილაკები Telegram-ს ხსნის (რუსეთში WhatsApp იბლოკება), ბოლო ღილაკი WhatsApp-ია
+    var ru = L == "ru";
     if (m)
-        m.innerHTML = "<p>" + q.t + "</p><div>" + q.a.map(function (x) {
-            return '<a href="' + waLink(x[1]) + '" target="_blank" rel="noopener">' + x[0] + "</a>";
-        }).join("") + '<a href="https://t.me/imeretitour_ge" target="_blank" rel="noopener">✈ Telegram</a></div>';
+        m.innerHTML = "<p>" + q.t + "</p><div" + (ru ? ' class="tgq"' : "") + ">" + q.a.map(function (x) {
+            return '<a href="' + (ru ? tgLink(waLink(x[1])) : waLink(x[1])) + '" target="_blank" rel="noopener">' + x[0] + "</a>";
+        }).join("") + (ru ? '<a class="alt" href="https://wa.me/995598808022" target="_blank" rel="noopener">WhatsApp</a></div>' : '<a class="alt" href="https://t.me/imeretitour_ge" target="_blank" rel="noopener">✈ Telegram</a></div>');
 }
 
 // ======================================================================
@@ -980,7 +991,12 @@ function ckBar() {
         a.textContent = (CKT[L] || CKT.ka).s;
         a.onclick = function (e) { e.preventDefault(); ckBar(); };
     }
-    if (!CK) setTimeout(ckBar, 1200);
+    // ბანერი ჩნდება პირველი სქროლის შემდეგ (ან 8 წამში), რომ პირველ ეკრანზე ღილაკები და გასვლები არ დაფაროს
+    if (!CK) {
+        var ckGo = function () { removeEventListener("scroll", ckScr); clearTimeout(ckT); if (!CK) ckBar(); };
+        var ckScr = function () { if (scrollY > 200) ckGo(); }, ckT = setTimeout(ckGo, 8000);
+        addEventListener("scroll", ckScr, { passive: true });
+    }
 })();
 // მიზნები (ორივე სტატისტიკაში): whatsapp_click, phone_click, booking_request, parcel_request
 function goal(n) {
@@ -1207,8 +1223,8 @@ document.addEventListener("click", function (e) {
                     st = i;
             });
         }
-        else if (["new-year", "imereti", "how-to-get"].indexOf(PG) >= 0)
-            dir = "ru";
+        else if (["new-year", "imereti", "how-to-get"].indexOf(PG) >= 0 || L == "ru")
+            dir = "ru"; // რუსულ გვერდებზე მგზავრი უმეტესად მოსკოვიდან მიდის
     }
     if (!dir)
         return;
@@ -1219,6 +1235,14 @@ document.addEventListener("click", function (e) {
         upd();
     }
 })();
+// პირველი ეკრანის ორი გასვლა: დაჭერა ფორმაში იმავე მიმართულებას ირჩევს
+document.querySelectorAll("a[data-dir]").forEach(function (a) {
+    a.addEventListener("click", function () {
+        if ($("dir").value == a.dataset.dir) return;
+        $("dir").value = a.dataset.dir;
+        render();
+    });
+});
 $("swap").onclick = function () {
     $("dir").value = $("dir").value == "ge" ? "ru" : "ge";
     this.classList.toggle("spin");

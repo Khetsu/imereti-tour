@@ -6,6 +6,8 @@ export const PHONE = "+995598808022";
 export const WA_URL = "https://wa.me/995598808022";
 export const TG_URL = "https://t.me/imeretitour_ge";
 export const TEL_URL = "tel:+995598808022";
+// რუსეთში WhatsApp იბლოკება, ამიტომ რუსულ გვერდებზე (/ru/…) Telegram-ის ღილაკი პირველია
+export const tgFirst = (u: URL) => /\/ru(\/|$)/.test(u.pathname);
 export const LANGS = ["ka", "ru", "en"] as const;
 export type Lang = (typeof LANGS)[number];
 export const LOCALE: Record<Lang, string> = { ka: "ka_GE", ru: "ru_RU", en: "en_US" };

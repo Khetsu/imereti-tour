@@ -34,8 +34,11 @@ const { K, link, l } = c;
         <label class="fld"><span data-i="nm">{K.nm}</span><input id="pnm" autocomplete="name"></label>
         <label class="fld wide"><span data-i="ph">{K.ph}</span><input id="pph" type="tel" autocomplete="tel" inputmode="tel"></label>
       </div>
-      <a class="btn coral full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
-      <a class="btn tg full" id="ptg" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
+      {c.l === "ru"
+        ? <Fragment><a class="btn coral full" id="ptg" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
+          <a class="btn wa full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a></Fragment>
+        : <Fragment><a class="btn coral full" id="pwa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+          <a class="btn tg full" id="ptg" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a></Fragment>}
     </form>
   </div>
   <h2 class="h2">{PLINK[l].h}</h2>

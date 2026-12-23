@@ -12,8 +12,12 @@ const { K } = c;
 <PageHero c={c} scene="orbit" kicker="brand" h1="sh" />
 <div class="w">
   <div class="two board">
-    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx1">{K.nx1}</span></h2><ul class="dl" id="sg"></ul></div>
-    <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx2">{K.nx2}</span></h2><ul class="dl" id="sm"></ul></div>
+    {/* რუსულ გვერდზე ჯერ მოსკოვიდან გასვლები */}
+    {c.l === "ru"
+      ? <Fragment><div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx2">{K.nx2}</span></h2><ul class="dl" id="sm"></ul></div>
+        <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx1">{K.nx1}</span></h2><ul class="dl" id="sg"></ul></div></Fragment>
+      : <Fragment><div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx1">{K.nx1}</span></h2><ul class="dl" id="sg"></ul></div>
+        <div class="box"><h2><svg><use href="#i-cal"/></svg><span data-i="nx2">{K.nx2}</span></h2><ul class="dl" id="sm"></ul></div></Fragment>}
   </div>
   <div class="box rbox" id="rbox"><h2><svg><use href="#i-pin"/></svg><span data-i="rt">{K.rt}</span></h2><ol class="route" id="route2"></ol></div>
   <StopMaps c={c} />

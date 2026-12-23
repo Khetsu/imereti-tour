@@ -37,8 +37,11 @@ const { K } = c;
         <label class="fld wide"><span data-i="hd">{K.hd}</span><select id="heard"><option value="" data-i="hd0">{K.hd0}</option><option value="fb">Facebook</option><option value="tg">Telegram</option><option value="gg">Google</option><option value="ya">Yandex</option><option value="fr" data-i="hd4">{K.hd4}</option><option value="bf" data-i="hd5">{K.hd5}</option><option value="ot" data-i="hd6">{K.hd6}</option></select></label>
       </div>
       <p class="price" id="pr" hidden></p>
-      <a class="btn coral full" id="wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
-      <a class="btn tg full" id="tgs" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
+      {c.l === "ru"
+        ? <Fragment><a class="btn coral full" id="tgs" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a>
+          <a class="btn wa full" id="wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a></Fragment>
+        : <Fragment><a class="btn coral full" id="wa" href="#" target="_blank" rel="noopener"><svg><use href="#i-wa"/></svg><span data-i="send">{K.send}</span></a>
+          <a class="btn tg full" id="tgs" href={TG_URL} target="_blank" rel="noopener"><svg><use href="#i-tg"/></svg><span data-i="sendTg">{K.sendTg}</span></a></Fragment>}
       <p class="note" data-i="note">{K.note}</p>
     </form>
   </div>
