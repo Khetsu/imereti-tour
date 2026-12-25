@@ -28,12 +28,11 @@ const { K } = c;
       <div class="tk-f">
         <label class="fld wide"><span data-i="dt">{K.dt}</span><select id="dt"></select></label>
         <label class="fld"><span id="stl"></span><select id="st"></select></label>
-        <div class="fld"><span id="pxl" data-i="px">{K.px}</span><div class="stepper"><button type="button" id="pxm" aria-label="−">−</button><input id="px" aria-labelledby="pxl" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" id="pxp" aria-label="+">+</button></div></div>
-        <a id="stm" class="map" target="_blank" rel="noopener"></a>
-        <a class="map" href={STOPSMAP} target="_blank" rel="noopener" data-i="smN">{K.smN}</a>
-        <label class="fld"><span data-i="fn">{K.fn}</span><input id="nm" autocomplete="name"></label>
+        <div class="maps"><a id="stm" class="map" target="_blank" rel="noopener"></a><a class="map" href={STOPSMAP} target="_blank" rel="noopener" data-i="smN">{K.smN}</a></div>
+        <div class="fld pxrow"><span id="pxl" data-i="px">{K.px}</span><div class="stepper"><button type="button" id="pxm" aria-label="−">−</button><input id="px" aria-labelledby="pxl" type="number" min="1" max="20" value="1" inputmode="numeric"><button type="button" id="pxp" aria-label="+">+</button></div></div>
+        <label class="fld"><span><b class="pno" id="pno" hidden>1</b><span data-i="fn">{K.fn}</span></span><input id="nm" autocomplete="name"></label>
+        <div id="pxn" class="pxn" hidden></div>
         <label class="fld"><span data-i="ph">{K.ph}</span><input id="ph" type="tel" autocomplete="tel" inputmode="tel"></label>
-        <div id="pxn" class="pxn"></div>
         <label class="fld wide"><span data-i="pay">{K.pay}</span><select id="pay"><option value="1" data-i="pay1">{K.pay1}</option><option value="2" data-i="pay2">{K.pay2}</option></select></label>
         <label class="fld wide"><span data-i="hd">{K.hd}</span><select id="heard"><option value="" data-i="hd0">{K.hd0}</option><option value="fb">Facebook</option><option value="tg">Telegram</option><option value="gg">Google</option><option value="ya">Yandex</option><option value="fr" data-i="hd4">{K.hd4}</option><option value="bf" data-i="hd5">{K.hd5}</option><option value="ot" data-i="hd6">{K.hd6}</option></select></label>
       </div>
