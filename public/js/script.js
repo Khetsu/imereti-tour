@@ -159,15 +159,21 @@ function trips(kind, n) {
         if (a.k == kind)
             o.push(at(a.date, a.time || base, off));
     });
+    // საქართველოდან რეისი ბოლო გაჩერების (თბილისი) გასვლამდე ჩანს: ბათუმიდან 00:00-ზე გასვლის მერე ქუთაისში და თბილისში ჯერ კიდევ ასხდებიან.
     // მოსკოვის გასვლის დრო (SC.ruTime) თუ მითითებული არ არის, რეისი დღის ბოლომდე ჩანს; თუ არის, გასვლისთანავე ქრება.
+    var left = ge ? geSpan() : SC.ruTime ? 0 : 864e5;
     o = o.filter(function (t) {
-        return t + (ge || SC.ruTime ? 0 : 864e5) > now;
+        return t + left > now;
     }).sort(function (a, b) {
         return a - b;
     }).filter(function (t, i, a) {
         return i == 0 || t != a[i - 1];
     });
     return o.slice(0, n);
+}
+// რამდენი მილიწამია ბათუმის გასვლიდან ბოლო გაჩერების (თბილისის) გასვლამდე.
+function geSpan() {
+    return (tmn(S[S.length - 1][0]) - tmn(S[0][0]) + 1440) % 1440 * 6e4;
 }
 // ქალაქის გვერდების "უახლოესი გასვლები": გასული თარიღი მაშინვე ქრება, გვერდის თავიდან აწყობას არ ელოდება.
 Array.prototype.forEach.call(document.querySelectorAll(".rt-dates li[data-until]"), function (li) {
@@ -312,6 +318,9 @@ function cd() {
     var g = trips(L == "ru" ? "ru" : "ge", 1)[0], box = $("cd");
     if (!g || !box)
         return;
+    // ბათუმიდან თუ უკვე გავიდა, უკუთვლა თბილისის გასვლამდე ითვლის
+    if (L != "ru" && g <= Date.now())
+        g += geSpan();
     var m = Math.max(0, g - Date.now()), k = T[L], p = function (n) { return String(n).padStart(2, "0"); };
     var v = [Math.floor(m / 864e5), p(Math.floor(m % 864e5 / 36e5)), p(Math.floor(m % 36e5 / 6e4)), p(Math.floor(m % 6e4 / 1e3))], lb = [k.cdD, k.cdH, k.cdM, k.cdS];
     if (box.children.length != 4)
@@ -347,7 +356,8 @@ function render() {
         b.setAttribute("aria-pressed", b.dataset.l == L);
     });
     var g = trips("ge", 4), m = trips("ru", 4);
-    $("d1").textContent = g[0] ? ft(g[0], 1) : "—";
+    // ბათუმიდან გასვლის მერე ზედა ზოლში თბილისის დრო ჩანს, რომ არ ეგონოთ, რეისი უკვე წავიდაო
+    $("d1").textContent = g[0] ? (g[0] <= Date.now() ? tb(g[0]) : ft(g[0], 1)) : "—";
     $("d2").textContent = m[0] ? ft(m[0], 0) : "—";
     if ($("d3")) $("d3").textContent = m[0] ? ft(m[0], 0) : "—";
     if ($("cdl")) $("cdl").textContent = { ka: "საქართველოდან გასვლამდე დარჩა", ru: "До выезда из Москвы осталось", en: "Time left until departure from Georgia" }[L];
