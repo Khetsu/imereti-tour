@@ -225,13 +225,25 @@
     // 5.3 განრიგი: აეროპორტის დაფის მსგავსად ასოები ტრიალებს
     function flaps() {
         all(".board .dl li").forEach(function (li, n) {
-            var t = li.textContent;
+            if (li.querySelector(".fl")) return;
             var i = 0; // სიტყვები არ წყდება შუაზე (ტელეფონზე თარიღი/საათი ერთად რჩება)
-            li.innerHTML = t.split(" ").map(function (w) {
-                return '<span class="flw">' + Array.from(w).map(function (c) {
-                    return '<span class="fl" style="--d:' + (n * 0.12 + (i++) * 0.022).toFixed(3) + 's">' + esc(c) + "</span>";
-                }).join("") + "</span>";
-            }).join(" ");
+            var tiles = function (t) {
+                return t.split(" ").map(function (w) {
+                    return '<span class="flw">' + Array.from(w).map(function (c) {
+                        return '<span class="fl" style="--d:' + (n * 0.12 + (i++) * 0.022).toFixed(3) + 's">' + esc(c) + "</span>";
+                    }).join("") + "</span>";
+                }).join(" ");
+            };
+            /* მხოლოდ ტექსტი იცვლება, <br> და <small> (თბილისის დრო) ცალკე ხაზზე რჩება */
+            (function walk(node) {
+                Array.prototype.slice.call(node.childNodes).forEach(function (c) {
+                    if (c.nodeType != 3) { walk(c); return; }
+                    var box = document.createElement("span");
+                    box.innerHTML = tiles(c.textContent);
+                    while (box.firstChild) node.insertBefore(box.firstChild, c);
+                    node.removeChild(c);
+                });
+            })(li);
         });
     }
     // 5.4 ავტობუსების 3D კარუსელი: ტრიალებს თავისით, სქროლით და თითით/მაუსით

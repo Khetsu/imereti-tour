@@ -35,6 +35,9 @@ h1,h2,h3{letter-spacing:-.01em}
 .h2,.head h2,.book-t h2,.promo h2{margin:8px 0 0;font:800 clamp(26px,4.6vw,38px)/1.15 var(--font)}
 .sub{margin:10px 0 0;font-size:17px;color:var(--muted);max-width:620px}
 .note{margin:14px 0 0;font-size:13px;line-height:1.55;color:var(--muted)}
+.bank{margin-top:6px}
+.bank summary{cursor:pointer;padding:8px 0;font-size:13px;font-weight:700;color:var(--coral-t)}
+.bank .note{margin-top:2px;overflow-wrap:anywhere}
 
 /* 3. ღილაკები */
 .btn{display:inline-flex;align-items:center;justify-content:center;gap:10px;padding:15px 24px;border-radius:14px;font:800 15px/1.1 var(--font);cursor:pointer;transition:transform .3s var(--ease),box-shadow .3s,background .3s;text-align:center}
