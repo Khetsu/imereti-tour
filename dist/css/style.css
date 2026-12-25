@@ -165,6 +165,8 @@ h1,h2,h3{letter-spacing:-.01em}
 .fld input,.fld select{display:block;width:100%;margin-top:3px;padding:4px 0;border:0;outline:0;background:transparent;font:800 15px/1.4 var(--font);color:var(--ink);-webkit-appearance:none;appearance:none;text-overflow:ellipsis}
 .fld select{background:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24'%3E%3Cpath d='M6 9l6 6 6-6' fill='none' stroke='%2314213D' stroke-width='2.4' stroke-linecap='round'/%3E%3C/svg%3E") right center/16px no-repeat;padding-right:22px;cursor:pointer}
 .fld.wide{grid-column:1/-1}
+.pxn{display:contents}
+.fld[hidden]{display:none}
 .stepper{display:flex;align-items:center;gap:6px;margin-top:2px}
 .stepper button{flex:none;display:grid;place-items:center;width:30px;height:30px;border-radius:9px;background:#fff;font:800 18px/1 var(--font);box-shadow:0 0 0 1px var(--line)}
 .stepper input{text-align:center;margin:0;-moz-appearance:textfield}
@@ -433,7 +435,7 @@ body::after{content:"";position:fixed;inset:0;z-index:-1;pointer-events:none;bac
 @media (max-width:759px){.fld input,.fld select{font-size:16px}}
 .tk-f+.btn.full{margin-top:14px}
 .h2+.rt-other{margin-top:12px}
-@media (max-width:480px){#f .fld:has(#st){grid-column:1/-1}}
+@media (max-width:480px){#f .fld:has(#st),#f .fld:has(#nm),#f .fld:has(#ph){grid-column:1/-1}}
 @media (max-width:374px){#heroT .ctas .btn{padding-left:18px;padding-right:18px}}
 .ticket{background:linear-gradient(170deg,#FFFDF9,#FFF8F2);box-shadow:0 40px 80px -36px rgba(31,49,88,.55),0 0 0 1px rgba(31,49,88,.08)}
 .ticket::before{content:"";position:absolute;left:26px;right:26px;top:0;height:4px;border-radius:0 0 6px 6px;background:linear-gradient(90deg,var(--coral),#FFB547,#3FC4A6,#5B9BFF)}
