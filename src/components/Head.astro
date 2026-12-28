@@ -4,6 +4,7 @@ import { SITE, LANGS, LOCALE, lp } from "../lib/site";
 import { pageJsonld, routeJsonld, parcelJsonld } from "../lib/jsonld";
 import { phOf } from "../lib/slim";
 import { phMobile } from "../lib/img";
+import { keywordsOf } from "../lib/keywords";
 import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
@@ -17,7 +18,8 @@ const og = {
 const ph0 = home ? null : phOf(city ? (city.pc ? "parcels/" : "bus/") + city.slug : c.id);
 // ტელეფონზე პატარა ასლი (images/r/); fx.css-ის --ph-ს ქვემოთ <style> ცვლის, preload კი იმავე ფაილს ტვირთავს
 const ph = ph0 && phMobile(ph0);
-const ld = city?.pc ? parcelJsonld(city, l, p, K, url) : city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
+const kw = keywordsOf(c.id, l, city);
+const ld =city?.pc ? parcelJsonld(city, l, p, K, url) : city ? routeJsonld(city, l, p, K, url) : pageJsonld(c.id, l, p, K);
 const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700&display=swap";
 ---
 <head>
@@ -28,6 +30,7 @@ const FONT = "https://fonts.googleapis.com/css2?family=Google+Sans:wght@400..700
   <script is:inline>window.dataLayer=window.dataLayer||[];function gtag(){dataLayer.push(arguments)}(function(){var c=null;try{c=localStorage.getItem("ck")}catch(e){}var v=c=="y"?"granted":"denied";gtag("consent","default",{ad_storage:v,ad_user_data:v,ad_personalization:v,analytics_storage:v,functionality_storage:"granted",security_storage:"granted",wait_for_update:500});gtag("set","ads_data_redaction",true);gtag("set","url_passthrough",true)})();</script>
   <title>{p.title}</title>
   <meta name="description" content={p.desc}>
+  {kw && <meta name="keywords" content={kw}>}
   <meta name="theme-color" content="#14213D">
   <meta property="og:type" content="website">
   <meta property="og:title" content={og.title}>

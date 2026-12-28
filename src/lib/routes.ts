@@ -129,7 +129,7 @@ export function routeIntro(c: City, l: Lang): string[] {
     : [`როგორ ჩავიდეთ ${kaAbl(n)} მოსკოვში ავტობუსით`, `„იმერეთი ტურის“ ავტობუსი ${n} — მოსკოვი გადის ${kaAbl(n)}: ${days("ge", "ka", t)}, ${t}-ზე. მარშრუტი ზემო ლარსის გავლით მიდის და ჩადის მოსკოვში, მეტრო „ანინოსთან“ (МКАД 33 კმ). გზაში დაახლოებით დღე-ნახევარია. ბილეთი — ${PR} ლარი (${RUB} ₽), 30 კგ ბარგი უფასოა, დამატებით — 10 ლარი/კგ. დაჯავშნა ონლაინ 1 წუთში, რეგისტრაციის გარეშე: საკმარისია 25% წინასწარ.`,
       `ამანათი ${kaAbl(n)} მოსკოვში`, `ამანათი იმავე ავტობუსით მიდის; ფასს WhatsApp-ში ან Telegram-ში შეგითანხმებთ. გადმოგვეცით გაჩერებაზე, ადრესატი კი მოსკოვში, მეტრო „ანინოსთან“ იღებს.`];
   if (l === "ru") return rev
-    ? [`Как доехать из Москвы в ${n} на автобусе`, `Автобус Москва — ${n} компании «Имерети Тур» отправляется от метро «Аннино» (МКАД 33 км): ${days("ru", "ru")}. Маршрут идёт через КПП Верхний Ларс, в пути около полутора суток. Билет — ${CFG.price.ru || PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — 10 лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
+    ? [`Как доехать из Москвы в ${n} на автобусе`, `Добраться из Москвы в ${n} без пересадок можно прямым автобусом «Имерети Тур». Автобус Москва — ${n} отправляется от метро «Аннино» (МКАД 33 км): ${days("ru", "ru")}. Маршрут идёт через КПП Верхний Ларс, в пути около полутора суток. Билет — ${CFG.price.ru || PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — 10 лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
       `Посылки из Москвы в ${n}`, `Посылка едет этим же автобусом; цену согласуем в WhatsApp или Telegram. Передайте её на остановке у метро «Аннино» в Москве, получатель забирает её в ${n}.`]
     : [`Как доехать из ${n} в Москву на автобусе`, `Автобус ${n} — Москва компании «Имерети Тур» отправляется из ${n}: ${days("ge", "ru", t)}, в ${t}. Маршрут идёт через КПП Верхний Ларс до метро «Аннино» в Москве (МКАД 33 км), в пути около полутора суток. Билет — ${PR} лари (${RUB} ₽), 30 кг багажа бесплатно, сверх нормы — 10 лари за кг. Бронирование онлайн за 1 минуту, без регистрации: достаточно предоплаты 25%.`,
       `Посылки из ${n} в Москву`, `Посылка едет этим же автобусом; цену согласуем в WhatsApp или Telegram. Передайте её на остановке в ${n}, получатель забирает её в Москве у метро «Аннино».`];
@@ -181,7 +181,7 @@ const TBQ = (lg: Lang): Faq[] => { const d = (l: Lang) => days("ge", l, CFG.stop
     ["Can I send a parcel from Tbilisi to Moscow?", "Yes, on the same bus; the price depends on the parcel. Hand it over at 29 Aghmashenebeli Alley when the bus leaves; the recipient collects it at Annino metro in Moscow. Message us on WhatsApp or Telegram first."]]
 }; return q[lg]; };
 // მოსკოვი → თბილისი (Google-ში: „მოსკოვი თბილისი ავტობუსი“, „москва тбилиси автобус“): საიდან გადის და სად ვიყიდო ბილეთი
-const TBQR = (lg: Lang): Faq[] => { const w = (l: Lang) => days("ru", l) + atRu(l); const q: Record<Lang, Faq[]> = {
+const TBQR = (lg: Lang): Faq[] => { const w = (l: Lang) => days("ru", l); const q: Record<Lang, Faq[]> = {
   ka: [["საიდან გადის ავტობუსი მოსკოვიდან თბილისში?", `მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გასვლა: ${w("ka")}.`], ["სად ვიყიდო ავტობუსის ბილეთი მოსკოვი — თბილისი?", "ონლაინ, ამ საიტზე: აირჩიეთ თარიღი და გამოგვიგზავნეთ ჯავშანი WhatsApp-ში (+995 598 80 80 22) ან Telegram-ში (@imeretitour_ge). რეგისტრაცია არ სჭირდება, საკმარისია 25% წინასწარ."],
     ["მინივენით (მარშუტკით) მიდიხართ მოსკოვიდან თბილისში?", "არა, დიდი ტურისტული ავტობუსით: კონდიციონერი, Wi-Fi, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."]],
   ru: [["Откуда отправляется автобус из Москвы в Тбилиси?", `У метро «Аннино» (МКАД 33 км, владение 6, стр. 5). Отправление: ${w("ru")}.`], ["Где купить билет на автобус Москва — Тбилиси?", "Онлайн на этом сайте: выберите дату и отправьте заявку в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge). Регистрация не нужна, достаточно предоплаты 25%."],
@@ -189,4 +189,42 @@ const TBQR = (lg: Lang): Faq[] => { const w = (l: Lang) => days("ru", l) + atRu(
   en: [["Where does the Moscow — Tbilisi bus leave from?", `Annino metro (MKAD 33 km, building 6, structure 5). Departures: ${w("en")}.`], ["Where can I buy a Moscow — Tbilisi bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22) or Telegram (@imeretitour_ge). No sign-up, only 25% prepayment."],
     ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."]]
 }; return q[lg]; };
-export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : [], c.i === 4 && c.rev ? TBQR(l) : []);
+// Yandex/Google-ში ხშირად ეძებენ: „откуда отправляется“, „куда из Грузии приходит автобус“, „все остановки“,
+// „маршрутка“. თბილისის გვერდებზე „საიდან გადის“ და „მარშუტკა“ უკვე TBQ/TBQR-შია, იქ არ ვიმეორებთ.
+const MOREQ = (c: City, l: Lang): Faq[] => {
+  const n = c.n[l], tb = c.i === 4;
+  const stops = STOPS.map((s, i) => s[1][l] + " " + (CFG.stops[i] || s[0])).join(", ");
+  const back = [...STOPS].reverse().map(s => s[1][l]).join(", ");
+  const w = days("ru", l);
+  const bus: Record<Lang, Faq> = {
+    ka: ["მინივენია (მარშუტკა) თუ დიდი ავტობუსი?", "დიდი ტურისტული ავტობუსი: კონდიციონერი, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."],
+    ru: ["Это маршрутка (микроавтобус) или большой автобус?", "Большой туристический автобус: кондиционер, USB-зарядка, 30 кг багажа на человека бесплатно. Настоящие фото — на странице «Автобусы»."],
+    en: ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."]
+  };
+  const extra = tb ? [] : [bus[l]];
+  if (c.rev) {
+    const from: Record<Lang, Faq> = {
+      ka: [`საიდან გადის ავტობუსი მოსკოვიდან ${kaLoc(n)}?`, `მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გასვლა: ${w}. გადაჯდომა არ არის.`],
+      ru: [`Откуда отправляется автобус из Москвы в ${n}?`, `От метро «Аннино» (МКАД 33 км, владение 6, стр. 5). Отправление: ${w}. Без пересадок.`],
+      en: [`Where does the Moscow — ${n} bus leave from?`, `From Annino metro (MKAD 33 km, building 6, structure 5). Departures: ${w}. No changes.`]
+    };
+    const down: Record<Lang, Faq> = {
+      ka: ["სად ჩერდება ავტობუსი საქართველოში?", `${back}. ჩამოხვალთ თქვენს ქალაქში.`],
+      ru: ["Где автобус останавливается в Грузии?", `${back} — выходите в своём городе.`],
+      en: ["Where does the bus stop in Georgia?", `${back} — get off in your city.`]
+    };
+    return (tb ? [] : [from[l]]).concat([down[l]], extra);
+  }
+  const to: Record<Lang, Faq> = {
+    ka: [`სად ჩადის ავტობუსი მოსკოვში ${kaAbl(n)}?`, "მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გზაში დაახლოებით დღე-ნახევარია; რიგი ზემო ლარსზე ან ამინდი შეიძლება გააგრძელოს."],
+    ru: [`Куда в Москве приезжает автобус из ${n}?`, "К метро «Аннино» (МКАД 33 км, владение 6, стр. 5). В пути около полутора суток; очередь на Верхнем Ларсе или погода могут задержать."],
+    en: [`Where does the bus from ${n} arrive in Moscow?`, "At Annino metro (MKAD 33 km, building 6, structure 5). The trip takes about a day and a half; the queue at Upper Lars or the weather can make it longer."]
+  };
+  const all: Record<Lang, Faq> = {
+    ka: [`რა გაჩერებები აქვს ავტობუსს ${n} — მოსკოვი?`, `${stops}; შემდეგ ზემო ლარსი და მოსკოვი, მეტრო „ანინო“. ასვლა ნებისმიერ გაჩერებაზე შეიძლება.`],
+    ru: [`Какие остановки у автобуса ${n} — Москва?`, `${stops}; дальше КПП Верхний Ларс и Москва, метро «Аннино». Сесть можно на любой из этих остановок.`],
+    en: [`What are the stops on the ${n} — Moscow bus?`, `${stops}; then the Upper Lars checkpoint and Moscow, Annino metro. You can board at any of them.`]
+  };
+  return [to[l], all[l], ...extra];
+};
+export const faqOf = (c: City, l: Lang, t: RouteText): Faq[] => (t.faq.filter(Boolean) as Faq[]).concat(c.i === 3 ? [IMQ[l]] : [], c.i === 4 && !c.rev ? TBQ(l) : [], c.i === 4 && c.rev ? TBQR(l) : [], MOREQ(c, l));

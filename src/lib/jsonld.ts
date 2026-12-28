@@ -20,7 +20,7 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
       geo: { "@type": "GeoCoordinates", latitude: 41.6430335, longitude: 41.6691897 },
       contactPoint: { "@type": "ContactPoint", telephone: PHONE, contactType: "customer service", availableLanguage: ["ka", "ru", "en"] },
       priceRange: `${PR} GEL / ${RUB} RUB`, /* ფასები schedule-config.js-დან */ currenciesAccepted: "GEL, RUB",
-      knowsAbout: ["Bus Moscow — Georgia", "Автобус Москва — Грузия", "Автобус Москва — Тбилиси", "Автобус Москва — Кутаиси", "Автобус Москва — Батуми", "Посылки в Грузию из Москвы", "Upper Lars border crossing"],
+      knowsAbout: ["Bus Moscow — Georgia", "Автобус Москва — Грузия", "Автобус Москва — Тбилиси", "Автобус Москва — Кутаиси", "Автобус Москва — Батуми", "Автобус Москва — Кобулети", "Автобус Москва — Поти", "Посылки в Грузию из Москвы", "Аренда автобуса в Грузии", "Bus rental in Tbilisi and Batumi", "ავტობუსის ქირაობა", "Upper Lars border crossing"],
       hasOfferCatalog: { "@type": "OfferCatalog", name: "Imereti Tour", itemListElement: [
         { "@type": "Offer", name: "Bus ticket Georgia ⇄ Moscow (Batumi, Kobuleti, Poti, Kutaisi, Tbilisi ⇄ Moscow Annino)", price: PR, priceCurrency: "GEL", url: SITE, image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
         { "@type": "Offer", name: "Bus ticket Moscow ⇄ Georgia (price in rubles)", price: RUB, priceCurrency: "RUB", url: SITE + "ru/", image: SITE + "images/real/bus-verhoeven-hotel.jpg" },
@@ -38,7 +38,7 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
   if (id === "charter") g.push(
     { "@type": "Service", name: K.cpH, description: K.chT, serviceType: "Bus charter", provider: { "@id": SITE + "#org" },
       areaServed: ["GE", "Europe"], url: urlOf(id, l), inLanguage: l },
-    { "@type": "FAQPage", mainEntity: [1, 2, 3].map(i => ({ "@type": "Question", name: K["cq" + i], acceptedAnswer: { "@type": "Answer", text: K["ca" + i] } })) });
+    { "@type": "FAQPage", mainEntity: [1, 2, 3, 4].map(i => ({ "@type": "Question", name: K["cq" + i], acceptedAnswer: { "@type": "Answer", text: K["ca" + i] } })) });
   if (id === "parcel-guide") g.push({ "@type": "Article", headline: K.pgH, description: K.pgS, inLanguage: l, url: urlOf(id, l),
     image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-20", dateModified: "2026-11-20" });
   if (id === "travel-guide") g.push({ "@type": "Article", headline: K.tgH, description: K.tgS, inLanguage: l, url: urlOf(id, l),
@@ -54,7 +54,7 @@ function graphOf(id: string, l: Lang, p: PageMeta, K: Dict): object[] {
   if (id === "lars") g.push({ "@type": "Article", headline: K.laH, description: K.laS, inLanguage: l, url: urlOf(id, l),
     image: SITE + "images/og.jpg", author: { "@id": SITE + "#org" }, publisher: { "@id": SITE + "#org" }, datePublished: "2026-11-18", dateModified: "2026-12-15" },
     { "@type": "FAQPage", mainEntity: [6, 1, 2, 3, 4, 5].map(i => ({ "@type": "Question", name: K["laq" + i], acceptedAnswer: { "@type": "Answer", text: K["laa" + i] } })) });
-  if (id === "parcels") g.push({ "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5, 6].map(i => ({ "@type": "Question", name: K["pkq" + i], acceptedAnswer: { "@type": "Answer", text: K["pka" + i] } })) });
+  if (id === "parcels") g.push({ "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5, 6, 7].map(i => ({ "@type": "Question", name: K["pkq" + i], acceptedAnswer: { "@type": "Answer", text: K["pka" + i] } })) });
   if (id === "home") g.push({ "@type": "FAQPage", mainEntity: HOMESEO[l].q.map(q => ({ "@type": "Question", name: q[0], acceptedAnswer: { "@type": "Answer", text: q[1] } })) });
   if (id === "faq") g.push({
     "@type": "FAQPage", mainEntity: [1, 2, 3, 4, 5, 6, 7, 8, 9].filter(i => K["q" + i] && K["a" + i]).map(i => ({
