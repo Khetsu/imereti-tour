@@ -186,7 +186,7 @@ const TBQR = (lg: Lang): Faq[] => { const w = (l: Lang) => days("ru", l); const 
     ["მინივენით (მარშუტკით) მიდიხართ მოსკოვიდან თბილისში?", "არა, დიდი ტურისტული ავტობუსით: კონდიციონერი, Wi-Fi, USB დამტენი, 30 კგ ბარგი ერთ მგზავრზე უფასოა. ავტობუსების ნამდვილი ფოტოები „ავტობუსების“ გვერდზეა."]],
   ru: [["Откуда отправляется автобус из Москвы в Тбилиси?", `У метро «Аннино» (МКАД 33 км, владение 6, стр. 5). Отправление: ${w("ru")}.`], ["Где купить билет на автобус Москва — Тбилиси?", "Онлайн на этом сайте: выберите дату и отправьте заявку в WhatsApp (+995 598 80 80 22) или Telegram (@imeretitour_ge). Регистрация не нужна, достаточно предоплаты 25%."],
     ["Это маршрутка (микроавтобус) или большой автобус?", "Большой туристический автобус: кондиционер, Wi-Fi, USB-зарядка, 30 кг багажа на человека бесплатно. Настоящие фото — на странице «Автобусы»."]],
-  en: [["Where does the Moscow — Tbilisi bus leave from?", `Annino metro (MKAD 33 km, building 6, structure 5). Departures: ${w("en")}.`], ["Where can I buy a Moscow — Tbilisi bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22) or Telegram (@imeretitour_ge). No sign-up, only 25% prepayment."],
+  en: [["Where does the Moscow — Tbilisi bus leave from?", `Annino metro (MKAD 33 km, vladenie 6, building 5; in Russian: МКАД 33 км, владение 6, стр. 5). Departures: ${w("en")}.`], ["Where can I buy a Moscow — Tbilisi bus ticket?", "Online on this website: pick a date and send the request on WhatsApp (+995 598 80 80 22) or Telegram (@imeretitour_ge). No sign-up, only 25% prepayment."],
     ["Is it a minivan or a full-size bus?", "A full-size coach: air conditioning, Wi-Fi, USB charging, 30 kg of luggage per passenger free. Real photos are on the Buses page."]]
 }; return q[lg]; };
 // Yandex/Google-ში ხშირად ეძებენ: „откуда отправляется“, „куда из Грузии приходит автобус“, „все остановки“,
@@ -206,7 +206,7 @@ const MOREQ = (c: City, l: Lang): Faq[] => {
     const from: Record<Lang, Faq> = {
       ka: [`საიდან გადის ავტობუსი მოსკოვიდან ${kaLoc(n)}?`, `მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გასვლა: ${w}. გადაჯდომა არ არის.`],
       ru: [`Откуда отправляется автобус из Москвы в ${n}?`, `От метро «Аннино» (МКАД 33 км, владение 6, стр. 5). Отправление: ${w}. Без пересадок.`],
-      en: [`Where does the Moscow — ${n} bus leave from?`, `From Annino metro (MKAD 33 km, building 6, structure 5). Departures: ${w}. No changes.`]
+      en: [`Where does the Moscow — ${n} bus leave from?`, `From Annino metro (MKAD 33 km, vladenie 6, building 5; in Russian: МКАД 33 км, владение 6, стр. 5). Departures: ${w}. No changes.`]
     };
     const down: Record<Lang, Faq> = {
       ka: ["სად ჩერდება ავტობუსი საქართველოში?", `${back}. ჩამოხვალთ თქვენს ქალაქში.`],
@@ -218,7 +218,7 @@ const MOREQ = (c: City, l: Lang): Faq[] => {
   const to: Record<Lang, Faq> = {
     ka: [`სად ჩადის ავტობუსი მოსკოვში ${kaAbl(n)}?`, "მეტრო „ანინოსთან“ (МКАД 33 კმ, владение 6, стр. 5). გზაში დაახლოებით დღე-ნახევარია; რიგი ზემო ლარსზე ან ამინდი შეიძლება გააგრძელოს."],
     ru: [`Куда в Москве приезжает автобус из ${n}?`, "К метро «Аннино» (МКАД 33 км, владение 6, стр. 5). В пути около полутора суток; очередь на Верхнем Ларсе или погода могут задержать."],
-    en: [`Where does the bus from ${n} arrive in Moscow?`, "At Annino metro (MKAD 33 km, building 6, structure 5). The trip takes about a day and a half; the queue at Upper Lars or the weather can make it longer."]
+    en: [`Where does the bus from ${n} arrive in Moscow?`, "At Annino metro (MKAD 33 km, vladenie 6, building 5; in Russian: МКАД 33 км, владение 6, стр. 5). The trip takes about a day and a half; the queue at Upper Lars or the weather can make it longer."]
   };
   const all: Record<Lang, Faq> = {
     ka: [`რა გაჩერებები აქვს ავტობუსს ${n} — მოსკოვი?`, `${stops}; შემდეგ ზემო ლარსი და მოსკოვი, მეტრო „ანინო“. ასვლა ნებისმიერ გაჩერებაზე შეიძლება.`],
