@@ -387,6 +387,13 @@ function render() {
     if ($("nyRu")) {
         var nw = new Date(), ny = Date.UTC(nw.getUTCMonth() == 0 && nw.getUTCDate() < 15 ? nw.getUTCFullYear() : nw.getUTCFullYear() + 1, 0, 1);
         var nr = trips("ru", 60).filter(function (t) { return t < ny && t >= ny - 31.5 * 864e5; }), ng = trips("ge", 60).filter(function (t) { return t >= ny && t < ny + 31 * 864e5; }).slice(0, 6);
+        // წელს მოსკოვიდან რეისი თუ აღარ დარჩა, ვაჩვენებთ უახლოეს გასვლებს; სათაური და ქვესათაური „ახალ წლამდე / დეკემბრის რეისებს“ აღარ ამბობს
+        if (!nr.length) {
+            nr = trips("ru", 6);
+            var nh = document.querySelector('[data-i="nyA"]'), nu = document.querySelector('[data-i="nyS"]');
+            if (nh) nh.textContent = k.rtl;
+            if (nu) nu.textContent = k.sub;
+        }
         $("nyRu").innerHTML = nr.length ? nr.map(function (t) { return "<li>" + ft(t, 0) + "</li>"; }).join("") : "<li>" + k.noinfo + "</li>";
         $("nyGe").innerHTML = ng.length ? ng.map(geLi).join("") : "<li>" + k.noinfo + "</li>";
     }
