@@ -365,6 +365,23 @@ h1,.cw b,.marq span{letter-spacing:-.025em}
 .nyb:hover{transform:translateY(-3px)}
 .nyb b{flex:1;font-size:17px;line-height:1.3}.nyb svg{flex:none;width:22px;height:22px}
 .nyt{font-size:30px;line-height:1}
+
+/* 5→6 იანვრის რეისის ბანერი (components/TripBanner.astro) */
+.dbnw{position:relative;z-index:3;padding-top:12px;padding-bottom:12px}
+.dbn{position:relative;display:flex;flex-wrap:wrap;align-items:center;gap:10px 16px;padding:14px 16px 24px;border-radius:20px;overflow:hidden;text-decoration:none;color:#14213D;background:linear-gradient(115deg,#FFE15A,#FFC42E 55%,#FF9F2E);box-shadow:0 14px 34px -16px rgba(0,0,0,.55);transition:transform .25s}
+.dbn:hover{transform:translateY(-2px)}
+.dbn-date{flex:none;padding:10px 14px;border-radius:14px;background:#E63946;color:#fff;font-size:30px;font-weight:700;line-height:1;white-space:nowrap}
+.dbn-txt{flex:1 1 180px;display:flex;flex-direction:column;gap:3px;min-width:0}
+.dbn-txt small{font-size:12px;font-weight:700;letter-spacing:.04em;color:#8a1c24}
+.dbn-txt b{font-size:18px;line-height:1.25}
+.dbn-txt em{font-style:normal;font-size:13px;font-weight:600;opacity:.85}
+.dbn-btn{flex:none;padding:12px 22px;border-radius:999px;background:#14213D;color:#fff;font-weight:700;font-size:15px;animation:dbnPulse 1.8s ease-in-out infinite}
+.dbn-road{position:absolute;left:0;right:0;bottom:4px;height:14px;border-top:2px dashed rgba(20,33,61,.35);pointer-events:none}
+.dbn-road i{position:absolute;top:-13px;left:-30px;font-style:normal;font-size:17px;transform:scaleX(-1);animation:dbnBus 9s linear infinite}
+@keyframes dbnPulse{50%{transform:scale(1.06)}}
+@keyframes dbnBus{to{left:100%}}
+@media(max-width:600px){.dbn-btn{flex:1 1 100%;text-align:center}.dbn-date{font-size:26px}.dbn-txt b{font-size:16px}}
+@media(prefers-reduced-motion:reduce){.dbn-btn,.dbn-road i{animation:none}}
 .gdc0{background:linear-gradient(135deg,#1f9d55,#0f6b3a)}
 @media(min-width:760px){.gdl{grid-template-columns:repeat(2,1fr)}}
 @media(min-width:1100px){.gdl{grid-template-columns:repeat(4,1fr)}}

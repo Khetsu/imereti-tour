@@ -1,0 +1,32 @@
+---
+// დროებითი ბანერი 5→6 იანვრის რეისისთვის (ყველა გვერდზე, ჰედერის ქვეშ).
+// ჩანს 6 იანვრის 06:00-მდე (თბილისი): აწყობისას თარიღით, ბრაუზერში კი ზუსტი დროით.
+// თუ რეისი გაუქმდა (ადმინ-გვერდზე cancel: "ge-2027-01-06"), ბანერი თავად ქრება.
+import type { PageCtx } from "../lib/page";
+import { TODAY } from "../lib/files";
+import { CFG } from "../lib/schedule";
+import { WA_URL, TG_URL } from "../lib/site";
+interface Props { c: PageCtx }
+const { c } = Astro.props;
+const { l, id } = c;
+const ENDS = "2027-01-06T06:00:00+04:00";
+// მოსკოვიდან საქართველოში მიმართულების გვერდებზე არ ჩანს (რეისი საქართველოდანაა)
+const show = id !== "admin" && !c.city?.rev && TODAY >= "2027-01-02" && TODAY <= "2027-01-06" && !(CFG.cancel || []).includes("ge-2027-01-06");
+const [bt, ku, tb] = [CFG.stops[0], CFG.stops[3], CFG.stops[4]];
+const T = {
+  ka: { k: "წლის პირველი რეისი საქართველოდან", h: "იანვარი — სამშაბათ ღამეს მოსკოვში!", t: `ბათუმი ${bt} · ქუთაისი ${ku} · თბილისი ${tb} (6 იანვარს)`, b: "დაჯავშნე", m: "გამარჯობა! მინდა ადგილი 5→6 იანვრის რეისზე, მოსკოვში." },
+  ru: { k: "Первый рейс года из Грузии", h: "января — во вторник ночью в Москву!", t: `Батуми ${bt} · Кутаиси ${ku} · Тбилиси ${tb} (6 января)`, b: "Забронировать", m: "Здравствуйте! Хочу место на рейс 5→6 января в Москву." },
+  en: { k: "First departure of the year from Georgia", h: "January — to Moscow on Tuesday night!", t: `Batumi ${bt} · Kutaisi ${ku} · Tbilisi ${tb} (6 Jan)`, b: "Book now", m: "Hello! I would like a seat on the 5→6 January trip to Moscow." }
+}[l];
+// რუსეთში WhatsApp იბლოკება, ამიტომ რუსულ გვერდზე ღილაკი Telegram-ში მიდის
+const href = (l === "ru" ? TG_URL : WA_URL) + "?text=" + encodeURIComponent(T.m);
+---
+{show && <div class="w dbnw" id="dbnw" data-until={ENDS}>
+  <a class="dbn" href={href} target="_blank" rel="noopener">
+    <span class="dbn-date">5→6</span>
+    <span class="dbn-txt"><small>{T.k}</small><b>{T.h}</b><em>{T.t}</em></span>
+    <span class="dbn-btn">{T.b} →</span>
+    <span class="dbn-road" aria-hidden="true"><i>🚌</i></span>
+  </a>
+</div>}
+{show && <script is:inline>(function(){var e=document.getElementById("dbnw");if(e&&Date.now()>Date.parse(e.getAttribute("data-until")))e.remove()})();</script>}

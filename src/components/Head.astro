@@ -9,9 +9,12 @@ import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
 const { l, p, url, pth, B, city, home, K, asset } = c;
+// სოციალური ქსელის ბარათში ფასი არ ჩანს (მფლობელის მოთხოვნა, 2027-01): პოსტში ბმული ბარათად იშლება.
+// Google-ის აღწერა (meta description) უცვლელია.
+const noPrice = (s: string) => s.replace(/\s*(?:[\p{L}]+\s+){0,2}\d+\s*₾(?:\s*\(\d+\s*₽\))?[.,]?/gu, "");
 const og = {
   title: l === "ka" && !city ? p.ogTitle || p.title : p.title,
-  desc: l === "ka" && !city ? p.ogDesc || p.desc : p.desc,
+  desc: noPrice(l === "ka" && !city ? p.ogDesc || p.desc : p.desc),
   image: SITE + (!city && p.og ? p.og : l === "ka" ? "images/og.jpg?v=4" : "images/og-" + l + ".jpg?v=2")
 };
 // ტელეფონზე შიდა გვერდის ზედა ფოტო CSS-იდან მოდის და ბრაუზერი მას გვიან პოულობს: წინასწარ ვეუბნებით

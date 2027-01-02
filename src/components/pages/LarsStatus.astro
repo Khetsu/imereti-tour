@@ -9,6 +9,12 @@ import type { PageCtx } from "../../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
 const { K, link } = c;
+// Google-ში ხშირად ეძებენ „что такое верхний ларс“, „ларс это“ (ბევრი ნახვა, 0 დაჭერა) — მოკლე პასუხი გვერდზევე
+const WHAT = {
+  ka: ["რა არის ზემო ლარსი (ვერხნი ლარსი)?", "ზემო ლარსი გამშვები პუნქტია საქართველო–რუსეთის საზღვარზე, საქართველოს სამხედრო გზაზე: ქართული მხარე სტეფანწმინდასთანაა (ყაზბეგი), რუსული „ვერხნი ლარსი“ — ჩრდილოეთ ოსეთში, ვლადიკავკაზის მახლობლად. ეს საქართველოსა და რუსეთს შორის ერთადერთი ოფიციალური სახმელეთო გადასასვლელია და იმერეთი ტურის ავტობუსები მოსკოვში სწორედ ამ გზით მიდიან."],
+  ru: ["Что такое Верхний Ларс?", "Верхний Ларс — пункт пропуска на российско-грузинской границе, на Военно-Грузинской дороге: российская сторона находится в Северной Осетии недалеко от Владикавказа, грузинская — у Степанцминды (Казбеги). Это единственный официальный сухопутный переход между Грузией и Россией, и именно через него ездят автобусы «Имерети Тур» в Москву и обратно."],
+  en: ["What is Upper Lars?", "Upper Lars (Verkhny Lars) is the border checkpoint on the Georgian Military Road between Georgia and Russia: the Russian side is in North Ossetia near Vladikavkaz, the Georgian side is near Stepantsminda (Kazbegi). It is the only official land crossing between the two countries, and Imereti Tour buses use it on the way to Moscow and back."]
+}[c.l];
 ---
 <PageHero c={c} scene="planes" kicker="brand" h1="lsH" sub="lsS" />
 <div class="w narrow">
@@ -17,6 +23,7 @@ const { K, link } = c;
     <div class="lw" data-lw hidden></div>
     <WaitList c={c} />
     <ShareLars c={c} />
+    <h2>{WHAT[0]}</h2><p>{WHAT[1]}</p>
     <h2 data-i="ls1h">{K.ls1h}</h2><p data-i="ls1">{K.ls1}</p><ul><li><a href="https://georoad.ge" target="_blank" rel="noopener">georoad.ge</a> — <span data-i="ls1a">{K.ls1a}</span></li><li><a href="https://police.ge" target="_blank" rel="noopener">police.ge</a> — <span data-i="ls1b">{K.ls1b}</span></li><li><a href="https://rosgranstroy.ru" target="_blank" rel="noopener">rosgranstroy.ru</a> — <span data-i="ls1c">{K.ls1c}</span></li><li><a href="https://rescue.mia.gov.am/en" target="_blank" rel="noopener">rescue.mia.gov.am</a> — <span data-i="ls1d">{K.ls1d}</span></li></ul>
     <h2 data-i="ls2h">{K.ls2h}</h2><p data-i="ls2">{K.ls2}</p>
     <h2 data-i="ls3h">{K.ls3h}</h2><p data-i="ls3">{K.ls3}</p>

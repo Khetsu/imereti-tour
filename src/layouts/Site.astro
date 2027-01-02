@@ -5,6 +5,7 @@ import Sprite from "../components/Sprite.astro";
 import Header from "../components/Header.astro";
 import Footer from "../components/Footer.astro";
 import Sticky from "../components/Sticky.astro";
+import TripBanner from "../components/TripBanner.astro";
 import type { PageCtx } from "../lib/page";
 interface Props { c: PageCtx }
 const { c } = Astro.props;
@@ -22,6 +23,7 @@ const dataPage = c.city ? (c.city.pc ? "parcels/" : "bus/") + c.city.slug : c.ho
     {/* ზედა გაფრთხილების ზოლი (ჩანს, თუ ადმინ-გვერდზე ტექსტი ჩაწერე) */}
     <div class="nb" id="nb" hidden role="status"><span id="nbt"></span><button type="button" id="nbx" aria-label="Close">×</button></div>
     <Header c={c} />
+    <TripBanner c={c} />
     <slot />
     {/* რეკლამის ზოლი შიდა გვერდებზე (მთავრისა და ადმინის გარდა) */}
     <aside class="w adbar" id="adbar" hidden></aside>
